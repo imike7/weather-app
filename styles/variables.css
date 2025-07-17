@@ -1,0 +1,20 @@
+:root {
+  --color-light: #f5f4f4;
+  --color-blur-light:rgba(245, 244, 244, 0.40);
+  --color-input-hover: #dadada;
+
+  --space-l: 32px;
+  --space-m: 16px;
+  --space-s: 12px;
+  --space-xs: 8px;
+
+  --font-family-base:'Raleway', sans-serif;
+
+  --border-radius: 8px;
+
+  --container-width: 1056px;
+  --container-width-outer: 1120px;
+  --container-padding-x: 32px;
+
+  --transition: all 0.2s ease;
+}

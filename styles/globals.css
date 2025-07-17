@@ -1,0 +1,46 @@
+body {
+  min-width: 1280px;
+  padding-block: var(--space-l);
+  font-family: var(--font-family-base);
+  font-variant-numeric: lining-nums proportional-nums;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--color-light);
+  background-image: url("../public/background.jpg");
+  background-size: cover;
+  background-position: top;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+.content-wrapper {
+  background: rgba(112, 112, 112, 0.10);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-radius: var(--border-radius);
+}
+
+input[type="search"]:focus {
+  outline: none;
+}
+
+.section {
+  padding: var(--space-l);
+}
+
+button:focus-visible {
+  outline: 4px dashed var(--color-light);
+  outline-offset: var(--space-xs);
+  border-radius: var(--space-xs);
+}
+
+a:focus-visible {
+  outline: 4px dashed var(--color-light);
+  outline-offset: var(--space-xs);
+  border-radius: var(--space-xs);
+}
