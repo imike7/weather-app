@@ -6,6 +6,10 @@
     name="viewport"
     content="width=device-width, initial-scale=1.0"
   >
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicons/favicon-16x16.png">
+  <link rel="manifest" href="images/favicons/site.webmanifest">
   <link rel="preload" href="fonts/Raleway-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Raleway-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -15,7 +19,7 @@
 <body>
   <div class="content-wrapper container">
     <header class="header">
-      <a class="header__logo logo" href="/">
+      <a class="header__logo logo" href="">
         <img
           class="logo__image"
           src="./images/logo.svg"
@@ -24,7 +28,13 @@
           height="48"
         />
       </a>
-      <form class="header__search search" action="/search" method="get" role="search" data-js-search-form>
+      <form
+        class="header__search search"
+        action="/search" method="get"
+        role="search"
+        novalidate
+        data-js-search-form
+      >
         <label for="site-search" class="visually-hidden">Поиск по городу</label>
         <input
           class="search__input"
@@ -40,22 +50,19 @@
           data-js-search-input
         >
         <button
-          type="button"
+          type="reset"
           class="search__clear search__clear--hidden"
           aria-label="Очистить поиск"
           data-js-search-clear-button
         >
-          <img
-            class="search__button-clear"
-            src="./images/close.svg"
-            alt=""
-            width="24"
-            height="24"
-          />
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4.65041 5.95141C4.2912 5.59221 4.29119 5.00983 4.65039 4.65062C5.00958 4.29141 5.59197 4.2914 5.95118 4.65059L19.3496 18.0485C19.7088 18.4077 19.7088 18.9901 19.3496 19.3493C18.9904 19.7085 18.408 19.7086 18.0488 19.3494L4.65041 5.95141Z" fill="#545454" stroke="#545454" stroke-width="0.5"/>
+            <path d="M4.65084 19.3496C4.29163 18.9904 4.29161 18.408 4.65081 18.0488L18.0488 4.6504C18.408 4.29119 18.9903 4.29118 19.3496 4.65038C19.7088 5.00957 19.7088 5.59196 19.3496 5.95117L5.95163 19.3496C5.59243 19.7088 5.01005 19.7088 4.65084 19.3496Z" fill="#545454" stroke="#545454" stroke-width="0.5"/>
+          </svg>
         </button>
         <button
           class="search__button"
-          type="submit"
+          type="button"
           data-js-search-button
         >
           <img
@@ -98,40 +105,18 @@
         </div>
         <div class="weather-today__details details">
           <ul class="details__list">
-            <li class="details__item">
-              <a  class="details__link" href="/">
-
-              </a>
-            </li>
-            <li class="details__item">
-              <a  class="details__link" href="/">
-
-              </a>
-            </li>
-            <li class="details__item">
-              <a  class="details__link" href="/">
-
-              </a>
-            </li>
-            <li class="details__item">
-              <a  class="details__link" href="/">
-
-              </a>
-            </li>
-            <li class="details__item">
-              <a  class="details__link" href="/">
-
-              </a>
-            </li>
-            <li class="details__item">
-              <a  class="details__link" href="/">
-
-              </a>
-            </li>
+            <li class="details__item"></li>
+            <li class="details__item"></li>
+            <li class="details__item"></li>
+            <li class="details__item"></li>
+            <li class="details__item"></li>
+            <li class="details__item"></li>
           </ul>
         </div>
       </section>
-      <section class="section slider"></section>
+      <section class="section slider">
+        <h2 class="visually-hidden">Слайдер</h2>
+      </section>
       <footer class="footer"></footer>
     </main>
   </div>

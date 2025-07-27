@@ -2,6 +2,8 @@
   --color-light: #f5f4f4;
   --color-blur-light:rgba(245, 244, 244, 0.40);
   --color-input-hover: #dadada;
+  --color-input-text: #202020;
+  --color-input-icons: #545454;
 
   --space-l: 32px;
   --space-m: 16px;

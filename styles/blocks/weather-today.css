@@ -18,12 +18,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  row-gap: var(--space-xs);
+  align-self: stretch;
 }
 
 .weather-today__city {
   font-weight: 700;
-  line-height: 1.333333;
-  padding-bottom: var(--space-xs);
+  line-height: calc(32 / 24);
 }
 
 .weather-today__temperature {

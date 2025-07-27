@@ -22,16 +22,30 @@ if (searchFormElement && searchInputElement && searchClearButtonElement && searc
     searchInputElement.value = '';
     searchInputElement.focus();
     toggleButtonsVisibility(false);
+    console.log('');
   };
 
-  const handleFormSubmit = (event) => {
-    event.preventDefault();
+  const debounce = (func, delay) => {
+    let timeoutId;
+    return function(...args) {
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        func.apply(this, args);
+      }, delay);
+    };
+  };
+
+  const logInputValue = debounce(() => {
     console.log(searchInputElement.value);
+  }, 300);
+
+  const handleInput = () => {
+    updateClearButton();
+    logInputValue();
   };
 
   updateClearButton();
 
-  searchInputElement.addEventListener('input', updateClearButton);
+  searchInputElement.addEventListener('input', handleInput);
   searchClearButtonElement.addEventListener('click', handleClearClick);
-  searchFormElement.addEventListener('submit', handleFormSubmit);
 }

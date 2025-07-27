@@ -34,13 +34,13 @@ input[type="search"]:focus {
 }
 
 button:focus-visible {
-  outline: 4px dashed var(--color-light);
-  outline-offset: var(--space-xs);
+  outline: 2px dashed var(--color-light);
+  outline-offset: 2px;
   border-radius: var(--space-xs);
 }
 
 a:focus-visible {
-  outline: 4px dashed var(--color-light);
-  outline-offset: var(--space-xs);
+  outline: 2px dashed var(--color-light);
+  outline-offset: 2px;
   border-radius: var(--space-xs);
 }
