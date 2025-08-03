@@ -1,0 +1,42 @@
+.weather-card__inner {
+  padding: var(--space-m);
+  display: grid;
+  row-gap: var(--space-m);
+}
+
+.weather-card__values {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: var(--space-m);
+  color: var(--color-dark);
+}
+
+.weather-card__header {
+  line-height: 1.25;
+}
+
+.weather-card__value {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.weather-card__details {
+  display: grid;
+  row-gap: var(--space-xs);
+}
+
+.weather-card__details-values {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-dark-gray);
+  font-size: 12px;
+  line-height: calc(16 / 12);
+}
+
+.weather-card__details-values--wide {
+  display: flex;
+  justify-content: space-between;
+}

@@ -1,8 +1,11 @@
 :root {
   --color-light: #f5f4f4;
   --color-blur-light:rgba(245, 244, 244, 0.40);
+  --color-progress-light: rgba(218, 218, 218, 0.40);
+  --color-progress-dark: radial-gradient(9453.13% 50% at 50% 50%, rgba(84, 84, 84, 0.40) 0%, rgba(138, 138, 138, 0.40) 45.12%, var(--color-input-hover) 100%, rgba(218, 218, 218, 0.40) 100%);
   --color-input-hover: #dadada;
-  --color-input-text: #202020;
+  --color-dark: #202020;
+  --color-dark-gray: #393939;
   --color-input-icons: #545454;
 
   --space-l: 32px;
@@ -10,7 +13,7 @@
   --space-s: 12px;
   --space-xs: 8px;
 
-  --font-family-base:'Raleway', sans-serif;
+  --font-family-base:'Raleway';
 
   --border-radius: 8px;
 
@@ -20,3 +23,4 @@
 
   --transition: all 0.2s ease;
 }
+

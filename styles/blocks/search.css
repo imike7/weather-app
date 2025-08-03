@@ -21,7 +21,7 @@
   padding: 0;
   background-color: transparent;
   border: none;
-  color: var(--color-input-text);
+  color: var(--color-dark);
 }
 
 .search__input::-webkit-search-cancel-button {
@@ -37,7 +37,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-input-text);
+  color: var(--color-dark);
   background-color: transparent;
   border: none;
   flex-shrink: 0;

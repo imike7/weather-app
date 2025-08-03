@@ -13,7 +13,7 @@
   <link rel="preload" href="fonts/Raleway-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Raleway-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <script src="main.js" type="module"></script>
   <title>WeatherApp</title>
 </head>
 <body>
@@ -51,7 +51,7 @@
         >
         <button
           type="reset"
-          class="search__clear search__clear--hidden"
+          class="search__clear search__clear--hidden is-hidden"
           aria-label="Очистить поиск"
           data-js-search-clear-button
         >
@@ -105,12 +105,156 @@
         </div>
         <div class="weather-today__details details">
           <ul class="details__list">
-            <li class="details__item"></li>
-            <li class="details__item"></li>
-            <li class="details__item"></li>
-            <li class="details__item"></li>
-            <li class="details__item"></li>
-            <li class="details__item"></li>
+            <li class="details__item weather-card" data-js-card>
+              <div class="weather-card__inner">
+                <div class="weather-card__values">
+                  <h3 class="weather-card__header" data-js-card-header>Влажность</h3>
+                  <img
+                    class="weather-card__icon"
+                    src="./images/icons/humidity.svg"
+                    alt=""
+                    width="32"
+                    height="32"
+                    loading="lazy"
+                  />
+                  <span class="weather-card__value" data-js-card-value></span>
+                </div>
+                <div class="weather-card__details">
+                  <label class="visually-hidden" for="humidity-range">Влажность:</label>
+                  <input
+                    class="weather-card__details-progress progress"
+                    type="range"
+                    value=60
+                    id="humidity-range"
+                  >
+                  <div class="weather-card__details-values weather-card__details-values--wide">
+                    <span>0%</span>
+                    <span>100%</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="details__item weather-card" data-js-card>
+              <div class="weather-card__inner">
+                <div class="weather-card__values">
+                  <h3 class="weather-card__header" data-js-card-header>Давление</h3>
+                  <img
+                    class="weather-card__icon"
+                    src="./images/icons/barometr.svg"
+                    alt=""
+                    width="32"
+                    height="32"
+                    loading="lazy"
+                  />
+                  <span class="weather-card__value" data-js-card-value></span>
+                </div>
+                <div class="weather-card__details">
+                  <label class="visually-hidden" for="pressure-range">Давление:</label>
+                  <input
+                    class="weather-card__details-progress progress"
+                    type="range"
+                    value=75
+                    id="pressure-range"
+                  >
+                  <div class="weather-card__details-values">
+                    <p>Повышенное</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="details__item weather-card" data-js-card>
+              <div class="weather-card__inner">
+                <div class="weather-card__values">
+                  <h3 class="weather-card__header" data-js-card-header>Видимость</h3>
+                  <img
+                    class="weather-card__icon"
+                    src="./images/icons/visibility.svg"
+                    alt=""
+                    width="32"
+                    height="32"
+                    loading="lazy"
+                  />
+                  <span class="weather-card__value" data-js-card-value></span>
+                </div>
+                <div class="weather-card__details">
+                  <label class="visually-hidden" for="visibility-range">Видимость:</label>
+                  <input
+                    class="weather-card__details-progress progress"
+                    type="range"
+                    value=25
+                    id="visibility-range"
+                  >
+                  <div class="weather-card__details-values">
+                    <p>Нормальная</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="details__item weather-card" data-js-card>
+              <div class="weather-card__inner">
+                <div class="weather-card__values">
+                  <h3 class="weather-card__header" data-js-card-header>Рассвет</h3>
+                  <img
+                    class="weather-card__icon"
+                    src="./images/icons/sunrise.svg"
+                    alt=""
+                    width="32"
+                    height="32"
+                    loading="lazy"
+                  />
+                  <span class="weather-card__value" data-js-card-value>
+                    Прошло: 02:47
+                  </span>
+                </div>
+                <div class="weather-card__details">
+                  <div class="weather-card__details-values">
+                    <p>Прошло: 02:47</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="details__item weather-card" data-js-card>
+              <div class="weather-card__inner">
+                <div class="weather-card__values">
+                  <h3 class="weather-card__header" data-js-card-header>Закат</h3>
+                  <img
+                    class="weather-card__icon"
+                    src="./images/icons/sunset.svg"
+                    alt=""
+                    width="32"
+                    height="32"
+                    loading="lazy"
+                  />
+                  <span class="weather-card__value" data-js-card-value></span>
+                </div>
+                <div class="weather-card__details">
+                  <div class="weather-card__details-values">
+                    <p>Осталось: 05:08</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="details__item weather-card" data-js-card>
+              <div class="weather-card__inner">
+                <div class="weather-card__values">
+                  <h3 class="weather-card__header" data-js-card-header>Сила ветра</h3>
+                  <img
+                    class="weather-card__icon"
+                    src="./images/icons/north-west.svg"
+                    alt=""
+                    width="32"
+                    height="32"
+                    loading="lazy"
+                  />
+                  <span class="weather-card__value" data-js-card-value></span>
+                </div>
+                <div class="weather-card__details">
+                  <div class="weather-card__details-values">
+                    <p>Северо-западный</p>
+                  </div>
+                </div>
+              </div>
+            </li>
           </ul>
         </div>
       </section>
