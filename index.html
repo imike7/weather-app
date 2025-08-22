@@ -19,15 +19,9 @@
 <body>
   <div class="content-wrapper container">
     <header class="header">
-      <a class="header__logo logo" href="">
-        <img
-          class="logo__image"
-          src="./images/logo.svg"
-          alt="WeatherApp – возврат на главную"
-          width="192"
-          height="48"
-        />
-      </a>
+      <svg viewBox="0 0 192 48" width="192" height="48" aria-hidden="true">
+        <use xlink:href="images/general.svg#logo"></use>
+      </svg>
       <form
         class="header__search search"
         action="/search" method="get"
@@ -50,8 +44,19 @@
           data-js-search-input
         >
         <button
+          class="search__button"
+          type="button"
+          aria-label="Найти"
+          data-js-search-button
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z" stroke="#545454" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20.9999 21L16.6499 16.65" stroke="#545454" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button
           type="reset"
-          class="search__clear search__clear--hidden is-hidden"
+          class="search__clear-button "
           aria-label="Очистить поиск"
           data-js-search-clear-button
         >
@@ -59,19 +64,6 @@
             <path d="M4.65041 5.95141C4.2912 5.59221 4.29119 5.00983 4.65039 4.65062C5.00958 4.29141 5.59197 4.2914 5.95118 4.65059L19.3496 18.0485C19.7088 18.4077 19.7088 18.9901 19.3496 19.3493C18.9904 19.7085 18.408 19.7086 18.0488 19.3494L4.65041 5.95141Z" fill="#545454" stroke="#545454" stroke-width="0.5"/>
             <path d="M4.65084 19.3496C4.29163 18.9904 4.29161 18.408 4.65081 18.0488L18.0488 4.6504C18.408 4.29119 18.9903 4.29118 19.3496 4.65038C19.7088 5.00957 19.7088 5.59196 19.3496 5.95117L5.95163 19.3496C5.59243 19.7088 5.01005 19.7088 4.65084 19.3496Z" fill="#545454" stroke="#545454" stroke-width="0.5"/>
           </svg>
-        </button>
-        <button
-          class="search__button"
-          type="button"
-          data-js-search-button
-        >
-          <img
-            class="search__button-image"
-            src="./images/search.svg"
-            width="24"
-            height="24"
-            alt=""
-          >
         </button>
       </form>
     </header>
@@ -91,13 +83,9 @@
           <div class="weather-today__temperature">-7°</div>
           <div class="weather-today__other-info">
             <div class="weather-today__other-info-main">
-              <img
-                class="weather-today__image"
-                src="./images/day-icons/broken-clouds.svg"
-                alt=""
-                width="24"
-                height="24"
-              />
+              <svg class="weather-today__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <use xlink:href="images/general.svg#cloud"></use>
+              </svg>
               <span>Облачно</span>
             </div>
             <p class="weather-today__feels-like">Ощущается как -11°</p>
@@ -109,14 +97,9 @@
               <div class="weather-card__inner">
                 <div class="weather-card__values">
                   <h3 class="weather-card__header" data-js-card-header>Влажность</h3>
-                  <img
-                    class="weather-card__icon"
-                    src="./images/icons/humidity.svg"
-                    alt=""
-                    width="32"
-                    height="32"
-                    loading="lazy"
-                  />
+                  <svg class="weather-card__icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+                    <use xlink:href="images/general.svg#humidity"></use>
+                  </svg>
                   <span class="weather-card__value" data-js-card-value></span>
                 </div>
                 <div class="weather-card__details">
@@ -138,14 +121,9 @@
               <div class="weather-card__inner">
                 <div class="weather-card__values">
                   <h3 class="weather-card__header" data-js-card-header>Давление</h3>
-                  <img
-                    class="weather-card__icon"
-                    src="./images/icons/barometr.svg"
-                    alt=""
-                    width="32"
-                    height="32"
-                    loading="lazy"
-                  />
+                  <svg class="weather-card__icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+                    <use xlink:href="images/general.svg#barometr"></use>
+                  </svg>
                   <span class="weather-card__value" data-js-card-value></span>
                 </div>
                 <div class="weather-card__details">
@@ -166,14 +144,9 @@
               <div class="weather-card__inner">
                 <div class="weather-card__values">
                   <h3 class="weather-card__header" data-js-card-header>Видимость</h3>
-                  <img
-                    class="weather-card__icon"
-                    src="./images/icons/visibility.svg"
-                    alt=""
-                    width="32"
-                    height="32"
-                    loading="lazy"
-                  />
+                  <svg class="weather-card__icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+                    <use xlink:href="images/general.svg#visibility"></use>
+                  </svg>
                   <span class="weather-card__value" data-js-card-value></span>
                 </div>
                 <div class="weather-card__details">
@@ -194,14 +167,9 @@
               <div class="weather-card__inner">
                 <div class="weather-card__values">
                   <h3 class="weather-card__header" data-js-card-header>Рассвет</h3>
-                  <img
-                    class="weather-card__icon"
-                    src="./images/icons/sunrise.svg"
-                    alt=""
-                    width="32"
-                    height="32"
-                    loading="lazy"
-                  />
+                  <svg class="weather-card__icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+                    <use xlink:href="images/general.svg#sunrise"></use>
+                  </svg>
                   <span class="weather-card__value" data-js-card-value>
                     Прошло: 02:47
                   </span>
@@ -217,14 +185,9 @@
               <div class="weather-card__inner">
                 <div class="weather-card__values">
                   <h3 class="weather-card__header" data-js-card-header>Закат</h3>
-                  <img
-                    class="weather-card__icon"
-                    src="./images/icons/sunset.svg"
-                    alt=""
-                    width="32"
-                    height="32"
-                    loading="lazy"
-                  />
+                  <svg class="weather-card__icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+                    <use xlink:href="images/general.svg#sunset"></use>
+                  </svg>
                   <span class="weather-card__value" data-js-card-value></span>
                 </div>
                 <div class="weather-card__details">
@@ -238,14 +201,9 @@
               <div class="weather-card__inner">
                 <div class="weather-card__values">
                   <h3 class="weather-card__header" data-js-card-header>Сила ветра</h3>
-                  <img
-                    class="weather-card__icon"
-                    src="./images/icons/north-west.svg"
-                    alt=""
-                    width="32"
-                    height="32"
-                    loading="lazy"
-                  />
+                  <svg class="weather-card__icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+                    <use xlink:href="images/general.svg#north-west"></use>
+                  </svg>
                   <span class="weather-card__value" data-js-card-value></span>
                 </div>
                 <div class="weather-card__details">

@@ -10,7 +10,7 @@
   align-items: center;
   justify-content: center;
   row-gap: var(--space-m);
-  color: var(--color-dark);
+  color: var(--Netural-filled-900);
 }
 
 .weather-card__header {
@@ -31,7 +31,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  color: var(--color-dark-gray);
+  color: var(--Netural-filled-800);
   font-size: 12px;
   line-height: calc(16 / 12);
 }

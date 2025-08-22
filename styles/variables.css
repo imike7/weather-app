@@ -1,17 +1,26 @@
 :root {
-  --color-light: #f5f4f4;
-  --color-blur-light:rgba(245, 244, 244, 0.40);
-  --color-progress-light: rgba(218, 218, 218, 0.40);
-  --color-progress-dark: radial-gradient(9453.13% 50% at 50% 50%, rgba(84, 84, 84, 0.40) 0%, rgba(138, 138, 138, 0.40) 45.12%, var(--color-input-hover) 100%, rgba(218, 218, 218, 0.40) 100%);
-  --color-input-hover: #dadada;
-  --color-dark: #202020;
-  --color-dark-gray: #393939;
-  --color-input-icons: #545454;
+  --Netural-filled-100: #f5f4f4;
+  --Netural-filled-200: #dadada;
+  --Netural-filled-600: #707070;
+  --Netural-filled-700: #545454;
+  --Netural-filled-800: #393939;
+  --Netural-filled-900: #202020;
+  --Netural-tone-100:rgba(245, 244, 244, 0.40);
+  --Netural-tone-200: rgba(218, 218, 218, 0.40);
+  --Progress:
+    radial-gradient(
+      9453.13% 50% at 50% 50%,
+      rgba(84, 84, 84, 0.40) 0%,
+      rgba(138, 138, 138, 0.40) 45.12%,
+      var(--Netural-filled-200) 100%,
+      rgba(218, 218, 218, 0.40) 100%
+    );
 
   --space-l: 32px;
   --space-m: 16px;
   --space-s: 12px;
   --space-xs: 8px;
+  --space-xxs: 4px;
 
   --font-family-base:'Raleway';
 

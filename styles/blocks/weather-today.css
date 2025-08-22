@@ -14,11 +14,16 @@
   row-gap: var(--space-l);
 }
 
-.weather-today__header {
+.weather-today__main > * {
   display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  row-gap: var(--space-xs);
+  gap: var(--space-xxs);
+}
+
+.weather-today__header {
+  flex-direction: column;
+  row-gap: var(--space-xxs);
   align-self: stretch;
 }
 
@@ -35,11 +40,7 @@
 }
 
 .weather-today__other-info {
-  display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  row-gap: var(--space-xs);
 }
 
 .weather-today__other-info-main{
@@ -49,6 +50,9 @@
   column-gap: var(--space-xs);
 }
 
-.weather-today__image {
+
+/*
+.weather-today__icon {
+  width: 24px;
   height: 24px;
-}
+}*/

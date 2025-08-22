@@ -2,42 +2,44 @@
   height: var(--space-xs);
   width: 100%;
   -webkit-appearance: none;
-  background: var(--color-progress-light);
+  background: var(--Netural-tone-200);
   border-radius: 4px;
   outline: none;
   transition: background 0.3s;
   margin: 0;
+
+  &:active {
+    background: var(--Progress);
+  }
+
+  /* Стиль для трека в Firefox */
+  &::-moz-range-track {
+    background: var(--Netural-tone-200);
+    border-radius: 4px;
+    height: var(--space-xs);
+  }
+
+  /* Стиль для ползунка в WebKit (Chrome, Safari, Edge) */
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--Netural-filled-100);
+    cursor: pointer;
+    border: 2px solid var(--Netural-tone-100);
+  }
+
+  /* Стиль для ползунка в Firefox */
+  &::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--Netural-filled-100);
+    cursor: pointer;
+    border: 2px solid var(--Netural-tone-100);
+  }
 }
 
-.progress:active {
-  background: var(--color-progress-dark);
-}
 
-/* Стиль для трека в Firefox */
-.progress::-moz-range-track {
-  background: var(--color-progress-light);
-  border-radius: 4px;
-  height: var(--space-xs);
-}
-
-/* Стиль для ползунка в WebKit (Chrome, Safari, Edge) */
-.progress::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--color-light);
-  cursor: pointer;
-  border: 2px solid var(--color-blur-light);
-}
-
-/* Стиль для ползунка в Firefox */
-.progress::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--color-light);
-  cursor: pointer;
-  border: 2px solid var(--color-blur-light);
-}

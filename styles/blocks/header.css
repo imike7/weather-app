@@ -4,3 +4,8 @@
   align-items: center;
   padding: var(--space-l);
 }
+
+.logo {
+  width: 192px;
+  height: 48px;
+}

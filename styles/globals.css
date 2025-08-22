@@ -6,10 +6,10 @@ body {
   font-weight: 400;
   font-size: 20px;
   line-height: 1.2;
-  color: var(--color-light);
+  color: var(--Netural-filled-100);
   background-image: url("../public/background.jpg");
   background-size: cover;
-  background-position: top;
+  background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
@@ -39,14 +39,10 @@ input[type="search"]:focus {
   padding: var(--space-l);
 }
 
-button:focus-visible {
-  outline: 2px dashed var(--color-light);
+button:focus-visible,
+a:focus-visible {
+  outline: 2px dashed var(--Netural-filled-100);
   outline-offset: 2px;
   border-radius: var(--space-xs);
 }
 
-a:focus-visible {
-  outline: 2px dashed var(--color-light);
-  outline-offset: 2px;
-  border-radius: var(--space-xs);
-}
