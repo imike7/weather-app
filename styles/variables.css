@@ -9,7 +9,7 @@
   --Netural-tone-200: rgba(218, 218, 218, 0.40);
   --Progress:
     radial-gradient(
-      9453.13% 50% at 50% 50%,
+      50% 9453.13% at 50% 50%,
       rgba(84, 84, 84, 0.40) 0%,
       rgba(138, 138, 138, 0.40) 45.12%,
       var(--Netural-filled-200) 100%,

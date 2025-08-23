@@ -107,8 +107,12 @@
                   <input
                     class="weather-card__details-progress progress"
                     type="range"
-                    value=60
+                    disabled
+                    min="0"
+                    max="100"
+                    value="60"
                     id="humidity-range"
+                    data-js-card-progress
                   >
                   <div class="weather-card__details-values weather-card__details-values--wide">
                     <span>0%</span>
@@ -129,10 +133,14 @@
                 <div class="weather-card__details">
                   <label class="visually-hidden" for="pressure-range">Давление:</label>
                   <input
-                    class="weather-card__details-progress progress"
+                    class="weather-card__details-progress progress progress--gray"
                     type="range"
-                    value=75
+                    disabled
+                    min="0"
+                    max="1000"
+                    value="761"
                     id="pressure-range"
+                    data-js-card-progress
                   >
                   <div class="weather-card__details-values">
                     <p>Повышенное</p>
@@ -154,8 +162,12 @@
                   <input
                     class="weather-card__details-progress progress"
                     type="range"
-                    value=25
+                    disabled
+                    min="0"
+                    max="100"
+                    value="20"
                     id="visibility-range"
+                    data-js-card-progress
                   >
                   <div class="weather-card__details-values">
                     <p>Нормальная</p>
@@ -175,9 +187,7 @@
                   </span>
                 </div>
                 <div class="weather-card__details">
-                  <div class="weather-card__details-values">
-                    <p>Прошло: 02:47</p>
-                  </div>
+                  <div class="weather-card__details-values" data-js-time-after-sunrise></div>
                 </div>
               </div>
             </li>
@@ -191,9 +201,7 @@
                   <span class="weather-card__value" data-js-card-value></span>
                 </div>
                 <div class="weather-card__details">
-                  <div class="weather-card__details-values">
-                    <p>Осталось: 05:08</p>
-                  </div>
+                  <div class="weather-card__details-values" data-js-time-before-sunset></div>
                 </div>
               </div>
             </li>
