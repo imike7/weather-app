@@ -1,4 +1,5 @@
-import weatherDetails from '../data/weatherData.js';
+// Конфигурация путей и селекторов
+const WEATHER_DATA_PATH = "data/data.json";
 
 const selectors = {
   cards: document.querySelectorAll('[data-js-card]'),
@@ -9,66 +10,42 @@ const selectors = {
   timeBeforeSunset: '[data-js-time-before-sunset]'
 };
 
+// Функция для загрузки данных
+const loadWeatherData = async () => {
+  try {
+    const response = await fetch(WEATHER_DATA_PATH);
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.error('Ошибка загрузки данных погоды:', error);
+    return null;
+  }
+};
+
 const formatUnit = (unit) => {
   const unitMap = {
     'km': 'км',
     'm/s': 'м/с',
+    '%': '%',
+    'hPa': ' гПа'
   };
   return unitMap[unit] || unit;
 };
 
-const unitMap = {
-  'влажность': ` ${formatUnit(weatherDetails.units.humidity)}`,
-  'давление': '',
-  'видимость': ` ${formatUnit(weatherDetails.units.visibility)}`,
-  'рассвет': '',
-  'закат': '',
-  'сила ветра': ` ${formatUnit(weatherDetails.units.wind)}`
-};
-
-const valueMap = {
-  'влажность': weatherDetails.humidity,
-  'давление': weatherDetails.pressure,
-  'видимость': weatherDetails.visibility,
-  'рассвет': weatherDetails.sunrise,
-  'закат': weatherDetails.sunset,
-  'сила ветра': weatherDetails.wind
-};
-
-// Конфигурация для ползунков
-const progressConfig = {
-  'влажность': {
-    min: 0,
-    max: 100,
-    getValue: (value) => value
-  },
-  'давление': {
-    min: 0,
-    max: 1000,
-    getValue: (value) => value
-  },
-  'видимость': {
-    min: 0,
-    max: 100,
-    getValue: (value) => value
-  },
-};
-
-// Функция для форматирования времени в формат "Ч:ММ"
+// Функции для работы со временем остаются без изменений
 const formatTime = (dateString) => {
   try {
     const date = new Date(dateString);
     const hours = date.getHours();
     const minutes = date.getMinutes();
-
-    // Форматируем минуты с ведущим нулем, часы - без
     return `${hours}:${String(minutes).padStart(2, '0')}`;
   } catch (error) {
     return dateString;
   }
 };
 
-// Функция для расчета разницы во времени в формате "ЧЧ:ММ"
 const getTimeDifference = (startTime, endTime) => {
   try {
     const start = new Date(startTime);
@@ -86,46 +63,57 @@ const getTimeDifference = (startTime, endTime) => {
   }
 };
 
-// Функция для обновления ползунка
 const updateProgressInput = (card, detailType, value) => {
   const progressInput = card.querySelector(selectors.cardProgress);
-
   if (!progressInput) return;
 
-  const config = progressConfig[detailType];
+  const progressConfig = {
+    'влажность': {
+      min: 0,
+      max: 100,
+      getValue: (val) => val
+    },
+    'давление': {
+      min: 0,
+      max: 1000,
+      getValue: (val) => val
+    },
+    'видимость': {
+      min: 0,
+      max: 100,
+      getValue: (val) => val
+    },
+  };
 
+  const config = progressConfig[detailType];
   if (config) {
     progressInput.min = config.min;
     progressInput.max = config.max;
     progressInput.value = config.getValue(value);
 
-    // Обновляем CSS переменную для позиции ползунка (для маски)
     const percent = ((progressInput.value - progressInput.min) /
       (progressInput.max - progressInput.min)) * 100;
-
     progressInput.style.setProperty('--thumb-position', `${percent}%`);
   }
 };
 
-// Функция для обновления времени после рассвета
-const updateTimeAfterSunrise = (card) => {
+const updateTimeAfterSunrise = (card, weatherData) => {
   const timeElement = card.querySelector(selectors.timeAfterSunrise);
   if (!timeElement) return;
 
-  const timePassed = getTimeDifference(weatherDetails.sunrise, weatherDetails.time);
+  const timePassed = getTimeDifference(weatherData.sunrise, weatherData.time);
   timeElement.textContent = `Прошло: ${timePassed}`;
 };
 
-// Функция для обновления времени до заката
-const updateTimeBeforeSunset = (card) => {
+const updateTimeBeforeSunset = (card, weatherData) => {
   const timeElement = card.querySelector(selectors.timeBeforeSunset);
   if (!timeElement) return;
 
-  const timeLeft = getTimeDifference(weatherDetails.time, weatherDetails.sunset);
+  const timeLeft = getTimeDifference(weatherData.time, weatherData.sunset);
   timeElement.textContent = `Осталось: ${timeLeft}`;
 };
 
-const updateCardData = (card) => {
+const updateCardData = (card, weatherData) => {
   const valueElement = card.querySelector(selectors.cardValue);
   const headerElement = card.querySelector(selectors.cardHeader);
 
@@ -136,6 +124,25 @@ const updateCardData = (card) => {
 
   const detailType = headerElement.textContent.toLowerCase();
 
+  // Создаем мапы на основе загруженных данных
+  const unitMap = {
+    'влажность': ` ${formatUnit(weatherData.units?.humidity || '%')}`,
+    'давление': ` ${formatUnit(weatherData.units?.pressure || 'hPa')}`,
+    'видимость': ` ${formatUnit(weatherData.units?.visibility || 'km')}`,
+    'рассвет': '',
+    'закат': '',
+    'сила ветра': ` ${formatUnit(weatherData.units?.wind || 'm/s')}`
+  };
+
+  const valueMap = {
+    'влажность': weatherData.humidity,
+    'давление': weatherData.pressure,
+    'видимость': weatherData.visibility,
+    'рассвет': weatherData.sunrise,
+    'закат': weatherData.sunset,
+    'сила ветра': weatherData.wind
+  };
+
   if (valueMap[detailType] === undefined) {
     console.warn(`Неизвестный тип данных: ${detailType}`);
     return;
@@ -144,28 +151,32 @@ const updateCardData = (card) => {
   let value = valueMap[detailType];
   const unit = unitMap[detailType] || '';
 
-  // Обновляем ползунок
   if (detailType !== 'рассвет' && detailType !== 'закат') {
-    updateProgressInput(card, detailType, value);
+    updateProgressInput(card, detailType, value, weatherData);
   }
 
-  // Обновляем дополнительную информацию для рассвета и заката
   if (detailType === 'рассвет') {
-    updateTimeAfterSunrise(card);
+    updateTimeAfterSunrise(card, weatherData);
     value = formatTime(value);
   } else if (detailType === 'закат') {
-    updateTimeBeforeSunset(card);
+    updateTimeBeforeSunset(card, weatherData);
     value = formatTime(value);
   }
 
   valueElement.textContent = `${value}${unit}`;
 };
 
-export const initWeatherCards = () => {
+export const initWeatherCards = async () => {
   if (!selectors.cards.length) {
     console.warn('Карточки погоды не найдены на странице');
     return;
   }
 
-  selectors.cards.forEach(updateCardData);
+  const weatherData = await loadWeatherData();
+  if (!weatherData) {
+    console.error('Не удалось загрузить данные погоды');
+    return;
+  }
+
+  selectors.cards.forEach(card => updateCardData(card, weatherData));
 };
