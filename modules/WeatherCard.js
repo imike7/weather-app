@@ -1,3 +1,4 @@
+/*
 // Конфигурация путей и селекторов
 const WEATHER_DATA_PATH = "data/data.json";
 
@@ -65,6 +66,7 @@ const getTimeDifference = (startTime, endTime) => {
 
 const updateProgressInput = (card, detailType, value) => {
   const progressInput = card.querySelector(selectors.cardProgress);
+  progressInput.style.setProperty('--progress-percent', `${percent}%`);
   if (!progressInput) return;
 
   const progressConfig = {
@@ -180,3 +182,92 @@ export const initWeatherCards = async () => {
 
   selectors.cards.forEach(card => updateCardData(card, weatherData));
 };
+*/
+
+class WeatherCard {
+  selectors = {
+    root: '[data-js-weather-main]',
+  };
+
+  stateClasses = {
+    isVisible: 'is-visible',
+  }
+
+  data = 'data/data.json'
+
+  constructor() {
+    this.rootElement = document.querySelector(this.selectors.root)
+    this.weatherData = null;
+    this.render()
+    this.init()
+  }
+
+  async loadWeatherData() {
+    const response = await fetch(this.data)
+    if (!response.ok) {
+      throw new Error('Failed to load weather data')
+    }
+    this.weatherData = await response.json()
+  }
+
+  formatRussianDate(isoString) {
+    const date = new Date(isoString);
+
+    return new Intl.DateTimeFormat('ru-RU', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long'
+    }).format(date);
+  }
+
+  formatTime(isoString) {
+    const date = new Date(isoString)
+    const timeString = date.toLocaleTimeString('ru-Ru', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    })
+    return timeString
+  }
+
+
+  async init() {
+    try {
+      await this.loadWeatherData()
+      this.render()
+    } catch (error) {
+      console.error('Ошибка загрузки данных погоды:', error)
+    }
+  }
+
+  render() {
+    if (!this.weatherData) return
+
+    this.rootElement.innerHTML = `
+      <div class="weather-today__main">
+        <div class="weather-today__header">
+          <h2 class="weather-today__city">${this.weatherData.city}</h2>
+          <p class="weather-today__date">
+            <time datetime="2024-01-06">${this.formatRussianDate(this.weatherData.date.current)}</time>
+          </p>
+          <p class="weather-today__time">
+             <time datetime="">${this.formatTime(this.weatherData.date.current)}</time>
+          </p>
+        </div>
+        <div class="weather-today__temperature">${this.weatherData.currentWeather.temperature}</div>
+        <div class="weather-today__other-info">
+          <div class="weather-today__other-info-main">
+            <svg class="weather-today__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <use xlink:href="${this.weatherData.currentWeather.condition.src}"></use>
+            </svg>
+            <span>${this.weatherData.currentWeather.condition.caption}</span>
+          </div>
+          <p class="weather-today__feels-like">Ощущается как ${this.weatherData.currentWeather.condition.feelTemp}${this.weatherData.currentWeather.init}</p>
+        </div>
+      </div>
+    `
+
+  }
+}
+
+export default WeatherCard

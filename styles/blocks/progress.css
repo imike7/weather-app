@@ -1,78 +1,149 @@
 .progress {
-  height: var(--space-xs);
+  --track-height: var(--space-xs);
+  --circle-size: var(--space-xs);
+  --mask-size: calc(var(--circle-size) + 4px);
+  --mask-transparent: radial-gradient(
+    circle at calc(var(--circle-size) / 2 + (100% - var(--circle-size)) * var(--center-circle) / 100) center,
+    black calc(var(--track-height) / 2),
+    transparent calc(var(--track-height) / 2),
+    transparent calc(var(--mask-size) / 2),
+    black calc(var(--mask-size) / 2)
+  );
+
+  appearance: none;
   width: 100%;
+  height: var(--circle-size);
   -webkit-appearance: none;
   background: var(--Netural-tone-200);
   border-radius: 4px;
   outline: none;
-  transition: background 0.3s;
   margin: 0;
 
-  /* Маска для прозрачной области вокруг ползунка */
-  mask: radial-gradient(
-    circle at var(--thumb-position, 50%) 50%,
-    transparent 0,
-    transparent 6px,
-    black 6px,
-    black 100%
-  );
-  -webkit-mask: radial-gradient(
-    circle at var(--thumb-position, 50%) 50%,
-    transparent 0,
-    transparent 6px,
-    black 6px,
-    black 100%
-  );
+
+  /*
+  --progress-percent: 50%;
+  background: transparent;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: var(--progress-percent);
+    height: var(--track-height);
+    background: var(--Netural-filled-200);
+    border-radius: var(--track-height) 0 0 var(--track-height);
+    pointer-events: none;
+  }
+  */
+
+  &:focus {
+    outline: none;
+  }
+
+  &::-webkit-slider-runnable-track {
+    height: var(--track-height);
+    width: 100%;
+    background-color: var(--Netural-tone-100);
+    border-radius: var(--track-height);
+    mask: var(--mask-transparent);
+  }
 
   /* Стиль для трека в Firefox */
   &::-moz-range-track {
-    background: var(--Netural-tone-200);
+    height: var(--track-height);
+    width: 100%;
+    background-color: var(--Netural-tone-200);
     border-radius: 4px;
+    mask: var(--mask-transparent);
+  }
+
+  &::-ms-track {
+    background: transparent;
+    border-color: transparent;
+    color: transparent;
+    width: 100%;
     height: var(--space-xs);
+    border-radius: var(--border-radius);
   }
 
   /* Стиль для ползунка в WebKit */
   &::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 8px;
-    height: 8px;
     border-radius: 50%;
-    background: var(--Netural-filled-100);
+    background-color: var(--Netural-filled-100);
     cursor: pointer;
-    border: 2px solid var(--Netural-tone-100);
     position: relative;
+    width: var(--circle-size);
+    height: var(--circle-size);
+    border: none;
     z-index: 1;
   }
 
   /* Стиль для ползунка в Firefox */
   &::-moz-range-thumb {
-    width: 12px;
-    height: 12px;
     border-radius: 50%;
-    background: var(--Netural-filled-100);
+    background-color: var(--Netural-filled-100);
     cursor: pointer;
-    border: 2px solid var(--Netural-tone-100);
+    appearance: none;
+    width: var(--circle-size);
+    height: var(--circle-size);
+    border: none;
+  }
+
+  &::-ms-thumb {
+    appearance: none;
+    width: var(--circle-size);
+    height: var(--circle-size);
+    background-color: var(--Netural-filled-100);
+    border-radius: 50%;
+    border: none;
   }
 }
 
-.progress--gray {
-  background: var(--Progress);
-
-  /* Маска для серого варианта */
-  mask: radial-gradient(
-    circle at var(--thumb-position, 50%) 50%,
-    transparent 0,
-    transparent 6px,
-    black 6px,
-    black 100%
-  );
-  -webkit-mask: radial-gradient(
-    circle at var(--thumb-position, 50%) 50%,
-    transparent 0,
-    transparent 6px,
-    black 6px,
-    black 100%
-  );
+.progress--line {
+  --box-shadow: 1px 0 3px 1px rgba(17, 17, 26, 0.08);
+  --background-progress-bar: var(--Netural-filled-200);
+  &::-webkit-slider-runnable-track {
+    background: var(--background-progress-bar);
+  }
+  &::-moz-range-track {
+    background: var(--background-progress-bar);
+  }
+  &::-ms-track {
+    background: var(--background-progress-bar);
+  }
 }
+
+.progress--pressure {
+  --background-pressure-bar: radial-gradient(
+    50% 9453.13% at 50% 50%,
+    rgba(84, 84, 84, 0.4) 0%,
+    rgba(138, 138, 138, 0.4) 45.12%,
+    var(--Netural-filled-200) 100%,
+    rgba(218, 218, 218, 0.4) 100%
+  );
+  &::-webkit-slider-thumb {
+    background-color: var(--Netural-tone-100);
+  }
+  &::-moz-range-thumb {
+    background-color: var(--Netural-tone-100);
+  }
+  &::-ms-thumb {
+    background-color: var(--Netural-tone-100);
+  }
+  &::-webkit-slider-runnable-track {
+    background: var(--background-pressure-bar);
+  }
+  &::-moz-range-track {
+    background: var(--background-pressure-bar);
+  }
+  &::-ms-track {
+    background: var(--background-pressure-bar);
+  }
+}
+
 
