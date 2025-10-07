@@ -1,3 +1,17 @@
+.weather-card {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-m);
+}
+
+.weather-card__item {
+  width: 158px;
+  height: 196px;
+  background: var(--Netural-tone-100);
+  border-radius: var(--space-xs);
+  list-style: none;
+}
+
 .weather-card__inner {
   padding: var(--space-m);
   display: grid;
@@ -17,23 +31,32 @@
   line-height: 1.25;
 }
 
+.weather-card__icon {
+  opacity: 0.7;
+}
+
 .weather-card__value {
   font-size: 32px;
   line-height: 1;
 }
 
-.weather-card__details {
+.weather-card__footer {
   display: grid;
   row-gap: var(--space-xs);
 }
 
-.weather-card__details-values {
+.weather-card__description {
   display: flex;
   justify-content: center;
   align-items: center;
   color: var(--Netural-filled-800);
   font-size: 12px;
   line-height: calc(16 / 12);
+
+  &:has(span + span) {
+    display: flex;
+    justify-content: space-between;
+  }
 }
 
 .weather-card__details-values--wide {

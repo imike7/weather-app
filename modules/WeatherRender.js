@@ -183,91 +183,176 @@ export const initWeatherCards = async () => {
   selectors.cards.forEach(card => updateCardData(card, weatherData));
 };
 */
+const meteoData = 'data/data.json'
 
-class WeatherCard {
+class WeatherRender {
   selectors = {
-    root: '[data-js-weather-main]',
+    root: '[data-js-weather-render]',
+    mainCard: '[data-js-weather-main]',
+    cards: '[data-js-weather-cards]'
   };
-
-  stateClasses = {
-    isVisible: 'is-visible',
-  }
-
-  data = 'data/data.json'
 
   constructor() {
     this.rootElement = document.querySelector(this.selectors.root)
+    this.mainCardElement = this.rootElement.querySelector(this.selectors.mainCard)
+    this.cardsContainerElement = this.rootElement.querySelector(this.selectors.cards)
     this.weatherData = null;
-    this.render()
     this.init()
   }
 
   async loadWeatherData() {
-    const response = await fetch(this.data)
+    const response = await fetch(meteoData)
     if (!response.ok) {
       throw new Error('Failed to load weather data')
     }
-    this.weatherData = await response.json()
+    return response.json()
   }
 
-  formatRussianDate(isoString) {
+  formatDate(isoString) {
     const date = new Date(isoString);
 
-    return new Intl.DateTimeFormat('ru-RU', {
+    const formatedDate =  new Intl.DateTimeFormat('ru-RU', {
       weekday: 'long',
-      day: 'numeric',
+      day: '2-digit',
       month: 'long'
     }).format(date);
+
+    return formatedDate.charAt(0).toUpperCase() + formatedDate.slice(1);
   }
 
   formatTime(isoString) {
     const date = new Date(isoString)
-    const timeString = date.toLocaleTimeString('ru-Ru', {
+    return date.toLocaleTimeString('ru-RU', {
       hour: '2-digit',
       minute: '2-digit',
       hour12: false,
     })
-    return timeString
   }
 
+  calculateTimeDifference(startTime, endTime) {
+    const start = new Date(startTime)
+    const end = new Date(endTime)
+    const diffMs = end - start
+
+    const hours = Math.floor(diffMs / (1000 * 60 * 60));
+    const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+
+    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+  }
+
+  getPressureText(pressure) {
+    if (pressure > 760) return "Повышенное"
+    if (pressure < 750) return "Пониженное"
+    return "Нормальное"
+  }
+
+  createUserElement(userInfo) {
+    const divElement = document.createElement('div');
+    divElement.className = 'main-card__inner';
+    divElement.innerHTML = `
+      <div class="main-card__header">
+        <h2 class="main-card__city">${userInfo.city}</h2>
+        <p class="main-card__date">
+          <time datetime="2024-01-06">${this.formatDate(userInfo.date.current)}</time>
+        </p>
+        <p class="main-card__time">
+           <time datetime="">${this.formatTime(userInfo.date.current)}</time>
+        </p>
+      </div>
+      <p class="main-card__temperature">${userInfo.currentWeather.temperature}${userInfo.currentWeather.init}</p>
+      <div class="main-card__other-info">
+        <div class="main-card__other-info-main">
+          <svg class="main-card__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <use href="${userInfo.currentWeather.condition.src}"></use>
+          </svg>
+          <span>${userInfo.currentWeather.condition.caption}</span>
+        </div>
+        <p class="main-card__feels-like">Ощущается как ${userInfo.currentWeather.condition.feelTemp}${userInfo.currentWeather.init}</p>
+    `
+    return divElement;
+  }
+
+  getVisibilityText(visibility) {
+    if (visibility >= 30) return "Хорошая"
+    if (visibility >= 10) return "Нормальная"
+    return "Плохая"
+  }
+
+  createDetailedCard(dataItem) {
+    let descriptionFragment = ""
+    if (dataItem.description.includes("~@~")) {
+      descriptionFragment = dataItem.description.split("~@~").map(item => `<span>${item}</span>`).join("")
+    } else {
+      descriptionFragment = dataItem.description
+    }
+
+    let meteobarFragment = ""
+    if (dataItem.meteobar) {
+      meteobarFragment = `
+        <input
+          class="weather-card__meteobar weather-card__meteobar--${dataItem.meteobar.type}"
+          type="range"
+          min="${dataItem.meteobar.min}"
+          max="${dataItem.meteobar.max}"
+          value="${dataItem.meteobar.value}"
+          disabled
+          style="--center-circle: ${dataItem.meteobar.value}"
+        >
+      `
+    }
+
+    const card = document.createElement('li');
+    card.className = "weather-card__item"
+    card.innerHTML = `
+      <div class="weather-card__inner">
+        <div class="weather-card__values">
+          <h3 class="weather-card__header">${dataItem.title}</h3>
+          <svg class="weather-card__icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+              <use href="images/general.svg#${dataItem.src}"></use>
+          </svg>
+          <output
+            class="weather-card__value"
+            role="status"
+            name="meteobar-value"
+          >
+            ${dataItem.value}
+          </output>
+        </div>
+        <div class="weather-card__footer">
+          ${meteobarFragment}
+          <span class="weather-card__description">${descriptionFragment}</span>
+        </div>
+      </div> 
+    `
+    return card;
+  }
+
+  renderUser(userInfo, fragment) {
+    fragment.appendChild(this.createUserElement(userInfo))
+  }
+
+  renderCards(detailedInfo) {
+    const fragment = document.createDocumentFragment();
+    detailedInfo.forEach((dataItem) => {
+      fragment.appendChild(this.createDetailedCard(dataItem))
+    })
+    this.cardsContainerElement.innerHTML = ""
+    this.cardsContainerElement.appendChild(fragment)
+  }
 
   async init() {
     try {
-      await this.loadWeatherData()
-      this.render()
+      const data = await this.loadWeatherData()
+      const mainFragment = document.createDocumentFragment()
+
+      this.renderUser(data, mainFragment)
+      this.mainCardElement.appendChild(mainFragment)
+
+      this.renderCards(data.detailed)
     } catch (error) {
       console.error('Ошибка загрузки данных погоды:', error)
     }
   }
-
-  render() {
-    if (!this.weatherData) return
-
-    this.rootElement.innerHTML = `
-      <div class="weather-today__main">
-        <div class="weather-today__header">
-          <h2 class="weather-today__city">${this.weatherData.city}</h2>
-          <p class="weather-today__date">
-            <time datetime="2024-01-06">${this.formatRussianDate(this.weatherData.date.current)}</time>
-          </p>
-          <p class="weather-today__time">
-             <time datetime="">${this.formatTime(this.weatherData.date.current)}</time>
-          </p>
-        </div>
-        <div class="weather-today__temperature">${this.weatherData.currentWeather.temperature}</div>
-        <div class="weather-today__other-info">
-          <div class="weather-today__other-info-main">
-            <svg class="weather-today__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-              <use xlink:href="${this.weatherData.currentWeather.condition.src}"></use>
-            </svg>
-            <span>${this.weatherData.currentWeather.condition.caption}</span>
-          </div>
-          <p class="weather-today__feels-like">Ощущается как ${this.weatherData.currentWeather.condition.feelTemp}${this.weatherData.currentWeather.init}</p>
-        </div>
-      </div>
-    `
-
-  }
 }
 
-export default WeatherCard
+export default WeatherRender

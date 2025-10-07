@@ -1,4 +1,4 @@
-.progress {
+.weather-card__meteobar {
   --track-height: var(--space-xs);
   --circle-size: var(--space-xs);
   --mask-size: calc(var(--circle-size) + 4px);
@@ -9,35 +9,11 @@
     transparent calc(var(--mask-size) / 2),
     black calc(var(--mask-size) / 2)
   );
-
   appearance: none;
   width: 100%;
   height: var(--circle-size);
-  -webkit-appearance: none;
-  background: var(--Netural-tone-200);
-  border-radius: 4px;
-  outline: none;
-  margin: 0;
-
-
-  /*
-  --progress-percent: 50%;
   background: transparent;
-  position: relative;
-
-  &::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: var(--progress-percent);
-    height: var(--track-height);
-    background: var(--Netural-filled-200);
-    border-radius: var(--track-height) 0 0 var(--track-height);
-    pointer-events: none;
-  }
-  */
+  margin: 0;
 
   &:focus {
     outline: none;
@@ -46,7 +22,7 @@
   &::-webkit-slider-runnable-track {
     height: var(--track-height);
     width: 100%;
-    background-color: var(--Netural-tone-100);
+    background-color: var(--Netural-filled-200);
     border-radius: var(--track-height);
     mask: var(--mask-transparent);
   }
@@ -55,7 +31,7 @@
   &::-moz-range-track {
     height: var(--track-height);
     width: 100%;
-    background-color: var(--Netural-tone-200);
+    background-color: var(--Netural-filled-200);
     border-radius: 4px;
     mask: var(--mask-transparent);
   }
@@ -71,26 +47,23 @@
 
   /* Стиль для ползунка в WebKit */
   &::-webkit-slider-thumb {
-    -webkit-appearance: none;
+    /*-webkit-appearance: none;*/
     appearance: none;
-    border-radius: 50%;
-    background-color: var(--Netural-filled-100);
-    cursor: pointer;
-    position: relative;
     width: var(--circle-size);
     height: var(--circle-size);
+    border-radius: 50%;
+    background-color: var(--Netural-filled-100);
     border: none;
-    z-index: 1;
   }
 
   /* Стиль для ползунка в Firefox */
   &::-moz-range-thumb {
-    border-radius: 50%;
-    background-color: var(--Netural-filled-100);
-    cursor: pointer;
     appearance: none;
     width: var(--circle-size);
     height: var(--circle-size);
+    background-color: var(--Netural-filled-100);
+    border-radius: 50%;
+    /*cursor: pointer;*/
     border: none;
   }
 
@@ -104,10 +77,10 @@
   }
 }
 
-.progress--line {
+.weather-card__meteobar--progress {
   --box-shadow: 1px 0 3px 1px rgba(17, 17, 26, 0.08);
-  --background-progress-bar: var(--Netural-filled-200);
   &::-webkit-slider-runnable-track {
+  --background-progress-bar: var(--Netural-tone-200);
     background: var(--background-progress-bar);
   }
   &::-moz-range-track {
@@ -118,7 +91,7 @@
   }
 }
 
-.progress--pressure {
+.weather-card__meteobar--pressure {
   --background-pressure-bar: radial-gradient(
     50% 9453.13% at 50% 50%,
     rgba(84, 84, 84, 0.4) 0%,
@@ -127,13 +100,13 @@
     rgba(218, 218, 218, 0.4) 100%
   );
   &::-webkit-slider-thumb {
-    background-color: var(--Netural-tone-100);
+    background-color: var(--Netural-filled-100);
   }
   &::-moz-range-thumb {
-    background-color: var(--Netural-tone-100);
+    background-color: var(--Netural-filled-100);
   }
   &::-ms-thumb {
-    background-color: var(--Netural-tone-100);
+    background-color: var(--Netural-filled-100);
   }
   &::-webkit-slider-runnable-track {
     background: var(--background-pressure-bar);

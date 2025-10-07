@@ -1,57 +1,69 @@
 .weather-today {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns:1fr 1fr;
   column-gap: var(--space-m);
 }
 
-.weather-today__main {
-  width: 534px;
+.main-card__inner {
+  min-width: 534px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  align-items: stretch;
+  align-items: center;
   padding: var(--space-xs);
-  row-gap: var(--space-l);
+  row-gap: var(--space-xl);
+  line-height: 1.2;
 }
 
-.weather-today__main > * {
+.main-card__inner > * {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: var(--space-xxs);
+  gap: var(--space-xs);
 }
 
-.weather-today__header {
+.main-card__header {
   flex-direction: column;
-  row-gap: var(--space-xxs);
+  row-gap: var(--space-xs);
   align-self: stretch;
 }
 
-.weather-today__city {
+.main-card__city {
   font-weight: 700;
   line-height: calc(32 / 24);
 }
 
-.weather-today__temperature {
+.main-card__temperature {
   text-align: center;
   font-size: 112px;
   font-weight: 700;
   line-height: 1;
 }
 
-.weather-today__other-info {
+.main-card__other-info {
   flex-direction: column;
 }
 
-.weather-today__other-info-main{
+.main-card__other-info-main{
   display: flex;
   justify-content: center;
   align-items: center;
   column-gap: var(--space-xs);
+
+  & img {
+    width: 24px;
+    height: 24px;
+  }
 }
 
-
-.weather-today__icon {
+.main-card__icon {
   width: 24px;
   height: 24px;
+}
+
+.weather-today__cards {
+  display: grid;
+  gap: var(--space-m);
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
 }
