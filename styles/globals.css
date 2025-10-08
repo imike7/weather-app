@@ -1,5 +1,5 @@
 body {
-  min-width: 1280px;
+  /*min-width: 1280px;*/
   padding-block: var(--space-l);
   font-family: var(--font-family-base), sans-serif;
   font-variant-numeric: lining-nums proportional-nums;

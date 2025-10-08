@@ -189,7 +189,7 @@ class WeatherRender {
   selectors = {
     root: '[data-js-weather-render]',
     mainCard: '[data-js-weather-main]',
-    cards: '[data-js-weather-cards]'
+    cards: '[data-js-cards]'
   };
 
   constructor() {
@@ -229,23 +229,6 @@ class WeatherRender {
     })
   }
 
-  calculateTimeDifference(startTime, endTime) {
-    const start = new Date(startTime)
-    const end = new Date(endTime)
-    const diffMs = end - start
-
-    const hours = Math.floor(diffMs / (1000 * 60 * 60));
-    const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
-
-    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
-  }
-
-  getPressureText(pressure) {
-    if (pressure > 760) return "Повышенное"
-    if (pressure < 750) return "Пониженное"
-    return "Нормальное"
-  }
-
   createUserElement(userInfo) {
     const divElement = document.createElement('div');
     divElement.className = 'main-card__inner';
@@ -272,6 +255,23 @@ class WeatherRender {
     return divElement;
   }
 
+  calculateTimeDifference(startTime, endTime) {
+    const start = new Date(startTime)
+    const end = new Date(endTime)
+    const diffMs = end - start
+
+    const hours = Math.floor(diffMs / (1000 * 60 * 60));
+    const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+
+    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+  }
+
+  getPressureText(pressure) {
+    if (pressure > 760) return "Повышенное"
+    if (pressure < 750) return "Пониженное"
+    return "Нормальное"
+  }
+
   getVisibilityText(visibility) {
     if (visibility >= 30) return "Хорошая"
     if (visibility >= 10) return "Нормальная"
@@ -290,7 +290,7 @@ class WeatherRender {
     if (dataItem.meteobar) {
       meteobarFragment = `
         <input
-          class="weather-card__meteobar weather-card__meteobar--${dataItem.meteobar.type}"
+          class="cards__meteobar cards__meteobar--${dataItem.meteobar.type}"
           type="range"
           min="${dataItem.meteobar.min}"
           max="${dataItem.meteobar.max}"
@@ -302,25 +302,25 @@ class WeatherRender {
     }
 
     const card = document.createElement('li');
-    card.className = "weather-card__item"
+    card.className = "cards__item"
     card.innerHTML = `
-      <div class="weather-card__inner">
-        <div class="weather-card__values">
-          <h3 class="weather-card__header">${dataItem.title}</h3>
-          <svg class="weather-card__icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+      <div class="cards__inner">
+        <div class="cards__values">
+          <h3 class="cards__header">${dataItem.title}</h3>
+          <svg class="cards__icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
               <use href="images/general.svg#${dataItem.src}"></use>
           </svg>
           <output
-            class="weather-card__value"
+            class="cards__value"
             role="status"
             name="meteobar-value"
           >
             ${dataItem.value}
           </output>
         </div>
-        <div class="weather-card__footer">
+        <div class="cards__footer">
           ${meteobarFragment}
-          <span class="weather-card__description">${descriptionFragment}</span>
+          <span class="cards__description">${descriptionFragment}</span>
         </div>
       </div> 
     `

@@ -7,7 +7,8 @@
 @import "styles/blocks/header.css";
 @import "styles/blocks/search.css";
 @import "styles/blocks/weather-today.css";
-@import "styles/blocks/weather-card.css";
+@import "styles/blocks/main-card.css";
+@import "styles/blocks/cards.css";
 @import "styles/blocks/progress.css";
 @import "styles/blocks/slider.css";
 @import "styles/blocks/footer.css";
