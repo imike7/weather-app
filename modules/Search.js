@@ -1,5 +1,3 @@
-import debounce from "../utils/debounce.js";
-
 class Search {
   selectors = {
     input: '[data-js-search-input]',
@@ -14,6 +12,18 @@ class Search {
       console.log(this.inputElement.value)
   }
 
+  debounce = (func, delay) => {
+    let timeoutId;
+    return function(...args) {
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        func.apply(this, args);
+      }, delay);
+    };
+  };
+
+  debouncedLog = this.debounce(this.logInputValue, 300)
+
   handleInput = () => {
     this.debouncedLog()
   }
@@ -23,8 +33,6 @@ class Search {
       event.preventDefault()
     }
   }
-
-  debouncedLog = debounce(this.logInputValue, 300)
 
   bindEvents() {
     this.inputElement.addEventListener('input', this.handleInput)

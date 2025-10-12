@@ -1,188 +1,3 @@
-/*
-// Конфигурация путей и селекторов
-const WEATHER_DATA_PATH = "data/data.json";
-
-const selectors = {
-  cards: document.querySelectorAll('[data-js-card]'),
-  cardValue: '[data-js-card-value]',
-  cardHeader: '[data-js-card-header]',
-  cardProgress: '[data-js-card-progress]',
-  timeAfterSunrise: '[data-js-time-after-sunrise]',
-  timeBeforeSunset: '[data-js-time-before-sunset]'
-};
-
-// Функция для загрузки данных
-const loadWeatherData = async () => {
-  try {
-    const response = await fetch(WEATHER_DATA_PATH);
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    return await response.json();
-  } catch (error) {
-    console.error('Ошибка загрузки данных погоды:', error);
-    return null;
-  }
-};
-
-const formatUnit = (unit) => {
-  const unitMap = {
-    'km': 'км',
-    'm/s': 'м/с',
-    '%': '%',
-    'hPa': ' гПа'
-  };
-  return unitMap[unit] || unit;
-};
-
-// Функции для работы со временем остаются без изменений
-const formatTime = (dateString) => {
-  try {
-    const date = new Date(dateString);
-    const hours = date.getHours();
-    const minutes = date.getMinutes();
-    return `${hours}:${String(minutes).padStart(2, '0')}`;
-  } catch (error) {
-    return dateString;
-  }
-};
-
-const getTimeDifference = (startTime, endTime) => {
-  try {
-    const start = new Date(startTime);
-    const end = new Date(endTime);
-    const diffMs = end - start;
-
-    if (diffMs < 0) return '00:00';
-
-    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-    const diffMinutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
-
-    return `${String(diffHours).padStart(2, '0')}:${String(diffMinutes).padStart(2, '0')}`;
-  } catch (error) {
-    return '00:00';
-  }
-};
-
-const updateProgressInput = (card, detailType, value) => {
-  const progressInput = card.querySelector(selectors.cardProgress);
-  progressInput.style.setProperty('--progress-percent', `${percent}%`);
-  if (!progressInput) return;
-
-  const progressConfig = {
-    'влажность': {
-      min: 0,
-      max: 100,
-      getValue: (val) => val
-    },
-    'давление': {
-      min: 0,
-      max: 1000,
-      getValue: (val) => val
-    },
-    'видимость': {
-      min: 0,
-      max: 100,
-      getValue: (val) => val
-    },
-  };
-
-  const config = progressConfig[detailType];
-  if (config) {
-    progressInput.min = config.min;
-    progressInput.max = config.max;
-    progressInput.value = config.getValue(value);
-
-    const percent = ((progressInput.value - progressInput.min) /
-      (progressInput.max - progressInput.min)) * 100;
-    progressInput.style.setProperty('--thumb-position', `${percent}%`);
-  }
-};
-
-const updateTimeAfterSunrise = (card, weatherData) => {
-  const timeElement = card.querySelector(selectors.timeAfterSunrise);
-  if (!timeElement) return;
-
-  const timePassed = getTimeDifference(weatherData.sunrise, weatherData.time);
-  timeElement.textContent = `Прошло: ${timePassed}`;
-};
-
-const updateTimeBeforeSunset = (card, weatherData) => {
-  const timeElement = card.querySelector(selectors.timeBeforeSunset);
-  if (!timeElement) return;
-
-  const timeLeft = getTimeDifference(weatherData.time, weatherData.sunset);
-  timeElement.textContent = `Осталось: ${timeLeft}`;
-};
-
-const updateCardData = (card, weatherData) => {
-  const valueElement = card.querySelector(selectors.cardValue);
-  const headerElement = card.querySelector(selectors.cardHeader);
-
-  if (!headerElement || !valueElement) {
-    console.warn('Не найдены элементы карточки:', card);
-    return;
-  }
-
-  const detailType = headerElement.textContent.toLowerCase();
-
-  // Создаем мапы на основе загруженных данных
-  const unitMap = {
-    'влажность': ` ${formatUnit(weatherData.units?.humidity || '%')}`,
-    'давление': ` ${formatUnit(weatherData.units?.pressure || 'hPa')}`,
-    'видимость': ` ${formatUnit(weatherData.units?.visibility || 'km')}`,
-    'рассвет': '',
-    'закат': '',
-    'сила ветра': ` ${formatUnit(weatherData.units?.wind || 'm/s')}`
-  };
-
-  const valueMap = {
-    'влажность': weatherData.humidity,
-    'давление': weatherData.pressure,
-    'видимость': weatherData.visibility,
-    'рассвет': weatherData.sunrise,
-    'закат': weatherData.sunset,
-    'сила ветра': weatherData.wind
-  };
-
-  if (valueMap[detailType] === undefined) {
-    console.warn(`Неизвестный тип данных: ${detailType}`);
-    return;
-  }
-
-  let value = valueMap[detailType];
-  const unit = unitMap[detailType] || '';
-
-  if (detailType !== 'рассвет' && detailType !== 'закат') {
-    updateProgressInput(card, detailType, value, weatherData);
-  }
-
-  if (detailType === 'рассвет') {
-    updateTimeAfterSunrise(card, weatherData);
-    value = formatTime(value);
-  } else if (detailType === 'закат') {
-    updateTimeBeforeSunset(card, weatherData);
-    value = formatTime(value);
-  }
-
-  valueElement.textContent = `${value}${unit}`;
-};
-
-export const initWeatherCards = async () => {
-  if (!selectors.cards.length) {
-    console.warn('Карточки погоды не найдены на странице');
-    return;
-  }
-
-  const weatherData = await loadWeatherData();
-  if (!weatherData) {
-    console.error('Не удалось загрузить данные погоды');
-    return;
-  }
-
-  selectors.cards.forEach(card => updateCardData(card, weatherData));
-};
-*/
 const meteoData = 'data/data.json'
 
 class WeatherRender {
@@ -192,41 +7,95 @@ class WeatherRender {
     cards: '[data-js-cards]'
   };
 
+  weatherTypes = {
+    sunrise: 'Рассвет',
+    sunset: 'Закат',
+    pressure: 'Давление',
+    visibility: 'Видимость'
+  }
+
+  pressureStates = {
+    high: 'Повышенное',
+    low: 'Пониженное',
+    normal: 'Нормальное'
+  }
+
+  visibilityStates = {
+    good: 'Хорошая',
+    normal: 'Нормальная',
+    poor: 'Плохая'
+  }
+
+  textTemplates = {
+    feelsLike: 'Ощущается как',
+    timePassed: 'Прошло',
+    timeLeft: 'Осталось',
+    descriptionSeparator: '~@~'
+  }
+
+  thresholds = {
+    pressureHigh: 760,
+    pressureLow: 750,
+    visibilityGood: 30,
+    visibilityNormal: 10
+  }
+
+  errorMessages = {
+    dataLoadError: 'Ошибка загрузки данных погоды:',
+    missingElementError: 'Элемент не найден',
+    timeFormatError: 'Ошибка форматирования времени:',
+    dateformatError: 'Ошибка форматирования даты:',
+    timeDefault: '--:--',
+  }
+
   constructor() {
     this.rootElement = document.querySelector(this.selectors.root)
     this.mainCardElement = this.rootElement.querySelector(this.selectors.mainCard)
     this.cardsContainerElement = this.rootElement.querySelector(this.selectors.cards)
     this.weatherData = null;
+    if (!this.rootElement || !this.mainCardElement || !this.cardsContainerElement) {
+      console.error(this.errorMessages.missingElementError)
+    }
     this.init()
   }
 
   async loadWeatherData() {
     const response = await fetch(meteoData)
     if (!response.ok) {
-      throw new Error('Failed to load weather data')
+      throw new Error(this.errorMessages.dataLoadError)
     }
     return response.json()
   }
 
   formatDate(isoString) {
-    const date = new Date(isoString);
+    try {
+      const date = new Date(isoString);
 
-    const formatedDate =  new Intl.DateTimeFormat('ru-RU', {
-      weekday: 'long',
-      day: '2-digit',
-      month: 'long'
-    }).format(date);
+      const formatedDate =  new Intl.DateTimeFormat('ru-RU', {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long'
+      }).format(date);
 
-    return formatedDate.charAt(0).toUpperCase() + formatedDate.slice(1);
+      return formatedDate.charAt(0).toUpperCase() + formatedDate.slice(1);
+    } catch (error) {
+      console.error(this.errorMessages.dateformatError, error);
+    }
   }
 
   formatTime(isoString) {
-    const date = new Date(isoString)
-    return date.toLocaleTimeString('ru-RU', {
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    })
+    if (!isoString) return this.errorMessages.timeDefault
+
+    try {
+      const date = new Date(isoString)
+      return date.toLocaleTimeString('ru-RU', {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: false,
+      })
+    } catch (error) {
+      console.error(this.errorMessages.timeFormatError, error)
+    }
   }
 
   createUserElement(userInfo) {
@@ -242,23 +111,37 @@ class WeatherRender {
            <time datetime="">${this.formatTime(userInfo.date.current)}</time>
         </p>
       </div>
-      <p class="main-card__temperature">${userInfo.currentWeather.temperature}${userInfo.currentWeather.init}</p>
+      <p class="main-card__temperature">
+        ${userInfo.currentWeather.temperature}${userInfo.currentWeather.unit}
+      </p>
       <div class="main-card__other-info">
         <div class="main-card__other-info-main">
-          <svg class="main-card__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <svg 
+            class="main-card__icon" 
+            viewBox="0 0 24 24" 
+            width="24" 
+            height="24" 
+            aria-hidden="true"
+          >
             <use href="${userInfo.currentWeather.condition.src}"></use>
           </svg>
           <span>${userInfo.currentWeather.condition.caption}</span>
         </div>
-        <p class="main-card__feels-like">Ощущается как ${userInfo.currentWeather.condition.feelTemp}${userInfo.currentWeather.init}</p>
+        <p class="main-card__feels-like">
+          ${this.textTemplates.feelsLike} 
+          ${userInfo.currentWeather.condition.feelTemp} 
+          ${userInfo.currentWeather.unit}
+        </p>
     `
     return divElement;
   }
 
-  calculateTimeDifference(startTime, endTime) {
-    const start = new Date(startTime)
+  calculateTimeDifference(endTime) {
+    if (!this.weatherData) return this.errorMessages.timeDefault
+
+    const start = new Date(this.weatherData.date.current)
     const end = new Date(endTime)
-    const diffMs = end - start
+    const diffMs = Math.abs(end - start)
 
     const hours = Math.floor(diffMs / (1000 * 60 * 60));
     const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
@@ -266,22 +149,42 @@ class WeatherRender {
     return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
   }
 
+  getTimeDescription(dataItem) {
+    if (dataItem.title === this.weatherTypes.sunrise) {
+      const timePassed = this.calculateTimeDifference(dataItem.value);
+      return `${this.textTemplates.timePassed} + ${timePassed}`
+    } else if (dataItem.title === this.weatherTypes.sunset) {
+      const timeLeft = this.calculateTimeDifference(dataItem.value);
+      return `${this.textTemplates.timeLeft} ${timeLeft}`;
+    }
+
+    return dataItem.description;
+  }
+
   getPressureText(pressure) {
-    if (pressure > 760) return "Повышенное"
-    if (pressure < 750) return "Пониженное"
-    return "Нормальное"
+    if (pressure > this.thresholds.pressureHigh) return this.pressureStates.high
+    if (pressure < this.thresholds.pressureLow) return this.pressureStates.low
+    return this.pressureStates.normal
   }
 
   getVisibilityText(visibility) {
-    if (visibility >= 30) return "Хорошая"
-    if (visibility >= 10) return "Нормальная"
-    return "Плохая"
+    if (visibility >= this.thresholds.visibilityGood) return this.visibilityStates.good
+    if (visibility >= this.thresholds.visibilityNormal) return this.visibilityStates.normal
+    return this.visibilityStates.poor
   }
 
   createDetailedCard(dataItem) {
-    let descriptionFragment = ""
-    if (dataItem.description.includes("~@~")) {
-      descriptionFragment = dataItem.description.split("~@~").map(item => `<span>${item}</span>`).join("")
+    let descriptionFragment
+    if (dataItem.title === this.weatherTypes.pressure) {
+      descriptionFragment = this.getPressureText(dataItem.value)
+    } else if (dataItem.title === this.weatherTypes.visibility) {
+      descriptionFragment = this.getVisibilityText(dataItem.value)
+    } else if (dataItem.title === this.weatherTypes.sunrise || dataItem.title === this.weatherTypes.sunset) {
+      descriptionFragment = this.getTimeDescription(dataItem)
+    } else if (dataItem.description.includes(this.textTemplates.descriptionSeparator)) {
+      descriptionFragment = dataItem.description
+        .split(this.textTemplates.descriptionSeparator)
+        .map(item => `<span>${item}</span>`).join("")
     } else {
       descriptionFragment = dataItem.description
     }
@@ -307,7 +210,13 @@ class WeatherRender {
       <div class="cards__inner">
         <div class="cards__values">
           <h3 class="cards__header">${dataItem.title}</h3>
-          <svg class="cards__icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <svg 
+            class="cards__icon" 
+            viewBox="0 0 32 32" 
+            width="32" 
+            height="32" 
+            aria-hidden="true"
+          >
               <use href="images/general.svg#${dataItem.src}"></use>
           </svg>
           <output
@@ -315,7 +224,11 @@ class WeatherRender {
             role="status"
             name="meteobar-value"
           >
-            ${dataItem.value}
+            ${dataItem.title === this.weatherTypes.sunrise || dataItem.title === this.weatherTypes.sunset 
+              ? this.formatTime(dataItem.value) 
+              : dataItem.value
+            }
+            ${dataItem.unit ? ' ' + dataItem.unit : ""}
           </output>
         </div>
         <div class="cards__footer">
@@ -342,15 +255,15 @@ class WeatherRender {
 
   async init() {
     try {
-      const data = await this.loadWeatherData()
+      this.weatherData = await this.loadWeatherData()
       const mainFragment = document.createDocumentFragment()
 
-      this.renderUser(data, mainFragment)
+      this.renderUser(this.weatherData, mainFragment)
       this.mainCardElement.appendChild(mainFragment)
 
-      this.renderCards(data.detailed)
+      this.renderCards(this.weatherData.detailed)
     } catch (error) {
-      console.error('Ошибка загрузки данных погоды:', error)
+      console.error(this.errorMessages.dataLoadError, error)
     }
   }
 }

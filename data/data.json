@@ -4,7 +4,7 @@
     "current": "2024-01-06T11:29:00"
   },
   "currentWeather" : {
-    "init" : "°",
+    "unit" : "°",
     "temperature": -7,
     "humidity": 75,
     "pressure": 761,
@@ -24,12 +24,13 @@
     {
       "title": "Влажность",
       "src": "humidity",
-      "value": "75 %",
+      "value": "75",
+      "unit": "%",
       "meteobar": {
         "type": "progress",
         "min": "0",
         "max": "100",
-        "value": "60"
+        "value": "63"
       },
       "description": "0%~@~100%"
     },
@@ -37,44 +38,49 @@
       "title": "Давление",
       "src": "barometr",
       "value": "761",
+      "unit": null,
       "meteobar": {
         "type": "pressure",
         "min": "0",
         "max": "100",
-        "value": "76"
+        "value": "78"
       },
-      "description": "Повышенное"
+      "description": null
     },
     {
       "title": "Видимость",
       "src": "visibility",
-      "value": "28 км",
+      "value": "28",
+      "unit": "км",
       "meteobar": {
         "type": "progress",
         "min": "0",
         "max": "100",
-        "value": "20"
+        "value": "23"
       },
-      "description": "Нормальная"
+      "description": null
     },
     {
       "title": "Рассвет",
       "src": "sunrise",
-      "value": "8:42",
+      "value": "2024-01-06T08:42:00",
+      "unit": null,
       "meteobar": null,
-      "description": "Прошло: 02:47"
+      "description": null
     },
     {
       "title": "Закат",
       "src": "sunset",
-      "value": "16:37",
+      "value": "2024-01-06T16:37:00",
+      "unit" : null,
       "meteobar": null,
-      "description": "Осталось: 05:08"
+      "description": null
     },
     {
       "title": "Сила ветра",
       "src": "north-west",
-      "value": "2 м/с",
+      "value": "2",
+      "unit": "м/с",
       "meteobar": null,
       "description": "Северо-западный"
     }
