@@ -129,8 +129,7 @@ class WeatherRender {
         </div>
         <p class="main-card__feels-like">
           ${this.textTemplates.feelsLike} 
-          ${userInfo.currentWeather.condition.feelTemp} 
-          ${userInfo.currentWeather.unit}
+          ${userInfo.currentWeather.condition.feelTemp}${userInfo.currentWeather.unit}
         </p>
     `
     return divElement;

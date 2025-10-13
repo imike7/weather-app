@@ -1,20 +1,18 @@
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  /*place-items: center;*/
   gap: var(--space-m);
 
-  @media (max-width: 650px) {
+  @media (max-width: 40.625rem) {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  @media (max-width: 360px) {
+  @media (max-width: 22.5rem) {
     grid-template-columns: 1fr;
   }
 }
 
 .cards__item {
-  height: 196px;
   background: var(--Netural-tone-100);
   border-radius: var(--space-xs);
   list-style: none;
@@ -44,13 +42,17 @@
 }
 
 .cards__value {
-  font-size: 32px;
+  font-size: var(--space-l);
   line-height: 1;
 }
 
 .cards__footer {
   display: grid;
   row-gap: var(--space-xs);
+
+  &:not(:has(input)) {
+    padding-bottom: var(--space-m);
+  }
 }
 
 .cards__description {
@@ -58,7 +60,7 @@
   justify-content: center;
   align-items: center;
   color: var(--Netural-filled-800);
-  font-size: 12px;
+  font-size: var(--space-s);
   line-height: calc(16 / 12);
 
   &:has(span + span) {

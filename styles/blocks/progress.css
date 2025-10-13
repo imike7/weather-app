@@ -1,7 +1,7 @@
 .cards__meteobar {
   --track-height: var(--space-xs);
   --circle-size: var(--space-xs);
-  --mask-size: calc(var(--circle-size) + 4px);
+  --mask-size: calc(var(--circle-size) + var(--space-xxs));
   --mask-transparent: radial-gradient(
     circle at calc(var(--circle-size) / 2 + (100% - var(--circle-size)) * var(--center-circle) / 100) center,
     black calc(var(--track-height) / 2),
@@ -32,7 +32,7 @@
     height: var(--track-height);
     width: 100%;
     background-color: var(--Netural-filled-200);
-    border-radius: 4px;
+    border-radius: var(--track-height);
     mask: var(--mask-transparent);
   }
 
@@ -47,7 +47,6 @@
 
   /* Стиль для ползунка в WebKit */
   &::-webkit-slider-thumb {
-    /*-webkit-appearance: none;*/
     appearance: none;
     width: var(--circle-size);
     height: var(--circle-size);
@@ -63,7 +62,6 @@
     height: var(--circle-size);
     background-color: var(--Netural-filled-100);
     border-radius: 50%;
-    /*cursor: pointer;*/
     border: none;
   }
 
@@ -78,7 +76,7 @@
 }
 
 .cards__meteobar--progress {
-  --box-shadow: 1px 0 3px 1px rgba(17, 17, 26, 0.08);
+  --box-shadow: 0.0625rem 0 0.1825rem 0.0625rem rgba(17, 17, 26, 0.08);
   &::-webkit-slider-runnable-track {
   --background-progress-bar: var(--Netural-tone-200);
     background: var(--background-progress-bar);

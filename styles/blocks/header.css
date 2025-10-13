@@ -5,16 +5,16 @@
   padding: var(--space-l);
   gap: var(--space-m);
 
-  @media (max-width: 1200px) {
+  @media (max-width: 75rem) {
     padding-bottom: 0;
   }
 
-  @media (max-width: 650px) {
+  @media (max-width: 40.625rem) {
     flex-direction: column;
   }
 }
 
 .logo {
-  width: 192px;
-  height: 48px;
+  width: 12rem;
+  height: 3rem;
 }

@@ -1,4 +1,16 @@
 :root {
+  --base-size: 0.5rem;
+
+  --space-xxs: calc(var(--base-size) / 2);
+  --space-xs: var(--base-size);
+  --space-s: calc(var(--base-size) * 1.5);
+  --space-m: calc(var(--base-size) * 2);
+  --space-l: calc(var(--base-size) * 4);
+  --space-xl: calc(var(--base-size) * 6);
+  --space-xxl: calc(var(--base-size) * 8);
+
+  --icon-size: calc(var(--base-size) * 3);
+
   --Netural-filled-100: #f5f4f4;
   --Netural-filled-200: #dadada;
   --Netural-filled-600: #707070;
@@ -16,19 +28,13 @@
       rgba(218, 218, 218, 0.40) 100%
     );
 
-  --space-xl: 64px;
-  --space-l: 32px;
-  --space-m: 16px;
-  --space-s: 12px;
-  --space-xs: 8px;
-
   --font-family-base:'Raleway';
 
-  --border-radius: 8px;
+  --border-radius: var(--base-size);
 
-  --container-width: 1056px;
-  --container-width-outer: 1120px;
-  --container-padding-x: 32px;
+  --container-width: calc(var(--base-size) * 132);
+  --container-width-outer: calc(var(--base-size) * 140);
+  --container-padding-x: var(--space-l);
 
   --transition: all 0.2s ease;
 }

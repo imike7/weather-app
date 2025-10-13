@@ -2,7 +2,7 @@
   display: flex;
   column-gap: var(--space-m);
 
-  @media (max-width: 1150px) {
+  @media (max-width: 75rem) {
     display: flex;
     flex-direction: column;
     row-gap: var(--space-l);
