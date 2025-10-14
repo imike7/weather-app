@@ -173,6 +173,29 @@ class WeatherRender {
     return this.visibilityStates.poor
   }
 
+  getWindDescription(degrees) {
+    switch (true) {
+      case (degrees >= 337.5 || degrees < 22.5):
+        return 'Северный';
+      case (degrees >= 22.5 && degrees < 67.5):
+        return 'Северо-восточный';
+      case (degrees >= 67.5 && degrees < 112.5):
+        return 'Восточный';
+      case (degrees >= 112.5 && degrees < 157.5):
+        return 'Юго-восточный';
+      case (degrees >= 157.5 && degrees < 202.5):
+        return 'Южный';
+      case (degrees >= 202.5 && degrees < 247.5):
+        return 'Юго-западный';
+      case (degrees >= 247.5 && degrees < 292.5):
+        return 'Западный';
+      case (degrees >= 292.5 && degrees < 337.5):
+        return 'Северо-западный';
+      default:
+        return 'Неопределенный';
+    }
+  }
+
   createWindIcon(degrees) {
     const svg = document.createElement('svg');
     svg.className = 'cards__icon cards__icon--wind';
@@ -182,7 +205,7 @@ class WeatherRender {
     svg.setAttribute('aria-hidden', 'true');
 
     const useElement = document.createElement('use');
-    useElement.setAttribute('href', 'images/general.svg#wind'); // используем одну иконку wind
+    useElement.setAttribute('href', 'images/general.svg#wind');
 
     const adjustedDegrees = degrees + 45;
 
@@ -199,6 +222,9 @@ class WeatherRender {
       descriptionFragment = this.getPressureText(dataItem.value)
     } else if (dataItem.title === this.weatherTypes.visibility) {
       descriptionFragment = this.getVisibilityText(dataItem.value)
+    } else if (dataItem.title === this.weatherTypes.wind) {
+      const windDegrees = this.weatherData?.currentWeather?.wind?.deg || 0;
+      descriptionFragment = this.getWindDescription(windDegrees)
     } else if (dataItem.title === this.weatherTypes.sunrise || dataItem.title === this.weatherTypes.sunset) {
       descriptionFragment = this.getTimeDescription(dataItem)
     } else if (dataItem.description.includes(this.textTemplates.descriptionSeparator)) {
@@ -227,10 +253,8 @@ class WeatherRender {
     const card = document.createElement('li');
     card.className = "cards__item"
 
-    // Для карточки ветра используем специальную иконку
     let iconElement;
     if (dataItem.title === this.weatherTypes.wind) {
-      // Используем градусы из основного объекта weatherData
       const windDegrees = this.weatherData?.currentWeather?.wind?.deg || 0;
       iconElement = this.createWindIcon(windDegrees).outerHTML;
     } else {
