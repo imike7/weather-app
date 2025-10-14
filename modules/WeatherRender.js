@@ -11,7 +11,8 @@ class WeatherRender {
     sunrise: 'Рассвет',
     sunset: 'Закат',
     pressure: 'Давление',
-    visibility: 'Видимость'
+    visibility: 'Видимость',
+    wind: 'Сила ветра'
   }
 
   pressureStates = {
@@ -172,6 +173,26 @@ class WeatherRender {
     return this.visibilityStates.poor
   }
 
+  createWindIcon(degrees) {
+    const svg = document.createElement('svg');
+    svg.className = 'cards__icon cards__icon--wind';
+    svg.setAttribute('viewBox', '0 0 32 32');
+    svg.setAttribute('width', '32');
+    svg.setAttribute('height', '32');
+    svg.setAttribute('aria-hidden', 'true');
+
+    const useElement = document.createElement('use');
+    useElement.setAttribute('href', 'images/general.svg#wind'); // используем одну иконку wind
+
+    const adjustedDegrees = degrees + 45;
+
+    svg.style.transform = `rotate(${adjustedDegrees}deg)`;
+    svg.style.transformOrigin = '16px 16px';
+
+    svg.appendChild(useElement);
+    return svg;
+  }
+
   createDetailedCard(dataItem) {
     let descriptionFragment
     if (dataItem.title === this.weatherTypes.pressure) {
@@ -205,19 +226,32 @@ class WeatherRender {
 
     const card = document.createElement('li');
     card.className = "cards__item"
+
+    // Для карточки ветра используем специальную иконку
+    let iconElement;
+    if (dataItem.title === this.weatherTypes.wind) {
+      // Используем градусы из основного объекта weatherData
+      const windDegrees = this.weatherData?.currentWeather?.wind?.deg || 0;
+      iconElement = this.createWindIcon(windDegrees).outerHTML;
+    } else {
+      iconElement = `
+        <svg 
+          class="cards__icon" 
+          viewBox="0 0 32 32" 
+          width="32" 
+          height="32" 
+          aria-hidden="true"
+        >
+          <use href="images/general.svg#${dataItem.src}"></use>
+        </svg>
+      `;
+    }
+
     card.innerHTML = `
       <div class="cards__inner">
         <div class="cards__values">
           <h3 class="cards__header">${dataItem.title}</h3>
-          <svg 
-            class="cards__icon" 
-            viewBox="0 0 32 32" 
-            width="32" 
-            height="32" 
-            aria-hidden="true"
-          >
-              <use href="images/general.svg#${dataItem.src}"></use>
-          </svg>
+          ${iconElement}
           <output
             class="cards__value"
             role="status"

@@ -17,7 +17,7 @@
     "windDirection": "Северо-Западный",
     "wind": {
       "speed": 2,
-      "deg": 350
+      "deg": 315
     }
   },
   "detailed": [
@@ -78,7 +78,7 @@
     },
     {
       "title": "Сила ветра",
-      "src": "north-west",
+      "src": "wind",
       "value": "2",
       "unit": "м/с",
       "meteobar": null,
