@@ -61,7 +61,7 @@ class WeatherRender {
     this.cardsContainerElement = this.rootElement.querySelector(this.selectors.cards)
     this.weatherData = null;
     if (!this.rootElement || !this.mainCardElement || !this.cardsContainerElement) {
-      console.error(this.errorMessages.missingElementError)
+      throw new Error (this.errorMessages.missingElementError)
     }
   }
 
@@ -111,10 +111,10 @@ class WeatherRender {
       <div class="main-card__header">
         <h2 class="main-card__city">${userInfo.city}</h2>
         <p class="main-card__date">
-          <time datetime="2024-01-06">${this.formatDate(userInfo.date.current)}</time>
+          <time datetime="${userInfo.date.current}">${this.formatDate(userInfo.date.current)}</time>
         </p>
         <p class="main-card__time">
-           <time datetime="">${this.formatTime(userInfo.date.current)}</time>
+           <time datetime="${userInfo.date.current}">${this.formatTime(userInfo.date.current)}</time>
         </p>
       </div>
       <p class="main-card__temperature">
@@ -162,7 +162,6 @@ class WeatherRender {
       const timeLeft = this.calculateTimeDifference(dataItem.value);
       return `${this.textTemplates.timeLeft} ${timeLeft}`;
     }
-
     return dataItem.description;
   }
 
@@ -222,22 +221,35 @@ class WeatherRender {
   }
 
   createDetailedCard(dataItem) {
-    let descriptionFragment
-    if (dataItem.title === this.weatherTypes.pressure) {
-      descriptionFragment = this.getPressureText(dataItem.value)
-    } else if (dataItem.title === this.weatherTypes.visibility) {
-      descriptionFragment = this.getVisibilityText(dataItem.value)
-    } else if (dataItem.title === this.weatherTypes.wind) {
-      const windDegrees = this.weatherData?.currentWeather?.wind?.deg || 0;
-      descriptionFragment = this.getWindDescription(windDegrees)
-    } else if (dataItem.title === this.weatherTypes.sunrise || dataItem.title === this.weatherTypes.sunset) {
-      descriptionFragment = this.getTimeDescription(dataItem)
-    } else if (dataItem.description.includes(this.textTemplates.descriptionSeparator)) {
-      descriptionFragment = dataItem.description
-        .split(this.textTemplates.descriptionSeparator)
-        .map(item => `<span>${item}</span>`).join("")
-    } else {
-      descriptionFragment = dataItem.description
+    let descriptionFragment;
+
+    switch(dataItem.title) {
+      case this.weatherTypes.pressure:
+        descriptionFragment = this.getPressureText(dataItem.value);
+        break;
+
+      case this.weatherTypes.visibility:
+        descriptionFragment = this.getVisibilityText(dataItem.value);
+        break;
+
+      case this.weatherTypes.wind:
+        const windDegrees = this.weatherData?.currentWeather?.wind?.deg || 0;
+        descriptionFragment = this.getWindDescription(windDegrees);
+        break;
+
+      case this.weatherTypes.sunrise:
+      case this.weatherTypes.sunset:
+        descriptionFragment = this.getTimeDescription(dataItem);
+        break;
+
+      default:
+        if (dataItem.description.includes(this.textTemplates.descriptionSeparator)) {
+          descriptionFragment = dataItem.description
+            .split(this.textTemplates.descriptionSeparator)
+            .map(item => `<span>${item}</span>`).join("");
+        } else {
+          descriptionFragment = dataItem.description;
+        }
     }
 
     let meteobarFragment = ""
