@@ -49,6 +49,12 @@ class WeatherRender {
     timeDefault: '--:--',
   }
 
+  static async create() {
+    const instance = new WeatherRender();
+    await instance.init();
+    return instance;
+  }
+
   constructor() {
     this.rootElement = document.querySelector(this.selectors.root)
     this.mainCardElement = this.rootElement.querySelector(this.selectors.mainCard)
@@ -57,7 +63,6 @@ class WeatherRender {
     if (!this.rootElement || !this.mainCardElement || !this.cardsContainerElement) {
       console.error(this.errorMessages.missingElementError)
     }
-    this.init()
   }
 
   async loadWeatherData() {
