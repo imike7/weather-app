@@ -155,14 +155,53 @@ class WeatherRender {
   }
 
   getTimeDescription(dataItem) {
+    if (!this.weatherData) return dataItem.description;
+
+    const currentTime = new Date(this.weatherData.date.current);
+    const eventTime = new Date(dataItem.value);
+
     if (dataItem.title === this.weatherTypes.sunrise) {
-      const timePassed = this.calculateTimeDifference(dataItem.value);
-      return `${this.textTemplates.timePassed} + ${timePassed}`
-    } else if (dataItem.title === this.weatherTypes.sunset) {
-      const timeLeft = this.calculateTimeDifference(dataItem.value);
-      return `${this.textTemplates.timeLeft} ${timeLeft}`;
+      return this.getSunriseDescription(currentTime, eventTime);
     }
+
+    if (dataItem.title === this.weatherTypes.sunset) {
+      return this.getSunsetDescription(currentTime, eventTime);
+    }
+
     return dataItem.description;
+  }
+
+  getSunriseDescription(currentTime, sunriseTime) {
+    const isBeforeSunrise = currentTime < sunriseTime;
+    const timePhrase = isBeforeSunrise ? this.textTemplates.timeLeft : this.textTemplates.timePassed;
+    const timeDifference = this.calculateTimeDifference(sunriseTime);
+
+    return `${timePhrase} ${timeDifference}`;
+  }
+
+  getSunsetDescription(currentTime, sunsetTime) {
+    const sunriseTime = this.getSunriseTime();
+    const isNightTime = currentTime < sunriseTime;
+
+    if (isNightTime) {
+      // Ночь: закат был вчера
+      const timePassed = this.calculateTimeDifference(sunsetTime);
+      return `${this.textTemplates.timePassed} ${timePassed}`;
+    }
+
+    // День: закат будет сегодня
+    const isBeforeSunset = currentTime < sunsetTime;
+    const timePhrase = isBeforeSunset ? this.textTemplates.timeLeft : this.textTemplates.timePassed;
+    const timeDifference = this.calculateTimeDifference(sunsetTime);
+
+    return `${timePhrase} ${timeDifference}`;
+  }
+
+  getSunriseTime() {
+    const sunriseData = this.weatherData.detailed.find(item =>
+      item.title === this.weatherTypes.sunrise
+    );
+    return new Date(sunriseData.value);
   }
 
   getPressureText(pressure) {
