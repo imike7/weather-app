@@ -31,7 +31,6 @@ class WeatherRender {
     feelsLike: 'Ощущается как',
     timePassed: 'Прошло',
     timeLeft: 'Осталось',
-    descriptionSeparator: '~@~'
   }
 
   thresholds = {
@@ -184,12 +183,10 @@ class WeatherRender {
     const isNightTime = currentTime < sunriseTime;
 
     if (isNightTime) {
-      // Ночь: закат был вчера
       const timePassed = this.calculateTimeDifference(sunsetTime);
       return `${this.textTemplates.timePassed} ${timePassed}`;
     }
 
-    // День: закат будет сегодня
     const isBeforeSunset = currentTime < sunsetTime;
     const timePhrase = isBeforeSunset ? this.textTemplates.timeLeft : this.textTemplates.timePassed;
     const timeDifference = this.calculateTimeDifference(sunsetTime);
@@ -282,10 +279,10 @@ class WeatherRender {
         break;
 
       default:
-        if (dataItem.description.includes(this.textTemplates.descriptionSeparator)) {
+        if (Array.isArray(dataItem.description)) {
           descriptionFragment = dataItem.description
-            .split(this.textTemplates.descriptionSeparator)
-            .map(item => `<span>${item}</span>`).join("");
+            .map(item => `<span>${item}</span>`)
+            .join('');
         } else {
           descriptionFragment = dataItem.description;
         }
