@@ -72,6 +72,10 @@ class WeatherRender {
     return response.json()
   }
 
+  capitalizeFirstLetter(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+  }
+
   formatDate(isoString) {
     try {
       const date = new Date(isoString);
@@ -82,7 +86,7 @@ class WeatherRender {
         month: 'long'
       }).format(date);
 
-      return formatedDate.charAt(0).toUpperCase() + formatedDate.slice(1);
+      return this.capitalizeFirstLetter(formatedDate);
     } catch (error) {
       console.error(this.errorMessages.dateformatError, error);
     }
