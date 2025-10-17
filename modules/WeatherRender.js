@@ -240,23 +240,30 @@ class WeatherRender {
     }
   }
 
-  createWindIcon(degrees) {
+  createSVGIcon(iconName, className = '', attributes = {}) {
     const svg = document.createElement('svg');
-    svg.className = 'cards__icon cards__icon--wind';
+    svg.className = `cards__icon ${className}`.trim();
     svg.setAttribute('viewBox', '0 0 32 32');
     svg.setAttribute('width', '32');
     svg.setAttribute('height', '32');
     svg.setAttribute('aria-hidden', 'true');
 
+    Object.entries(attributes).forEach(([key, value]) => {
+      svg.setAttribute(key, value);
+    });
+
     const useElement = document.createElement('use');
-    useElement.setAttribute('href', 'images/general.svg#wind');
+    useElement.setAttribute('href', `images/general.svg#${iconName}`);
+    svg.appendChild(useElement);
 
+    return svg;
+  }
+
+  createWindIcon(degrees) {
     const adjustedDegrees = degrees + 45;
-
+    const svg = this.createSVGIcon('wind', 'cards__icon--wind');
     svg.style.transform = `rotate(${adjustedDegrees}deg)`;
     svg.style.transformOrigin = '16px 16px';
-
-    svg.appendChild(useElement);
     return svg;
   }
 
