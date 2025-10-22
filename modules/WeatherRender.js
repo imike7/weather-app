@@ -47,7 +47,6 @@ class WeatherRender {
     dateformatError: 'Ошибка форматирования даты:',
     timeDefault: '--:--',
   }
-
   static async create() {
     const instance = new WeatherRender();
     await instance.init();
@@ -56,6 +55,9 @@ class WeatherRender {
 
   constructor() {
     this.rootElement = document.querySelector(this.selectors.root)
+    if (!this.rootElement) {
+      throw new Error (`${this.errorMessages.missingElementError} : ${this.selectors.root}`)
+    }
     this.mainCardElement = this.rootElement.querySelector(this.selectors.mainCard)
     this.cardsContainerElement = this.rootElement.querySelector(this.selectors.cards)
     this.weatherData = null;
