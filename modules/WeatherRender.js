@@ -219,6 +219,10 @@ class WeatherRender {
     const sunriseData = this.weatherData.detailed.find(item =>
       item.title === this.weatherTypes.sunrise
     );
+    if (!sunriseData) {
+      console.error(this.errorMessages.missingElementError);
+      return new Date();
+    }
     return new Date(sunriseData.value);
   }
 
