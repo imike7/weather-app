@@ -40,13 +40,38 @@ class WeatherRender {
     visibilityNormal: 10
   }
 
+  windDirections = {
+    north: 'Северный',
+    northEast: 'Северо-восточный',
+    east: 'Восточный',
+    southEast: 'Юго-восточный',
+    south: 'Южный',
+    southWest: 'Юго-западный',
+    west: 'Западный',
+    northWest: 'Северо-западный'
+  }
+
   errorMessages = {
     dataLoadError: 'Ошибка загрузки данных погоды:',
     missingElementError: 'Элемент не найден',
     timeFormatError: 'Ошибка форматирования времени:',
     dateformatError: 'Ошибка форматирования даты:',
     timeDefault: '--:--',
+    windDefault: 'Неопределенный'
   }
+
+  dateFormatter = new Intl.DateTimeFormat('ru-RU', {
+    weekday: 'long',
+    day: '2-digit',
+    month: 'long'
+  });
+
+  timeFormatter = new Intl.DateTimeFormat('ru-RU', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: false,
+  });
+
   static async create() {
     const instance = new WeatherRender();
     await instance.init();
@@ -81,13 +106,7 @@ class WeatherRender {
   formatDate(isoString) {
     try {
       const date = new Date(isoString);
-
-      const formatedDate =  new Intl.DateTimeFormat('ru-RU', {
-        weekday: 'long',
-        day: '2-digit',
-        month: 'long'
-      }).format(date);
-
+      const formatedDate =  this.dateFormatter.format(date);
       return this.capitalizeFirstLetter(formatedDate);
     } catch (error) {
       console.error(this.errorMessages.dateformatError, error);
@@ -99,11 +118,7 @@ class WeatherRender {
 
     try {
       const date = new Date(isoString)
-      return date.toLocaleTimeString('ru-RU', {
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: false,
-      })
+      return this.timeFormatter.format(date);
     } catch (error) {
       console.error(this.errorMessages.timeFormatError, error)
     }
@@ -220,26 +235,25 @@ class WeatherRender {
   }
 
   getWindDescription(degrees) {
-    switch (true) {
-      case (degrees >= 337.5 || degrees < 22.5):
-        return 'Северный';
-      case (degrees >= 22.5 && degrees < 67.5):
-        return 'Северо-восточный';
-      case (degrees >= 67.5 && degrees < 112.5):
-        return 'Восточный';
-      case (degrees >= 112.5 && degrees < 157.5):
-        return 'Юго-восточный';
-      case (degrees >= 157.5 && degrees < 202.5):
-        return 'Южный';
-      case (degrees >= 202.5 && degrees < 247.5):
-        return 'Юго-западный';
-      case (degrees >= 247.5 && degrees < 292.5):
-        return 'Западный';
-      case (degrees >= 292.5 && degrees < 337.5):
-        return 'Северо-западный';
-      default:
-        return 'Неопределенный';
-    }
+    const directions = [
+      { range: [337.5, 22.5], value: this.windDirections.north },
+      { range: [22.5, 67.5], value: this.windDirections.northEast },
+      { range: [67.5, 112.5], value: this.windDirections.east },
+      { range: [112.5, 157.5], value: this.windDirections.southEast },
+      { range: [157.5, 202.5], value: this.windDirections.south },
+      { range: [202.5, 247.5], value: this.windDirections.southWest },
+      { range: [247.5, 292.5], value: this.windDirections.west },
+      { range: [292.5, 337.5], value: this.windDirections.northWest }
+    ];
+
+    const direction = directions.find(({ range: [min, max] }) => {
+      if (min > max) {
+        return degrees >= min || degrees < max;
+      }
+      return degrees >= min && degrees < max;
+    });
+
+    return direction?.value || this.errorMessages.windDefault;
   }
 
   createSVGIcon(iconName, className = '', attributes = {}) {
@@ -262,10 +276,11 @@ class WeatherRender {
   }
 
   createWindIcon(degrees) {
+    // прибавляем 45 т.к. дефолтная стрелка загружена в положении 315 градусов. Сделано специально, т.к. в противном случае получалось криво.
     const adjustedDegrees = degrees + 45;
     const svg = this.createSVGIcon('wind', 'cards__icon--wind');
     svg.style.transform = `rotate(${adjustedDegrees}deg)`;
-    svg.style.transformOrigin = '16px 16px';
+    svg.style.transformOrigin = '1rem 1rem';
     return svg;
   }
 
