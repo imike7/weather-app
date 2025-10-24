@@ -127,37 +127,70 @@ class WeatherRender {
   createUserElement(userInfo) {
     const divElement = document.createElement('div');
     divElement.className = 'main-card__inner';
-    divElement.innerHTML = `
-      <div class="main-card__header">
-        <h2 class="main-card__city">${userInfo.city}</h2>
-        <p class="main-card__date">
-          <time datetime="${userInfo.date.current}">${this.formatDate(userInfo.date.current)}</time>
-        </p>
-        <p class="main-card__time">
-           <time datetime="${userInfo.date.current}">${this.formatTime(userInfo.date.current)}</time>
-        </p>
-      </div>
-      <p class="main-card__temperature">
-        ${userInfo.currentWeather.temperature}${userInfo.currentWeather.unit}
-      </p>
-      <div class="main-card__other-info">
-        <div class="main-card__other-info-main">
-          <svg 
-            class="main-card__icon" 
-            viewBox="0 0 24 24" 
-            width="24" 
-            height="24" 
-            aria-hidden="true"
-          >
-            <use href="${userInfo.currentWeather.condition.src}"></use>
-          </svg>
-          <span>${userInfo.currentWeather.condition.caption}</span>
-        </div>
-        <p class="main-card__feels-like">
-          ${this.textTemplates.feelsLike} 
-          ${userInfo.currentWeather.condition.feelTemp}${userInfo.currentWeather.unit}
-        </p>
-    `
+
+    const header = document.createElement('div');
+    header.className = 'main-card__header';
+
+    const city = document.createElement('h2');
+    city.className = 'main-card__city';
+    city.textContent = userInfo.city;
+
+    const datePara = document.createElement('p');
+    datePara.className = 'main-card__date';
+    const dateTime = document.createElement('time');
+    dateTime.setAttribute('datetime', userInfo.date.current);
+    dateTime.textContent = this.formatDate(userInfo.date.current);
+    datePara.appendChild(dateTime);
+
+    const timePara = document.createElement('p');
+    timePara.className = 'main-card__time';
+    const timeElement = document.createElement('time');
+    timeElement.setAttribute('datetime', userInfo.date.current);
+    timeElement.textContent = this.formatTime(userInfo.date.current);
+    timePara.appendChild(timeElement);
+
+    header.appendChild(city);
+    header.appendChild(datePara);
+    header.appendChild(timePara);
+
+    const tempPara = document.createElement('p');
+    tempPara.className = 'main-card__temperature';
+    tempPara.textContent = `${userInfo.currentWeather.temperature}${userInfo.currentWeather.unit}`;
+
+    const otherInfo = document.createElement('div');
+    otherInfo.className = 'main-card__other-info';
+
+    const otherInfoMain = document.createElement('div');
+    otherInfoMain.className = 'main-card__other-info-main';
+
+    const svgIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svgIcon.setAttribute('class',  'main-card__icon');
+    svgIcon.setAttribute('viewBox', '0 0 24 24');
+    svgIcon.setAttribute('width', '24');
+    svgIcon.setAttribute('height', '24');
+    svgIcon.setAttribute('aria-hidden', 'true');
+
+    const useElement = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    useElement.setAttribute('href', userInfo.currentWeather.condition.src);
+    svgIcon.appendChild(useElement);
+
+    const conditionSpan = document.createElement('span');
+    conditionSpan.textContent = userInfo.currentWeather.condition.caption;
+
+    otherInfoMain.appendChild(svgIcon);
+    otherInfoMain.appendChild(conditionSpan);
+
+    const feelsLike = document.createElement('p');
+    feelsLike.className = 'main-card__feels-like';
+    feelsLike.textContent = `${this.textTemplates.feelsLike} ${userInfo.currentWeather.condition.feelTemp}${userInfo.currentWeather.unit}`;
+
+    otherInfo.appendChild(otherInfoMain);
+    otherInfo.appendChild(feelsLike);
+
+    divElement.appendChild(header);
+    divElement.appendChild(tempPara);
+    divElement.appendChild(otherInfo);
+
     return divElement;
   }
 
