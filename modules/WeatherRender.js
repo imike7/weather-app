@@ -294,8 +294,9 @@ class WeatherRender {
   }
 
   createSVGIcon(iconName, className = '', attributes = {}) {
-    const svg = document.createElement('svg');
-    svg.className = `cards__icon ${className}`.trim();
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+
+    svg.setAttribute('class', `cards__icon ${className}`.trim());
     svg.setAttribute('viewBox', '0 0 32 32');
     svg.setAttribute('width', '32');
     svg.setAttribute('height', '32');
@@ -305,7 +306,7 @@ class WeatherRender {
       svg.setAttribute(key, value);
     });
 
-    const useElement = document.createElement('use');
+    const useElement = document.createElementNS('http://www.w3.org/2000/svg', 'use');
     useElement.setAttribute('href', `images/general.svg#${iconName}`);
     svg.appendChild(useElement);
 
@@ -322,96 +323,103 @@ class WeatherRender {
   }
 
   createDetailedCard(dataItem) {
-    let descriptionFragment;
-
-    switch(dataItem.title) {
-      case this.weatherTypes.pressure:
-        descriptionFragment = this.getPressureText(dataItem.value);
-        break;
-
-      case this.weatherTypes.visibility:
-        descriptionFragment = this.getVisibilityText(dataItem.value);
-        break;
-
-      case this.weatherTypes.wind:
-        const windDegrees = this.weatherData?.currentWeather?.wind?.deg || 0;
-        descriptionFragment = this.getWindDescription(windDegrees);
-        break;
-
-      case this.weatherTypes.sunrise:
-      case this.weatherTypes.sunset:
-        descriptionFragment = this.getTimeDescription(dataItem);
-        break;
-
-      default:
-        if (Array.isArray(dataItem.description)) {
-          descriptionFragment = dataItem.description
-            .map(item => `<span>${item}</span>`)
-            .join('');
-        } else {
-          descriptionFragment = dataItem.description;
-        }
-    }
-
-    let meteobarFragment = ""
-    if (dataItem.meteobar) {
-      meteobarFragment = `
-        <input
-          class="cards__meteobar cards__meteobar--${dataItem.meteobar.type}"
-          type="range"
-          min="${dataItem.meteobar.min}"
-          max="${dataItem.meteobar.max}"
-          value="${dataItem.meteobar.value}"
-          disabled
-          style="--center-circle: ${dataItem.meteobar.value}"
-        >
-      `
-    }
-
     const card = document.createElement('li');
-    card.className = "cards__item"
+    card.className = "cards__item";
+
+    const cardInner = document.createElement('div');
+    cardInner.className = "cards__inner";
+
+    const valuesDiv = document.createElement('div');
+    valuesDiv.className = "cards__values";
+
+    const header = document.createElement('h3');
+    header.className = "cards__header";
+    header.textContent = dataItem.title;
 
     let iconElement;
     if (dataItem.title === this.weatherTypes.wind) {
       const windDegrees = this.weatherData?.currentWeather?.wind?.deg || 0;
-      iconElement = this.createWindIcon(windDegrees).outerHTML;
+      iconElement = this.createWindIcon(windDegrees);
     } else {
-      iconElement = `
-        <svg 
-          class="cards__icon" 
-          viewBox="0 0 32 32" 
-          width="32" 
-          height="32" 
-          aria-hidden="true"
-        >
-          <use href="images/general.svg#${dataItem.src}"></use>
-        </svg>
-      `;
+      iconElement = this.createSVGIcon(dataItem.src);
     }
 
-    card.innerHTML = `
-      <div class="cards__inner">
-        <div class="cards__values">
-          <h3 class="cards__header">${dataItem.title}</h3>
-          ${iconElement}
-          <output
-            class="cards__value"
-            role="status"
-            name="meteobar-value"
-          >
-            ${dataItem.title === this.weatherTypes.sunrise || dataItem.title === this.weatherTypes.sunset 
-              ? this.formatTime(dataItem.value) 
-              : dataItem.value
+    const output = document.createElement('output');
+    output.className = "cards__value";
+    output.setAttribute('role', 'status');
+    output.setAttribute('name', 'meteobar-value');
+
+    let valueText;
+    if (dataItem.title === this.weatherTypes.sunrise || dataItem.title === this.weatherTypes.sunset) {
+      valueText = this.formatTime(dataItem.value);
+    } else {
+      valueText = dataItem.value;
+    }
+
+    output.textContent = valueText + (dataItem.unit ? ' ' + dataItem.unit : "");
+
+    valuesDiv.appendChild(header);
+    valuesDiv.appendChild(iconElement);
+    valuesDiv.appendChild(output);
+
+    const footerDiv = document.createElement('div');
+    footerDiv.className = "cards__footer";
+
+    if (dataItem.meteobar) {
+      const meteobarInput = document.createElement('input');
+      meteobarInput.className = `cards__meteobar cards__meteobar--${dataItem.meteobar.type}`;
+      meteobarInput.type = "range";
+      meteobarInput.min = dataItem.meteobar.min.toString();
+      meteobarInput.max = dataItem.meteobar.max.toString();
+      meteobarInput.value = dataItem.meteobar.value.toString();
+      meteobarInput.disabled = true;
+      meteobarInput.style.setProperty('--center-circle', dataItem.meteobar.value.toString());
+      footerDiv.appendChild(meteobarInput);
+    }
+
+    const descriptionSpan = document.createElement('span');
+    descriptionSpan.className = "cards__description";
+
+    switch(dataItem.title) {
+      case this.weatherTypes.pressure:
+        descriptionSpan.textContent = this.getPressureText(dataItem.value);
+        break;
+
+      case this.weatherTypes.visibility:
+        descriptionSpan.textContent = this.getVisibilityText(dataItem.value);
+        break;
+
+      case this.weatherTypes.wind:
+        const windDegrees = this.weatherData?.currentWeather?.wind?.deg || 0;
+        descriptionSpan.textContent = this.getWindDescription(windDegrees);
+        break;
+
+      case this.weatherTypes.sunrise:
+      case this.weatherTypes.sunset:
+        descriptionSpan.textContent = this.getTimeDescription(dataItem);
+        break;
+
+      default:
+        if (Array.isArray(dataItem.description)) {
+          dataItem.description.forEach(item => {
+            const itemSpan = document.createElement('span');
+            itemSpan.textContent = item;
+            descriptionSpan.appendChild(itemSpan);
+            if (item !== dataItem.description[dataItem.description.length - 1]) {
+              descriptionSpan.appendChild(document.createTextNode(' '));
             }
-            ${dataItem.unit ? ' ' + dataItem.unit : ""}
-          </output>
-        </div>
-        <div class="cards__footer">
-          ${meteobarFragment}
-          <span class="cards__description">${descriptionFragment}</span>
-        </div>
-      </div> 
-    `
+          });
+        } else {
+          descriptionSpan.textContent = dataItem.description;
+        }
+    }
+
+    footerDiv.appendChild(descriptionSpan);
+
+    cardInner.appendChild(valuesDiv);
+    cardInner.appendChild(footerDiv);
+    card.appendChild(cardInner);
+
     return card;
   }
 
