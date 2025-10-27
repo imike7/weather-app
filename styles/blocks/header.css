@@ -4,14 +4,6 @@
   align-items: center;
   padding: var(--space-l);
   gap: var(--space-m);
-
-  @media (max-width: 75rem) {
-    padding-bottom: 0;
-  }
-
-  @media (max-width: 40.625rem) {
-    flex-direction: column;
-  }
 }
 
 .logo {

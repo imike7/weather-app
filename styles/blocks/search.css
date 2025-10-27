@@ -14,10 +14,6 @@
   &:hover {
     background: var(--Netural-filled-200);
   }
-
-  @media (max-width: 40.625rem) {
-    width: 100%;
-  }
 }
 
 .search__input {

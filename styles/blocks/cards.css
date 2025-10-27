@@ -2,14 +2,6 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-m);
-
-  @media (max-width: 40.625rem) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (max-width: 22.5rem) {
-    grid-template-columns: 1fr;
-  }
 }
 
 .cards__item {

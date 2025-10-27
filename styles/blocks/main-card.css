@@ -7,11 +7,6 @@
   padding: var(--space-xs);
   row-gap: var(--space-xxl);
   line-height: 1.2;
-
-  @media (max-width: 40.625rem) {
-    min-width: 100%;
-    row-gap: var(--space-l);
-  }
 }
 
 .main-card__inner > * {
