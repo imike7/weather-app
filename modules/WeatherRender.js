@@ -1,4 +1,4 @@
-const meteoData = 'data/data.json'
+const weatherDataPath = 'data/data.json'
 
 class WeatherRender {
   selectors = {
@@ -7,11 +7,12 @@ class WeatherRender {
     cards: '[data-js-cards]'
   };
 
-  weatherTypes = {
-    sunrise: 'Рассвет',
-    sunset: 'Закат',
+  detailLabels = {
+    humidity: 'Влажность',
     pressure: 'Давление',
     visibility: 'Видимость',
+    sunrise: 'Рассвет',
+    sunset: 'Закат',
     wind: 'Сила ветра'
   }
 
@@ -92,7 +93,7 @@ class WeatherRender {
   }
 
   async loadWeatherData() {
-    const response = await fetch(meteoData)
+    const response = await fetch(weatherDataPath)
     if (!response.ok) {
       throw new Error(this.errorMessages.dataLoadError)
     }
@@ -124,7 +125,7 @@ class WeatherRender {
     }
   }
 
-  createUserElement(userInfo) {
+  createMainCard(userInfo) {
     const divElement = document.createElement('div');
     divElement.className = 'main-card__inner';
 
@@ -138,15 +139,15 @@ class WeatherRender {
     const datePara = document.createElement('p');
     datePara.className = 'main-card__date';
     const dateTime = document.createElement('time');
-    dateTime.setAttribute('datetime', userInfo.date.current);
-    dateTime.textContent = this.formatDate(userInfo.date.current);
+    dateTime.setAttribute('datetime', userInfo.date);
+    dateTime.textContent = this.formatDate(userInfo.date);
     datePara.appendChild(dateTime);
 
     const timePara = document.createElement('p');
     timePara.className = 'main-card__time';
     const timeElement = document.createElement('time');
-    timeElement.setAttribute('datetime', userInfo.date.current);
-    timeElement.textContent = this.formatTime(userInfo.date.current);
+    timeElement.setAttribute('datetime', userInfo.date);
+    timeElement.textContent = this.formatTime(userInfo.date);
     timePara.appendChild(timeElement);
 
     header.appendChild(city);
@@ -155,7 +156,7 @@ class WeatherRender {
 
     const tempPara = document.createElement('p');
     tempPara.className = 'main-card__temperature';
-    tempPara.textContent = `${userInfo.currentWeather.temperature}${userInfo.currentWeather.unit}`;
+    tempPara.textContent = `${userInfo.temp}${userInfo.unit}`;
 
     const otherInfo = document.createElement('div');
     otherInfo.className = 'main-card__other-info';
@@ -171,18 +172,18 @@ class WeatherRender {
     svgIcon.setAttribute('aria-hidden', 'true');
 
     const useElement = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    useElement.setAttribute('href', userInfo.currentWeather.condition.src);
+    useElement.setAttribute('href', userInfo.icon);
     svgIcon.appendChild(useElement);
 
     const conditionSpan = document.createElement('span');
-    conditionSpan.textContent = userInfo.currentWeather.condition.caption;
+    conditionSpan.textContent = userInfo.text;
 
     otherInfoMain.appendChild(svgIcon);
     otherInfoMain.appendChild(conditionSpan);
 
     const feelsLike = document.createElement('p');
     feelsLike.className = 'main-card__feels-like';
-    feelsLike.textContent = `${this.textTemplates.feelsLike} ${userInfo.currentWeather.condition.feelTemp}${userInfo.currentWeather.unit}`;
+    feelsLike.textContent = `${this.textTemplates.feelsLike} ${userInfo.feelsLike}${userInfo.unit}`;
 
     otherInfo.appendChild(otherInfoMain);
     otherInfo.appendChild(feelsLike);
@@ -197,7 +198,7 @@ class WeatherRender {
   calculateTimeDifference(endTime) {
     if (!this.weatherData) return this.errorMessages.timeDefault
 
-    const start = new Date(this.weatherData.date.current)
+    const start = new Date(this.weatherData.date)
     const end = new Date(endTime)
     const diffMs = Math.abs(end - start)
 
@@ -210,14 +211,14 @@ class WeatherRender {
   getTimeDescription(dataItem) {
     if (!this.weatherData) return dataItem.description;
 
-    const currentTime = new Date(this.weatherData.date.current);
+    const currentTime = new Date(this.weatherData.date);
     const eventTime = new Date(dataItem.value);
 
-    if (dataItem.title === this.weatherTypes.sunrise) {
+    if (dataItem.type === "sunrise") {
       return this.getSunriseDescription(currentTime, eventTime);
     }
 
-    if (dataItem.title === this.weatherTypes.sunset) {
+    if (dataItem.type === "sunset") {
       return this.getSunsetDescription(currentTime, eventTime);
     }
 
@@ -249,8 +250,8 @@ class WeatherRender {
   }
 
   getSunriseTime() {
-    const sunriseData = this.weatherData.detailed.find(item =>
-      item.title === this.weatherTypes.sunrise
+    const sunriseData = this.weatherData.details.find(item =>
+      item.type === "sunrise"
     );
     if (!sunriseData) {
       console.error(this.errorMessages.missingElementError);
@@ -314,7 +315,6 @@ class WeatherRender {
   }
 
   createWindIcon(degrees) {
-    // прибавляем 45 т.к. дефолтная стрелка загружена в положении 315 градусов. Сделано специально, т.к. в противном случае получалось криво.
     const adjustedDegrees = degrees + 45;
     const svg = this.createSVGIcon('wind', 'cards__icon--wind');
     svg.style.transform = `rotate(${adjustedDegrees}deg)`;
@@ -334,23 +334,23 @@ class WeatherRender {
 
     const header = document.createElement('h3');
     header.className = "cards__header";
-    header.textContent = dataItem.title;
+    header.textContent = this.detailLabels[dataItem.type] || dataItem.type;
 
     let iconElement;
-    if (dataItem.title === this.weatherTypes.wind) {
-      const windDegrees = this.weatherData?.currentWeather?.wind?.deg || 0;
+    if (dataItem.type === "wind") {
+      const windDegrees = this.weatherData?.current?.wind?.direction || 0;
       iconElement = this.createWindIcon(windDegrees);
     } else {
-      iconElement = this.createSVGIcon(dataItem.src);
+      iconElement = this.createSVGIcon(dataItem.type);
     }
 
     const output = document.createElement('output');
     output.className = "cards__value";
     output.setAttribute('role', 'status');
-    output.setAttribute('name', 'meteobar-value');
+    output.setAttribute('name', 'visualization-value');
 
     let valueText;
-    if (dataItem.title === this.weatherTypes.sunrise || dataItem.title === this.weatherTypes.sunset) {
+    if (dataItem.type === "sunrise" || dataItem.type === "sunset") {
       valueText = this.formatTime(dataItem.value);
     } else {
       valueText = dataItem.value;
@@ -365,37 +365,37 @@ class WeatherRender {
     const footerDiv = document.createElement('div');
     footerDiv.className = "cards__footer";
 
-    if (dataItem.meteobar) {
-      const meteobarInput = document.createElement('input');
-      meteobarInput.className = `cards__meteobar cards__meteobar--${dataItem.meteobar.type}`;
-      meteobarInput.type = "range";
-      meteobarInput.min = dataItem.meteobar.min.toString();
-      meteobarInput.max = dataItem.meteobar.max.toString();
-      meteobarInput.value = dataItem.meteobar.value.toString();
-      meteobarInput.disabled = true;
-      meteobarInput.style.setProperty('--center-circle', dataItem.meteobar.value.toString());
-      footerDiv.appendChild(meteobarInput);
+    if (dataItem.visualization) {
+      const visualizationInput = document.createElement('input');
+      visualizationInput.className = `cards__visualization cards__visualization--${dataItem.visualization.type}`;
+      visualizationInput.type = "range";
+      visualizationInput.min = dataItem.visualization.min.toString();
+      visualizationInput.max = dataItem.visualization.max.toString();
+      visualizationInput.value = dataItem.visualization.value.toString();
+      visualizationInput.disabled = true;
+      visualizationInput.style.setProperty('--center-circle', dataItem.visualization.value.toString());
+      footerDiv.appendChild(visualizationInput);
     }
 
     const descriptionSpan = document.createElement('span');
     descriptionSpan.className = "cards__description";
 
-    switch(dataItem.title) {
-      case this.weatherTypes.pressure:
+    switch(dataItem.type) {
+      case "pressure":
         descriptionSpan.textContent = this.getPressureText(dataItem.value);
         break;
 
-      case this.weatherTypes.visibility:
+      case "visibility":
         descriptionSpan.textContent = this.getVisibilityText(dataItem.value);
         break;
 
-      case this.weatherTypes.wind:
-        const windDegrees = this.weatherData?.currentWeather?.wind?.deg || 0;
+      case "wind":
+        const windDegrees = this.weatherData?.current?.wind?.direction || 0;
         descriptionSpan.textContent = this.getWindDescription(windDegrees);
         break;
 
-      case this.weatherTypes.sunrise:
-      case this.weatherTypes.sunset:
+      case "sunrise":
+      case "sunset":
         descriptionSpan.textContent = this.getTimeDescription(dataItem);
         break;
 
@@ -424,7 +424,7 @@ class WeatherRender {
   }
 
   renderUser(userInfo, fragment) {
-    fragment.appendChild(this.createUserElement(userInfo))
+    fragment.appendChild(this.createMainCard(userInfo))
   }
 
   renderCards(detailedInfo) {
@@ -444,7 +444,7 @@ class WeatherRender {
       this.renderUser(this.weatherData, mainFragment)
       this.mainCardElement.appendChild(mainFragment)
 
-      this.renderCards(this.weatherData.detailed)
+      this.renderCards(this.weatherData.details)
     } catch (error) {
       console.error(this.errorMessages.dataLoadError, error)
     }
