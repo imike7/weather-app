@@ -1,88 +1,60 @@
 {
   "city" : "Москва",
-  "date" : {
-    "current": "2024-01-06T11:29:00"
+  "date" : "2024-01-06T11:29:00",
+  "unit" : "°",
+  "temp": -7,
+  "icon": "images/general.svg#broken-clouds",
+  "text": "Облачно",
+  "feelsLike": -11,
+  "wind": {
+    "direction": 315
   },
-  "currentWeather" : {
-    "unit" : "°",
-    "temperature": -7,
-    "humidity": 75,
-    "pressure": 761,
-    "visibility": 28,
-    "condition" : {
-      "src": "images/general.svg#broken-clouds",
-      "caption": "Облачно",
-      "feelTemp": -11
-    },
-    "wind": {
-      "speed": 2,
-      "deg": 315
-    }
-  },
-  "detailed": [
+  "details": [
     {
-      "title": "Влажность",
-      "src": "humidity",
-      "value": "75",
+      "type": "humidity",
+      "value": 75,
       "unit": "%",
-      "meteobar": {
+      "visualization": {
         "type": "progress",
-        "min": "0",
-        "max": "100",
-        "value": "63"
+        "min": 0,
+        "max": 100,
+        "value": 63
       },
       "description": ["0%", "100%"]
     },
     {
-      "title": "Давление",
-      "src": "barometr",
-      "value": "761",
-      "unit": null,
-      "meteobar": {
+      "type": "pressure",
+      "value": 761,
+      "visualization": {
         "type": "pressure",
-        "min": "0",
-        "max": "100",
-        "value": "78"
-      },
-      "description": null
+        "min": 0,
+        "max": 100,
+        "value": 78
+      }
     },
     {
-      "title": "Видимость",
-      "src": "visibility",
-      "value": "28",
+      "type": "visibility",
+      "value": 28,
       "unit": "км",
-      "meteobar": {
+      "visualization": {
         "type": "progress",
-        "min": "0",
-        "max": "100",
-        "value": "23"
-      },
-      "description": null
+        "min": 0,
+        "max": 100,
+        "value": 23
+      }
     },
     {
-      "title": "Рассвет",
-      "src": "sunrise",
-      "value": "2024-01-06T08:42:00",
-      "unit": null,
-      "meteobar": null,
-      "description": null
+      "type": "sunrise",
+      "value": "2024-01-06T08:42:00"
     },
     {
-      "title": "Закат",
-      "src": "sunset",
-      "value": "2024-01-06T16:37:00",
-      "unit" : null,
-      "meteobar": null,
-      "description": null
+      "type": "sunset",
+      "value": "2024-01-06T16:37:00"
     },
     {
-      "title": "Сила ветра",
-      "src": "wind",
-      "value": "2",
-      "unit": "м/с",
-      "meteobar": null,
-      "description": null
+      "type": "wind",
+      "value": 2,
+      "unit": "м/с"
     }
   ]
 }
-

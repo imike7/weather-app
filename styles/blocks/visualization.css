@@ -1,4 +1,4 @@
-.cards__meteobar {
+.cards__visualization {
   --track-height: var(--space-xs);
   --circle-size: var(--space-xs);
   --mask-size: calc(var(--circle-size) + var(--space-xxs));
@@ -75,7 +75,7 @@
   }
 }
 
-.cards__meteobar--progress {
+.cards__visualization--progress {
   --box-shadow: 0.0625rem 0 0.1825rem 0.0625rem rgba(17, 17, 26, 0.08);
   &::-webkit-slider-runnable-track {
   --background-progress-bar: var(--Netural-tone-200);
@@ -89,7 +89,7 @@
   }
 }
 
-.cards__meteobar--pressure {
+.cards__visualization--pressure {
   --background-pressure-bar: radial-gradient(
     50% 9453.13% at 50% 50%,
     rgba(84, 84, 84, 0.4) 0%,
