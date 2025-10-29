@@ -338,7 +338,7 @@ class WeatherRender {
 
     let iconElement;
     if (dataItem.type === "wind") {
-      const windDegrees = this.weatherData?.current?.wind?.direction || 0;
+      const windDegrees = this.weatherData?.wind?.direction || 0;
       iconElement = this.createWindIcon(windDegrees);
     } else {
       iconElement = this.createSVGIcon(dataItem.type);
@@ -429,11 +429,19 @@ class WeatherRender {
 
   renderCards(detailedInfo) {
     const fragment = document.createDocumentFragment();
-    detailedInfo.forEach((dataItem) => {
-      fragment.appendChild(this.createDetailedCard(dataItem))
-    })
-    this.cardsContainerElement.innerHTML = ""
-    this.cardsContainerElement.appendChild(fragment)
+
+    detailedInfo
+      .filter(item => item && typeof item === 'object')
+      .forEach(dataItem => {
+        const card = this.createDetailedCard(dataItem);
+        if (card) fragment.appendChild(card);
+      });
+
+    while (this.cardsContainerElement.firstChild) {
+      this.cardsContainerElement.removeChild(this.cardsContainerElement.firstChild);
+    }
+
+    this.cardsContainerElement.appendChild(fragment);
   }
 
   async init() {
