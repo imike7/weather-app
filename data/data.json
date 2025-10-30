@@ -6,9 +6,6 @@
   "icon": "images/general.svg#broken-clouds",
   "text": "Облачно",
   "feelsLike": -11,
-  "wind": {
-    "direction": 315
-  },
   "details": [
     {
       "type": "humidity",
@@ -54,7 +51,8 @@
     {
       "type": "wind",
       "value": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "direction": 315
     }
   ]
 }

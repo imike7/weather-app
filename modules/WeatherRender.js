@@ -337,7 +337,7 @@ class WeatherRender {
 
     let iconElement;
     if (dataItem.type === "wind") {
-      const windDegrees = this.weatherData?.wind?.direction || 0;
+      const windDegrees = dataItem.direction || 0;
       iconElement = this.createWindIcon(windDegrees);
     } else {
       iconElement = this.createSVGIcon(dataItem.type);
@@ -389,7 +389,7 @@ class WeatherRender {
         break;
 
       case "wind":
-        const windDegrees = this.weatherData?.current?.wind?.direction || 0;
+        const windDegrees = dataItem.direction || 0;
         descriptionSpan.textContent = this.getWindDescription(windDegrees);
         break;
 
