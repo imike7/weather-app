@@ -7,6 +7,15 @@ class WeatherRender {
     cards: '[data-js-cards]'
   };
 
+  dataTypes = {
+    humidity: 'humidity',
+    pressure: 'pressure',
+    visibility: 'visibility',
+    sunrise: 'sunrise',
+    sunset: 'sunset',
+    wind: 'wind'
+  };
+
   detailLabels = {
     humidity: 'Влажность',
     pressure: 'Давление',
@@ -214,11 +223,11 @@ class WeatherRender {
     const currentTime = new Date(this.weatherData.date);
     const eventTime = new Date(dataItem.value);
 
-    if (dataItem.type === "sunrise") {
+    if (dataItem.type === this.dataTypes.sunrise) {
       return this.getSunriseDescription(currentTime, eventTime);
     }
 
-    if (dataItem.type === "sunset") {
+    if (dataItem.type === this.dataTypes.sunset) {
       return this.getSunsetDescription(currentTime, eventTime);
     }
 
@@ -251,7 +260,7 @@ class WeatherRender {
 
   getSunriseTime() {
     const sunriseData = this.weatherData.details.find(item =>
-      item.type === "sunrise"
+      item.type === this.dataTypes.sunrise
     );
     if (!sunriseData) {
       console.error(this.errorMessages.missingElementError);
@@ -336,7 +345,7 @@ class WeatherRender {
     header.textContent = this.detailLabels[dataItem.type] || dataItem.type;
 
     let iconElement;
-    if (dataItem.type === "wind") {
+    if (dataItem.type === this.dataTypes.wind) {
       const windDegrees = dataItem.direction || 0;
       iconElement = this.createWindIcon(windDegrees);
     } else {
@@ -349,7 +358,7 @@ class WeatherRender {
     output.setAttribute('name', 'visualization-value');
 
     let valueText;
-    if (dataItem.type === "sunrise" || dataItem.type === "sunset") {
+    if (dataItem.type === this.dataTypes.sunrise || dataItem.type === this.dataTypes.sunset) {
       valueText = this.formatTime(dataItem.value);
     } else {
       valueText = dataItem.value;
@@ -380,21 +389,21 @@ class WeatherRender {
     descriptionSpan.className = "cards__description";
 
     switch(dataItem.type) {
-      case "pressure":
+      case this.dataTypes.pressure:
         descriptionSpan.textContent = this.getPressureText(dataItem.value);
         break;
 
-      case "visibility":
+      case this.dataTypes.visibility:
         descriptionSpan.textContent = this.getVisibilityText(dataItem.value);
         break;
 
-      case "wind":
+      case this.dataTypes.wind:
         const windDegrees = dataItem.direction || 0;
         descriptionSpan.textContent = this.getWindDescription(windDegrees);
         break;
 
-      case "sunrise":
-      case "sunset":
+      case this.dataTypes.sunrise:
+      case this.dataTypes.sunset:
         descriptionSpan.textContent = this.getTimeDescription(dataItem);
         break;
 
