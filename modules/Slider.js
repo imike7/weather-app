@@ -1,0 +1,321 @@
+class Slider {
+  selectors = {
+    root: '[data-js-slider]',
+    tab: '[data-js-slider-tab]',
+    slide: '[data-js-slider-slide]',
+    cards: '[data-js-slider-cards]',
+    arrow: '[data-js-slider-arrow]'
+  };
+
+  classes = {
+    tabActive: 'slider__tab--active',
+    slideActive: 'slider__slide--active',
+    arrowDisabled: 'slider__arrow--disabled'
+  };
+
+  errorMessages = {
+    missingElementError: 'Элемент не найден',
+    dataLoadError: 'Ошибка загрузки данных слайдера:'
+  };
+
+  constructor() {
+    this.rootElement = document.querySelector(this.selectors.root);
+    if (!this.rootElement) {
+      throw new Error(`${this.errorMessages.missingElementError}: ${this.selectors.root}`);
+    }
+
+    this.currentTab = 'hourly';
+    this.hourlyIndex = 0;
+    this.dailyIndex = 0;
+    this.visibleCards = 6;
+
+    this.hourlyData = null;
+    this.dailyData = null;
+  }
+
+  static async create() {
+    const instance = new Slider();
+    await instance.init();
+    return instance;
+  }
+
+  async loadWeatherData() {
+    try {
+      const response = await fetch('data/data.json');
+      if (!response.ok) {
+        throw new Error(this.errorMessages.dataLoadError);
+      }
+      const data = await response.json();
+
+      this.hourlyData = data.hourly || [];
+      this.dailyData = data.daily || [];
+
+      return data;
+    } catch (error) {
+      console.error(this.errorMessages.dataLoadError, error);
+      return null;
+    }
+  }
+
+  capitalizeFirstLetter(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+  }
+
+  formatTime(isoString) {
+    if (!isoString) return '--:--';
+
+    try {
+      const date = new Date(isoString);
+      return new Intl.DateTimeFormat('ru-RU', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).format(date);
+    } catch (error) {
+      console.error('Ошибка форматирования времени:', error);
+      return '--:--';
+    }
+  }
+
+  formatDate(isoString) {
+    try {
+      const date = new Date(isoString);
+      const formatedDate =  new Intl.DateTimeFormat('ru-RU', {
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short'
+      }).format(date);
+      return this.capitalizeFirstLetter(formatedDate);
+    } catch (error) {
+      console.error('Ошибка форматирования даты:', error);
+      return '--';
+    }
+  }
+
+  getCurrentData() {
+    return this.currentTab === 'hourly' ? this.hourlyData : this.dailyData;
+  }
+
+  getCurrentIndex() {
+    return this.currentTab === 'hourly' ? this.hourlyIndex : this.dailyIndex;
+  }
+
+  setCurrentIndex(value) {
+    if (this.currentTab === 'hourly') {
+      this.hourlyIndex = value;
+    } else {
+      this.dailyIndex = value;
+    }
+  }
+
+  createHourlyCard(hourData) {
+    const card = document.createElement('li');
+    card.className = 'slider__card';
+    card.setAttribute('data-js-slider-card', '');
+    card.innerHTML = `
+      <div class="slider__card-inner">
+        <time class="slider__time" datetime="${hourData.time}">${this.formatTime(hourData.time)}</time>
+        <div class="slider__icon">
+          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <use xlink:href="${hourData.icon}"></use>
+          </svg>
+        </div>
+        <div class="slider__temp">${hourData.temp}°</div>
+      </div>
+    `;
+    return card;
+  }
+
+  createDailyCard(dayData, index) {
+    const card = document.createElement('li');
+    card.className = 'slider__card';
+    card.setAttribute('data-js-slider-card', '');
+    const tempRange = this.formatDailyTempRange(dayData);
+    card.innerHTML = `
+      <div class="slider__card-inner">
+        <time class="slider__date" datetime="${dayData.date}">${this.formatDate(dayData.date)}</time>
+        <div class="slider__icon">
+          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <use xlink:href="${dayData.icon}"></use>
+          </svg>
+        </div>
+        <div class="slider__temp">${tempRange}</div>
+      </div>
+    `;
+    return card;
+  }
+
+  formatDailyTempRange(dayData) {
+    if (dayData.tempMin !== undefined && dayData.tempMax !== undefined) {
+      return `от ${dayData.tempMin}° до ${dayData.tempMax}°`;
+    }
+
+    return '--';
+  }
+
+  updateCards() {
+    const activeSlide = this.rootElement.querySelector(`[data-slide="${this.currentTab}"]`);
+    const cardsContainer = activeSlide.querySelector(this.selectors.cards);
+
+    if (!cardsContainer) return;
+
+    while (cardsContainer.firstChild) {
+      cardsContainer.removeChild(cardsContainer.firstChild);
+    }
+
+    const currentData = this.getCurrentData();
+    const currentIndex = this.getCurrentIndex();
+
+    if (!currentData || currentData.length === 0) {
+      console.warn(`Нет данных для вкладки: ${this.currentTab}`);
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    const endIndex = Math.min(currentIndex + this.visibleCards, currentData.length);
+
+    for (let i = currentIndex; i < endIndex; i++) {
+      const cardData = currentData[i];
+      const card = this.currentTab === 'hourly'
+        ? this.createHourlyCard(cardData, i)
+        : this.createDailyCard(cardData, i);
+      fragment.appendChild(card);
+    }
+
+    cardsContainer.appendChild(fragment);
+    this.updateArrows();
+  }
+
+  updateArrows() {
+    const arrows = this.rootElement.querySelectorAll(this.selectors.arrow);
+    const currentData = this.getCurrentData();
+    const currentIndex = this.getCurrentIndex();
+
+    if (!currentData || currentData.length === 0) return;
+
+    arrows.forEach(arrow => {
+      const direction = arrow.dataset.direction;
+      let isDisabled = false;
+
+      if (direction === 'prev') {
+        isDisabled = currentIndex === 0;
+      } else if (direction === 'next') {
+        const maxIndex = Math.max(0, currentData.length - this.visibleCards);
+        isDisabled = currentIndex >= maxIndex;
+      }
+
+      arrow.classList.toggle(this.classes.arrowDisabled, isDisabled);
+      arrow.disabled = isDisabled;
+    });
+  }
+
+  switchTab(targetTab) {
+    if (targetTab === this.currentTab) return;
+
+    this.rootElement.querySelectorAll(this.selectors.tab).forEach(t => {
+      t.classList.remove(this.classes.tabActive);
+    });
+
+    const targetTabElement = this.rootElement.querySelector(`[data-tab="${targetTab}"]`);
+    if (targetTabElement) {
+      targetTabElement.classList.add(this.classes.tabActive);
+    }
+
+    this.rootElement.querySelectorAll(this.selectors.slide).forEach(slide => {
+      slide.classList.remove(this.classes.slideActive);
+    });
+
+    const targetSlide = this.rootElement.querySelector(`[data-slide="${targetTab}"]`);
+    if (targetSlide) {
+      targetSlide.classList.add(this.classes.slideActive);
+    }
+
+    this.currentTab = targetTab;
+    this.updateCards();
+  }
+
+  handleTabClick = (event) => {
+    const tab = event.target.closest(this.selectors.tab);
+    if (!tab) return;
+
+    const targetTab = tab.dataset.tab;
+    this.switchTab(targetTab);
+  };
+
+  handleArrowClick = (event) => {
+    const arrow = event.target.closest(this.selectors.arrow);
+    if (!arrow || arrow.disabled) return;
+
+    const direction = arrow.dataset.direction;
+    const currentData = this.getCurrentData();
+    const currentIndex = this.getCurrentIndex();
+
+    if (!currentData) return;
+
+    let newIndex = currentIndex;
+
+    if (direction === 'prev') {
+      newIndex = Math.max(0, currentIndex - 1);
+    } else if (direction === 'next') {
+      const maxIndex = Math.max(0, currentData.length - this.visibleCards);
+      newIndex = Math.min(maxIndex, currentIndex + 1);
+    }
+
+    if (newIndex !== currentIndex) {
+      this.setCurrentIndex(newIndex);
+      this.updateCards();
+    }
+  };
+
+  createHTML() {
+    return `
+      <div class="slider__tabs">
+        <p class="slider__tabs-title">
+          Прогноз:
+        </p>
+        <button class="slider__tab slider__tab--active" data-js-slider-tab data-tab="hourly" type="button">
+          на 24 часа
+        </button>
+        <button class="slider__tab" data-js-slider-tab data-tab="daily" type="button">
+          на 5 дней
+        </button>
+      </div>
+      
+      <div class="slider__slides">
+        <div class="slider__slide slider__slide--active" data-js-slider-slide data-slide="hourly">
+          <ul class="slider__cards" data-js-slider-cards></ul>
+        </div>
+        <div class="slider__slide" data-js-slider-slide data-slide="daily">
+          <ul class="slider__cards" data-js-slider-cards></ul>
+        </div>
+      </div>
+      
+      <button class="slider__arrow slider__arrow--left" data-js-slider-arrow data-direction="prev" aria-label="Предыдущие карточки" type="button">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 3L7 12L16 21" stroke="#545454" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button class="slider__arrow slider__arrow--right" data-js-slider-arrow data-direction="next" aria-label="Следующие карточки" type="button">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 21L17 12L8 3" stroke="#545454" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    `;
+  }
+
+  async init() {
+    await this.loadWeatherData();
+
+    if (!this.hourlyData || !this.dailyData) {
+      console.error(this.errorMessages.dataLoadError);
+      return;
+    }
+
+    this.rootElement.innerHTML = this.createHTML();
+    this.rootElement.addEventListener('click', this.handleTabClick);
+    this.rootElement.addEventListener('click', this.handleArrowClick);
+    this.updateCards();
+  }
+}
+
+export default Slider;

@@ -10,9 +10,11 @@
   --space-xxl: calc(var(--base-size) * 8);
 
   --icon-size: calc(var(--base-size) * 3);
+  --icon-size-32: calc(var(--base-size) * 4);
 
   --Netural-filled-100: #f5f4f4;
   --Netural-filled-200: #dadada;
+  --Netural-filled-400: #a6a6a6;
   --Netural-filled-600: #707070;
   --Netural-filled-700: #545454;
   --Netural-filled-800: #393939;
