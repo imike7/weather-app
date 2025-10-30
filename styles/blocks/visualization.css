@@ -75,7 +75,7 @@
   }
 }
 
-.cards__visualization--progress {
+.cards__visualization--light {
   --box-shadow: 0.0625rem 0 0.1825rem 0.0625rem rgba(17, 17, 26, 0.08);
   &::-webkit-slider-runnable-track {
   --background-progress-bar: var(--Netural-tone-200);
@@ -89,7 +89,7 @@
   }
 }
 
-.cards__visualization--pressure {
+.cards__visualization--dark {
   --background-pressure-bar: radial-gradient(
     50% 9453.13% at 50% 50%,
     rgba(84, 84, 84, 0.4) 0%,

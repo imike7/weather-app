@@ -375,7 +375,7 @@ class WeatherRender {
 
     if (dataItem.visualization) {
       const visualizationInput = document.createElement('input');
-      visualizationInput.className = `cards__visualization cards__visualization--${dataItem.visualization.type}`;
+      visualizationInput.className = `cards__visualization cards__visualization--${dataItem.visualization.style}`;
       visualizationInput.type = "range";
       visualizationInput.min = dataItem.visualization.min.toString();
       visualizationInput.max = dataItem.visualization.max.toString();
