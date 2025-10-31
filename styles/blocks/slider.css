@@ -54,19 +54,38 @@
 }
 
 .slider__cards {
+  overflow: hidden;
   display: flex;
-  gap: calc(var(--base-size) * 2.125);
+  gap: calc(var(--base-size) * 2.125); /* 17px */
   list-style: none;
   padding: 0;
-  overflow: hidden;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  cursor: grab;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+/* Chrome, Safari и Opera */
+.slider__cards::-webkit-scrollbar {
+  display: none;
+}
+
+.slider__cards:active {
+  cursor: grabbing;
 }
 
 .slider__card {
-  background: var(--Netural-tone-100);
   border-radius: var(--border-radius);
   text-align: center;
   font-size: 1rem;
   padding: var(--space-m);
+  flex: 0 0 auto;
+  min-width: 9.375rem; /* 150px */
+  scroll-snap-align: start;
+  background: var(--Netural-tone-100);
+  animation: cardSlide 0.3s ease-out;
 }
 
 .slider__card-inner {
@@ -134,35 +153,13 @@
   background: var(--Netural-filled-200);
 }
 
-.slider__cards {
-  display: flex;
-  gap: calc(var(--base-size) * 2.125); /* 17px */
-  list-style: none;
-  padding: 0;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  scroll-snap-type: x mandatory;
-  cursor: grab;
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
-}
-
-.slider__card {
-  flex: 0 0 auto;
-  min-width: 9.375rem; /* 150px */
-  scroll-snap-align: start;
-  background: var(--Netural-tone-100);
-  border-radius: var(--border-radius);
-  text-align: center;
-  font-size: 1rem;
-  padding: var(--space-m);
-}
-
-/* Chrome, Safari и Opera */
-.slider__cards::-webkit-scrollbar {
-  display: none;
-}
-
-.slider__cards:active {
-  cursor: grabbing;
+@keyframes cardSlide {
+  from {
+    opacity: 0.5;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
