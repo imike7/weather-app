@@ -7,7 +7,7 @@ class Slider {
     arrow: '[data-js-slider-arrow]'
   };
 
-  classes = {
+  stateClasses = {
     tabActive: 'slider__tab--active',
     slideActive: 'slider__slide--active',
     arrowDisabled: 'slider__arrow--disabled'
@@ -15,7 +15,10 @@ class Slider {
 
   errorMessages = {
     missingElementError: 'Элемент не найден',
-    dataLoadError: 'Ошибка загрузки данных слайдера:'
+    dataLoadError: 'Ошибка загрузки данных слайдера:',
+    timeFormatError: 'Ошибка форматирования времени:',
+    dateFormatError: 'Ошибка форматирования даты:',
+    noDataForSlide: 'Нет данных для вкладки:'
   };
 
   constructor() {
@@ -72,7 +75,7 @@ class Slider {
         hour12: false,
       }).format(date);
     } catch (error) {
-      console.error('Ошибка форматирования времени:', error);
+      console.error(this.errorMessages.timeFormatError, error);
       return '--:--';
     }
   }
@@ -87,7 +90,7 @@ class Slider {
       }).format(date);
       return this.capitalizeFirstLetter(formatedDate);
     } catch (error) {
-      console.error('Ошибка форматирования даты:', error);
+      console.error(this.errorMessages.dateFormatError, error);
       return '--';
     }
   }
@@ -126,7 +129,7 @@ class Slider {
     return card;
   }
 
-  createDailyCard(dayData, index) {
+  createDailyCard(dayData) {
     const card = document.createElement('li');
     card.className = 'slider__card';
     card.setAttribute('data-js-slider-card', '');
@@ -167,7 +170,7 @@ class Slider {
     const currentIndex = this.getCurrentIndex();
 
     if (!currentData || currentData.length === 0) {
-      console.warn(`Нет данных для вкладки: ${this.currentTab}`);
+      console.warn(`${this.errorMessages.noDataForSlide} ${this.currentTab}`);
       return;
     }
 
@@ -204,7 +207,7 @@ class Slider {
         isDisabled = currentIndex >= maxIndex;
       }
 
-      arrow.classList.toggle(this.classes.arrowDisabled, isDisabled);
+      arrow.classList.toggle(this.stateClasses.arrowDisabled, isDisabled);
       arrow.disabled = isDisabled;
     });
   }
@@ -213,21 +216,21 @@ class Slider {
     if (targetTab === this.currentTab) return;
 
     this.rootElement.querySelectorAll(this.selectors.tab).forEach(t => {
-      t.classList.remove(this.classes.tabActive);
+      t.classList.remove(this.stateClasses.tabActive);
     });
 
     const targetTabElement = this.rootElement.querySelector(`[data-tab="${targetTab}"]`);
     if (targetTabElement) {
-      targetTabElement.classList.add(this.classes.tabActive);
+      targetTabElement.classList.add(this.stateClasses.tabActive);
     }
 
     this.rootElement.querySelectorAll(this.selectors.slide).forEach(slide => {
-      slide.classList.remove(this.classes.slideActive);
+      slide.classList.remove(this.stateClasses.slideActive);
     });
 
     const targetSlide = this.rootElement.querySelector(`[data-slide="${targetTab}"]`);
     if (targetSlide) {
-      targetSlide.classList.add(this.classes.slideActive);
+      targetSlide.classList.add(this.stateClasses.slideActive);
     }
 
     this.currentTab = targetTab;
