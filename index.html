@@ -6,10 +6,10 @@
     name="viewport"
     content="width=device-width, initial-scale=1.0"
   >
-  <link rel="apple-touch-icon" sizes="180x180" href="images/favicons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="images/favicons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="images/favicons/favicon-16x16.png">
-  <link rel="manifest" href="images/favicons/site.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="public/favicons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="public/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="public/favicons/favicon-16x16.png">
+  <link rel="manifest" href="public/favicons/site.webmanifest">
   <link rel="preload" href="fonts/Raleway-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Raleway-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -19,9 +19,13 @@
 <body>
   <div class="content-wrapper container" data-js-weather-app>
     <header class="header">
-      <svg viewBox="0 0 192 48" width="192" height="48" aria-hidden="true">
-        <use xlink:href="images/general.svg#logo"></use>
-      </svg>
+      <img
+        class="header__logo"
+        src="images/logo.svg"
+        width="192"
+        height="48"
+        alt="Weather app"
+      >
       <form
         class="header__search search"
         action="/search" method="get"
