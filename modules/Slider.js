@@ -1,3 +1,6 @@
+import { capitalizeFirstLetter } from "./utils/utils.js";
+import { ERROR_MESSAGES } from "./utils/constants.js";
+
 class Slider {
   selectors = {
     root: '[data-js-slider]',
@@ -13,18 +16,10 @@ class Slider {
     arrowDisabled: 'slider__arrow--disabled'
   };
 
-  errorMessages = {
-    missingElementError: 'Элемент не найден',
-    dataLoadError: 'Ошибка загрузки данных слайдера:',
-    timeFormatError: 'Ошибка форматирования времени:',
-    dateFormatError: 'Ошибка форматирования даты:',
-    noDataForSlide: 'Нет данных для вкладки:'
-  };
-
   constructor() {
     this.rootElement = document.querySelector(this.selectors.root);
     if (!this.rootElement) {
-      throw new Error(`${this.errorMessages.missingElementError}: ${this.selectors.root}`);
+      throw new Error(`${ERROR_MESSAGES.missingElementError}: ${this.selectors.root}`);
     }
 
     this.currentTab = 'hourly';
@@ -46,7 +41,7 @@ class Slider {
     try {
       const response = await fetch('data/data.json');
       if (!response.ok) {
-        throw new Error(this.errorMessages.dataLoadError);
+        throw new Error(ERROR_MESSAGES.dataLoadError);
       }
       const data = await response.json();
 
@@ -55,13 +50,9 @@ class Slider {
 
       return data;
     } catch (error) {
-      console.error(this.errorMessages.dataLoadError, error);
+      console.error(ERROR_MESSAGES.dataLoadError, error);
       return null;
     }
-  }
-
-  capitalizeFirstLetter(string) {
-    return string.charAt(0).toUpperCase() + string.slice(1);
   }
 
   formatTime(isoString) {
@@ -75,7 +66,7 @@ class Slider {
         hour12: false,
       }).format(date);
     } catch (error) {
-      console.error(this.errorMessages.timeFormatError, error);
+      console.error(ERROR_MESSAGES.timeFormatError, error);
       return '--:--';
     }
   }
@@ -88,9 +79,9 @@ class Slider {
         day: '2-digit',
         month: 'short'
       }).format(date);
-      return this.capitalizeFirstLetter(formatedDate);
+      return capitalizeFirstLetter(formatedDate);
     } catch (error) {
-      console.error(this.errorMessages.dateFormatError, error);
+      console.error(ERROR_MESSAGES.dateFormatError, error);
       return '--';
     }
   }
@@ -170,7 +161,7 @@ class Slider {
     const currentIndex = this.getCurrentIndex();
 
     if (!currentData || currentData.length === 0) {
-      console.warn(`${this.errorMessages.noDataForSlide} ${this.currentTab}`);
+      console.warn(`${ERROR_MESSAGES.noDataForSlide} ${this.currentTab}`);
       return;
     }
 
@@ -310,7 +301,7 @@ class Slider {
     await this.loadWeatherData();
 
     if (!this.hourlyData || !this.dailyData) {
-      console.error(this.errorMessages.dataLoadError);
+      console.error(ERROR_MESSAGES.dataLoadError);
       return;
     }
 

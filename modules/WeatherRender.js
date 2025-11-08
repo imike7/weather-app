@@ -1,3 +1,6 @@
+import { capitalizeFirstLetter } from "./utils/utils.js";
+import { ERROR_MESSAGES } from "./utils/constants.js";
+
 const weatherDataPath = 'data/data.json'
 
 class WeatherRender {
@@ -61,15 +64,6 @@ class WeatherRender {
     northWest: 'Северо-западный'
   }
 
-  errorMessages = {
-    dataLoadError: 'Ошибка загрузки данных погоды:',
-    missingElementError: 'Элемент не найден',
-    timeFormatError: 'Ошибка форматирования времени:',
-    dateformatError: 'Ошибка форматирования даты:',
-    timeDefault: '--:--',
-    windDefault: 'Неопределенный'
-  }
-
   dateFormatter = new Intl.DateTimeFormat('ru-RU', {
     weekday: 'long',
     day: '2-digit',
@@ -91,46 +85,42 @@ class WeatherRender {
   constructor() {
     this.rootElement = document.querySelector(this.selectors.root)
     if (!this.rootElement) {
-      throw new Error (`${this.errorMessages.missingElementError} : ${this.selectors.root}`)
+      throw new Error (`${ERROR_MESSAGES.missingElementError} : ${this.selectors.root}`)
     }
     this.mainCardElement = this.rootElement.querySelector(this.selectors.mainCard)
     this.cardsContainerElement = this.rootElement.querySelector(this.selectors.cards)
     this.weatherData = null;
     if (!this.rootElement || !this.mainCardElement || !this.cardsContainerElement) {
-      throw new Error (this.errorMessages.missingElementError)
+      throw new Error (ERROR_MESSAGES.missingElementError)
     }
   }
 
   async loadWeatherData() {
     const response = await fetch(weatherDataPath)
     if (!response.ok) {
-      throw new Error(this.errorMessages.dataLoadError)
+      throw new Error(ERROR_MESSAGES.dataLoadError)
     }
     return response.json()
-  }
-
-  capitalizeFirstLetter(string) {
-    return string.charAt(0).toUpperCase() + string.slice(1);
   }
 
   formatDate(isoString) {
     try {
       const date = new Date(isoString);
       const formatedDate =  this.dateFormatter.format(date);
-      return this.capitalizeFirstLetter(formatedDate);
+      return capitalizeFirstLetter(formatedDate);
     } catch (error) {
-      console.error(this.errorMessages.dateformatError, error);
+      console.error(ERROR_MESSAGES.dateformatError, error);
     }
   }
 
   formatTime(isoString) {
-    if (!isoString) return this.errorMessages.timeDefault
+    if (!isoString) return ERROR_MESSAGES.timeDefault
 
     try {
       const date = new Date(isoString)
       return this.timeFormatter.format(date);
     } catch (error) {
-      console.error(this.errorMessages.timeFormatError, error)
+      console.error(ERROR_MESSAGES.timeFormatError, error)
     }
   }
 
@@ -205,7 +195,7 @@ class WeatherRender {
   }
 
   calculateTimeDifference(endTime) {
-    if (!this.weatherData) return this.errorMessages.timeDefault
+    if (!this.weatherData) return ERROR_MESSAGES.timeDefault
 
     const start = new Date(this.weatherData.date)
     const end = new Date(endTime)
@@ -263,7 +253,7 @@ class WeatherRender {
       item.type === this.dataTypes.sunrise
     );
     if (!sunriseData) {
-      console.error(this.errorMessages.missingElementError);
+      console.error(ERROR_MESSAGES.missingElementError);
       return new Date();
     }
     return new Date(sunriseData.value);
@@ -300,7 +290,7 @@ class WeatherRender {
       return degrees >= min && degrees < max;
     });
 
-    return direction?.value || this.errorMessages.windDefault;
+    return direction?.value || ERROR_MESSAGES.windDefault;
   }
 
   createSVGIcon(iconName, className = '', attributes = {}) {
@@ -462,7 +452,7 @@ class WeatherRender {
 
       this.renderCards(this.weatherData.details)
     } catch (error) {
-      console.error(this.errorMessages.dataLoadError, error)
+      console.error(ERROR_MESSAGES.dataLoadError, error)
     }
   }
 }
