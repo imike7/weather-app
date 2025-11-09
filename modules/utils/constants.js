@@ -4,6 +4,7 @@ export const ERROR_MESSAGES = {
   timeFormatError: 'Ошибка форматирования времени:',
   dateFormatError: 'Ошибка форматирования даты:',
   noDataForSlide: 'Нет данных для вкладки:',
+  temperatureDefault: '--',
   timeDefault: '--:--',
   windDefault: 'Неопределенный'
 };

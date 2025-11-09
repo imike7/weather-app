@@ -56,7 +56,7 @@ class Slider {
   }
 
   formatTime(isoString) {
-    if (!isoString) return '--:--';
+    if (!isoString) return ERROR_MESSAGES.timeDefault;
 
     try {
       const date = new Date(isoString);
@@ -67,7 +67,7 @@ class Slider {
       }).format(date);
     } catch (error) {
       console.error(ERROR_MESSAGES.timeFormatError, error);
-      return '--:--';
+      return ERROR_MESSAGES.timeDefault;
     }
   }
 
@@ -82,7 +82,7 @@ class Slider {
       return capitalizeFirstLetter(formatedDate);
     } catch (error) {
       console.error(ERROR_MESSAGES.dateFormatError, error);
-      return '--';
+      return ERROR_MESSAGES.temperatureDefault;
     }
   }
 
@@ -106,17 +106,33 @@ class Slider {
     const card = document.createElement('li');
     card.className = 'slider__card';
     card.setAttribute('data-js-slider-card', '');
-    card.innerHTML = `
-      <div class="slider__card-inner">
-        <time class="slider__time" datetime="${hourData.time}">${this.formatTime(hourData.time)}</time>
-        <div class="slider__icon">
-          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-            <use xlink:href="${hourData.icon}"></use>
-          </svg>
-        </div>
-        <div class="slider__temp">${hourData.temp}°</div>
-      </div>
-    `;
+
+    // Безопасное создание элементов вместо innerHTML
+    const inner = document.createElement('div');
+    inner.className = 'slider__card-inner';
+
+    const time = document.createElement('time');
+    time.className = 'slider__time';
+    time.setAttribute('datetime', hourData.time);
+    time.textContent = this.formatTime(hourData.time);
+
+    const svgIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svgIcon.setAttribute('class',  'slider__icon');
+    svgIcon.setAttribute('viewBox', '0 0 32 32');
+    svgIcon.setAttribute('width', '32');
+    svgIcon.setAttribute('height', '32');
+    svgIcon.setAttribute('aria-hidden', 'true');
+
+    const useElement = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    useElement.setAttribute('href', hourData.icon);
+    svgIcon.appendChild(useElement);
+
+    const temp = document.createElement('div');
+    temp.className = 'slider__temp';
+    temp.textContent = `${hourData.temp}°`;
+
+    inner.append(time, svgIcon, temp);
+    card.appendChild(inner);
     return card;
   }
 
@@ -125,17 +141,31 @@ class Slider {
     card.className = 'slider__card';
     card.setAttribute('data-js-slider-card', '');
     const tempRange = this.formatDailyTempRange(dayData);
-    card.innerHTML = `
-      <div class="slider__card-inner">
-        <time class="slider__date" datetime="${dayData.date}">${this.formatDate(dayData.date)}</time>
-        <div class="slider__icon">
-          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-            <use xlink:href="${dayData.icon}"></use>
-          </svg>
-        </div>
-        <div class="slider__temp">${tempRange}</div>
-      </div>
-    `;
+
+    const inner = document.createElement('div');
+    inner.className = 'slider__card-inner';
+    const time = document.createElement('time');
+    time.className = 'slider__date';
+    time.setAttribute('datetime', dayData.date);
+    time.textContent = this.formatDate(dayData.date)
+
+    const svgIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svgIcon.setAttribute('class',  'slider__icon');
+    svgIcon.setAttribute('viewBox', '0 0 32 32');
+    svgIcon.setAttribute('width', '32');
+    svgIcon.setAttribute('height', '32');
+    svgIcon.setAttribute('aria-hidden', 'true');
+
+    const useElement = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    useElement.setAttribute('href', dayData.icon);
+    svgIcon.appendChild(useElement);
+
+    const temp = document.createElement('div');
+    temp.className = 'slider__temp';
+    temp.textContent = tempRange;
+
+    inner.append(time, svgIcon, temp);
+    card.appendChild(inner);
     return card;
   }
 
@@ -144,7 +174,7 @@ class Slider {
       return `от ${dayData.tempMin}° до ${dayData.tempMax}°`;
     }
 
-    return '--';
+    return ERROR_MESSAGES.temperatureDefault;
   }
 
   updateCards() {
