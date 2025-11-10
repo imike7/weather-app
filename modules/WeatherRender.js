@@ -1,4 +1,4 @@
-import { capitalizeFirstLetter } from "./utils/utils.js";
+import { capitalizeFirstLetter, createSVGIcon } from "./utils/utils.js";
 import { ERROR_MESSAGES } from "./utils/constants.js";
 
 const weatherDataPath = 'data/data.json'
@@ -109,7 +109,7 @@ class WeatherRender {
       const formatedDate =  this.dateFormatter.format(date);
       return capitalizeFirstLetter(formatedDate);
     } catch (error) {
-      console.error(ERROR_MESSAGES.dateformatError, error);
+      console.error(ERROR_MESSAGES.dateFormatError, error);
     }
   }
 
@@ -293,28 +293,9 @@ class WeatherRender {
     return direction?.value || ERROR_MESSAGES.windDefault;
   }
 
-  createSVGIcon(iconName, className = '', attributes = {}) {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', `cards__icon ${className}`.trim());
-    svg.setAttribute('viewBox', '0 0 32 32');
-    svg.setAttribute('width', '32');
-    svg.setAttribute('height', '32');
-    svg.setAttribute('aria-hidden', 'true');
-
-    Object.entries(attributes).forEach(([key, value]) => {
-      svg.setAttribute(key, value);
-    });
-
-    const useElement = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    useElement.setAttribute('href', `images/general.svg#${iconName}`);
-    svg.appendChild(useElement);
-
-    return svg;
-  }
-
   createWindIcon(degrees) {
     const adjustedDegrees = degrees + 45;
-    const svg = this.createSVGIcon('wind', 'cards__icon--wind');
+    const svg = createSVGIcon('wind', '32', 'cards__icon--wind');
     svg.style.transform = `rotate(${adjustedDegrees}deg)`;
     svg.style.transformOrigin = '1rem 1rem';
     return svg;
@@ -339,7 +320,7 @@ class WeatherRender {
       const windDegrees = dataItem.direction || 0;
       iconElement = this.createWindIcon(windDegrees);
     } else {
-      iconElement = this.createSVGIcon(dataItem.type);
+      iconElement = createSVGIcon(dataItem.type);
     }
 
     const output = document.createElement('output');

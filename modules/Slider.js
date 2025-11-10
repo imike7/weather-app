@@ -1,4 +1,4 @@
-import { capitalizeFirstLetter } from "./utils/utils.js";
+import { capitalizeFirstLetter, createSVGIcon } from "./utils/utils.js";
 import { ERROR_MESSAGES } from "./utils/constants.js";
 
 class Slider {
@@ -107,7 +107,6 @@ class Slider {
     card.className = 'slider__card';
     card.setAttribute('data-js-slider-card', '');
 
-    // Безопасное создание элементов вместо innerHTML
     const inner = document.createElement('div');
     inner.className = 'slider__card-inner';
 
@@ -116,16 +115,7 @@ class Slider {
     time.setAttribute('datetime', hourData.time);
     time.textContent = this.formatTime(hourData.time);
 
-    const svgIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svgIcon.setAttribute('class',  'slider__icon');
-    svgIcon.setAttribute('viewBox', '0 0 32 32');
-    svgIcon.setAttribute('width', '32');
-    svgIcon.setAttribute('height', '32');
-    svgIcon.setAttribute('aria-hidden', 'true');
-
-    const useElement = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    useElement.setAttribute('href', hourData.icon);
-    svgIcon.appendChild(useElement);
+    const svgIcon = createSVGIcon(hourData.icon, 32, 'slider__icon')
 
     const temp = document.createElement('div');
     temp.className = 'slider__temp';
@@ -149,16 +139,7 @@ class Slider {
     time.setAttribute('datetime', dayData.date);
     time.textContent = this.formatDate(dayData.date)
 
-    const svgIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svgIcon.setAttribute('class',  'slider__icon');
-    svgIcon.setAttribute('viewBox', '0 0 32 32');
-    svgIcon.setAttribute('width', '32');
-    svgIcon.setAttribute('height', '32');
-    svgIcon.setAttribute('aria-hidden', 'true');
-
-    const useElement = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    useElement.setAttribute('href', dayData.icon);
-    svgIcon.appendChild(useElement);
+    const svgIcon = createSVGIcon(dayData.icon, 32, 'slider__icon')
 
     const temp = document.createElement('div');
     temp.className = 'slider__temp';
