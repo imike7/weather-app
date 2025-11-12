@@ -272,40 +272,84 @@ class Slider {
     }
   };
 
-  createHTML() {
-    return `
-      <div class="slider__tabs">
-        <p class="slider__tabs-title">
-          Прогноз:
-        </p>
-        <button class="slider__tab slider__tab--active" data-js-slider-tab data-tab="hourly" type="button">
-          на 24 часа
-        </button>
-        <button class="slider__tab" data-js-slider-tab data-tab="daily" type="button">
-          на 5 дней
-        </button>
-      </div>
-      
-      <div class="slider__slides">
-        <div class="slider__slide slider__slide--active" data-js-slider-slide data-slide="hourly">
-          <ul class="slider__cards" data-js-slider-cards></ul>
-        </div>
-        <div class="slider__slide" data-js-slider-slide data-slide="daily">
-          <ul class="slider__cards" data-js-slider-cards></ul>
-        </div>
-      </div>
-      
-      <button class="slider__arrow slider__arrow--left" data-js-slider-arrow data-direction="prev" aria-label="Предыдущие карточки" type="button">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M16 3L7 12L16 21" stroke="#545454" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-      <button class="slider__arrow slider__arrow--right" data-js-slider-arrow data-direction="next" aria-label="Следующие карточки" type="button">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M8 21L17 12L8 3" stroke="#545454" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-    `;
+  createSlider() {
+    const slider = document.createElement('div');
+    slider.classList.add('slider__tabs');
+
+    const paragraph = document.createElement('p');
+    paragraph.classList.add('slider__tabs-title');
+    paragraph.textContent = "Прогноз:"
+
+    const sliderTabButton24h = document.createElement('button');
+    sliderTabButton24h.classList.add('slider__tab');
+    sliderTabButton24h.classList.add('slider__tab--active');
+    sliderTabButton24h.setAttribute('data-js-slider-tab', '');
+    sliderTabButton24h.setAttribute('data-tab', 'hourly');
+    sliderTabButton24h.setAttribute('type', 'button');
+    sliderTabButton24h.textContent = 'на 24 часа'
+
+    const sliderTabButton5d = document.createElement('button');
+    sliderTabButton5d.classList.add('slider__tab');
+    sliderTabButton5d.setAttribute('data-js-slider-tab', '');
+    sliderTabButton5d.setAttribute('data-tab', 'daily');
+    sliderTabButton5d.setAttribute('type', 'button');
+    sliderTabButton5d.textContent = 'на 5 дней'
+
+    slider.append(paragraph, sliderTabButton24h, sliderTabButton5d)
+
+    const sliderSlides = document.createElement('div')
+    sliderSlides.classList.add('slider__slides');
+
+    const sliderSlideHourly = document.createElement('div');
+    sliderSlideHourly.classList.add('slider__slide');
+    sliderSlideHourly.classList.add('slider__slide--active');
+    sliderSlideHourly.setAttribute('data-js-slider-slide', '');
+    sliderSlideHourly.setAttribute('data-slide', 'hourly');
+
+    const sliderCardsHourly = document.createElement('ul');
+    sliderCardsHourly.classList.add('slider__cards');
+    sliderCardsHourly.setAttribute('data-js-slider-cards', '');
+
+    sliderSlideHourly.appendChild(sliderCardsHourly);
+
+    const sliderSlideDaily = document.createElement('div');
+    sliderSlideDaily.classList.add('slider__slide');
+    sliderSlideDaily.setAttribute('data-js-slider-slide', '');
+    sliderSlideDaily.setAttribute('data-slide', 'daily');
+
+    const sliderCardsDaily = document.createElement('ul');
+    sliderCardsDaily.classList.add('slider__cards');
+    sliderCardsDaily.setAttribute('data-js-slider-cards', '');
+
+    sliderSlideDaily.appendChild(sliderCardsDaily);
+
+    sliderSlides.append(sliderSlideHourly, sliderSlideDaily);
+
+    const sliderArrowButtonPrev = document.createElement('button');
+    sliderArrowButtonPrev.classList.add('slider__arrow');
+    sliderArrowButtonPrev.classList.add('slider__arrow--left');
+    sliderArrowButtonPrev.setAttribute('data-js-slider-arrow', '');
+    sliderArrowButtonPrev.setAttribute('data-direction', 'prev');
+    sliderArrowButtonPrev.setAttribute('aria-label', 'Предыдущие карточки');
+    sliderArrowButtonPrev.setAttribute('title', 'Предыдущие карточки');
+    sliderArrowButtonPrev.setAttribute('type', 'button');
+
+    const sliderArrowLeft = createSVGIcon('arrow-left', 24);
+    sliderArrowButtonPrev.appendChild(sliderArrowLeft);
+
+    const sliderArrowButtonNext = document.createElement('button');
+    sliderArrowButtonNext.classList.add('slider__arrow');
+    sliderArrowButtonNext.classList.add('slider__arrow--right');
+    sliderArrowButtonNext.setAttribute('data-js-slider-arrow', '');
+    sliderArrowButtonNext.setAttribute('data-direction', 'next');
+    sliderArrowButtonNext.setAttribute('aria-label', 'Следующие карточки');
+    sliderArrowButtonNext.setAttribute('title', 'Следующие карточки');
+    sliderArrowButtonNext.setAttribute('type', 'button');
+
+    const sliderArrowRight = createSVGIcon('arrow-right', 24);
+    sliderArrowButtonNext.appendChild(sliderArrowRight);
+
+    return this.rootElement.append(slider, sliderSlides, sliderArrowButtonPrev, sliderArrowButtonNext);
   }
 
   async init() {
@@ -316,7 +360,7 @@ class Slider {
       return;
     }
 
-    this.rootElement.innerHTML = this.createHTML();
+    this.createSlider()
     this.rootElement.addEventListener('click', this.handleTabClick);
     this.rootElement.addEventListener('click', this.handleArrowClick);
     this.updateCards();
