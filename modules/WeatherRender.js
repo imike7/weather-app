@@ -1,7 +1,5 @@
 import { capitalizeFirstLetter, createSVGIcon } from "./utils/utils.js";
-import { ERROR_MESSAGES } from "./utils/constants.js";
-
-const weatherDataPath = 'data/data.json'
+import { WEATHER_DATA_PATH, ERROR_MESSAGES } from "./utils/constants.js";
 
 class WeatherRender {
   selectors = {
@@ -96,7 +94,7 @@ class WeatherRender {
   }
 
   async loadWeatherData() {
-    const response = await fetch(weatherDataPath)
+    const response = await fetch(WEATHER_DATA_PATH)
     if (!response.ok) {
       throw new Error(ERROR_MESSAGES.dataLoadError)
     }

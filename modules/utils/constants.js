@@ -1,3 +1,5 @@
+export const WEATHER_DATA_PATH = 'data/data.json'
+
 export const ERROR_MESSAGES = {
   missingElementError: 'Элемент не найден',
   dataLoadError: 'Ошибка загрузки данных:',

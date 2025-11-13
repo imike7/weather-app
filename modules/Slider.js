@@ -1,5 +1,5 @@
 import { capitalizeFirstLetter, createSVGIcon } from "./utils/utils.js";
-import { ERROR_MESSAGES } from "./utils/constants.js";
+import { WEATHER_DATA_PATH, ERROR_MESSAGES } from "./utils/constants.js";
 
 class Slider {
   selectors = {
@@ -39,7 +39,7 @@ class Slider {
 
   async loadWeatherData() {
     try {
-      const response = await fetch('data/data.json');
+      const response = await fetch(WEATHER_DATA_PATH);
       if (!response.ok) {
         throw new Error(ERROR_MESSAGES.dataLoadError);
       }
