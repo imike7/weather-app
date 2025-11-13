@@ -65,6 +65,12 @@
   cursor: grab;
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE and Edge */
+  mask-image: linear-gradient(
+    to right,
+    black 0%,
+    black 98%,
+    transparent 100%
+  );
 }
 
 /* Chrome, Safari и Opera */
