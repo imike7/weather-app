@@ -88,24 +88,6 @@
       "tempMin": -9,
       "tempMax": -3,
       "icon": "broken-clouds"
-    },
-    {
-      "date": "2024-01-12T00:00:00",
-      "tempMin": -8,
-      "tempMax": -2,
-      "icon": "broken-clouds"
-    },
-    {
-      "date": "2024-01-13T00:00:00",
-      "tempMin": -12,
-      "tempMax": -5,
-      "icon": "broken-clouds"
-    },
-    {
-      "date": "2024-01-14T00:00:00",
-      "tempMin": -9,
-      "tempMax": -3,
-      "icon": "broken-clouds"
     }
   ],
   "details": [

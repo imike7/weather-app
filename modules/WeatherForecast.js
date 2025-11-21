@@ -1,19 +1,19 @@
 import { capitalizeFirstLetter, createSVGIcon } from "./utils/utils.js";
 import { WEATHER_DATA_PATH, ERROR_MESSAGES } from "./utils/constants.js";
 
-class Slider {
+class WeatherForecast {
   selectors = {
-    root: '[data-js-slider]',
-    tab: '[data-js-slider-tab]',
-    slide: '[data-js-slider-slide]',
-    cards: '[data-js-slider-cards]',
-    arrow: '[data-js-slider-arrow]'
+    root: '[data-js-forecast]',
+    tab: '[data-js-forecast-tab]',
+    carousel: '[data-js-forecast-carousel]',
+    cards: '[data-js-forecast-cards]',
+    arrow: '[data-js-forecast-arrow]'
   };
 
   stateClasses = {
-    tabActive: 'slider__tab--active',
-    slideActive: 'slider__slide--active',
-    arrowDisabled: 'slider__arrow--disabled'
+    tabActive: 'forecast__tab--active',
+    carouselActive: 'forecast__carousel--active',
+    arrowDisabled: 'forecast__arrow--disabled'
   };
 
   constructor() {
@@ -32,13 +32,12 @@ class Slider {
   }
 
   static async create() {
-    const instance = new Slider();
+    const instance = new WeatherForecast();
     await instance.init();
     return instance;
   }
 
   async loadWeatherData() {
-    try {
       const response = await fetch(WEATHER_DATA_PATH);
       if (!response.ok) {
         throw new Error(ERROR_MESSAGES.dataLoadError);
@@ -48,11 +47,7 @@ class Slider {
       this.hourlyData = data.hourly || [];
       this.dailyData = data.daily || [];
 
-      return data;
-    } catch (error) {
-      console.error(ERROR_MESSAGES.dataLoadError, error);
-      return null;
-    }
+      return data
   }
 
   formatTime(isoString) {
@@ -104,21 +99,21 @@ class Slider {
 
   createHourlyCard(hourData) {
     const card = document.createElement('li');
-    card.className = 'slider__card';
-    card.setAttribute('data-js-slider-card', '');
+    card.className = 'forecast__card';
+    card.setAttribute('data-js-forecast-card', '');
 
     const inner = document.createElement('div');
-    inner.className = 'slider__card-inner';
+    inner.className = 'forecast__card-inner';
 
     const time = document.createElement('time');
-    time.className = 'slider__time';
+    time.className = 'forecast__time';
     time.setAttribute('datetime', hourData.time);
     time.textContent = this.formatTime(hourData.time);
 
-    const svgIcon = createSVGIcon(hourData.icon, 32, 'slider__icon')
+    const svgIcon = createSVGIcon(hourData.icon, 32, 'forecast__icon')
 
     const temp = document.createElement('div');
-    temp.className = 'slider__temp';
+    temp.className = 'forecast__temp';
     temp.textContent = `${hourData.temp}°`;
 
     inner.append(time, svgIcon, temp);
@@ -128,21 +123,21 @@ class Slider {
 
   createDailyCard(dayData) {
     const card = document.createElement('li');
-    card.className = 'slider__card';
-    card.setAttribute('data-js-slider-card', '');
+    card.className = 'forecast__card';
+    card.setAttribute('data-js-forecast-card', '');
     const tempRange = this.formatDailyTempRange(dayData);
 
     const inner = document.createElement('div');
-    inner.className = 'slider__card-inner';
+    inner.className = 'forecast__card-inner';
     const time = document.createElement('time');
-    time.className = 'slider__date';
+    time.className = 'forecast__date';
     time.setAttribute('datetime', dayData.date);
     time.textContent = this.formatDate(dayData.date)
 
-    const svgIcon = createSVGIcon(dayData.icon, 32, 'slider__icon')
+    const svgIcon = createSVGIcon(dayData.icon, 32, 'forecast__icon')
 
     const temp = document.createElement('div');
-    temp.className = 'slider__temp';
+    temp.className = 'forecast__temp';
     temp.textContent = tempRange;
 
     inner.append(time, svgIcon, temp);
@@ -159,8 +154,8 @@ class Slider {
   }
 
   updateCards() {
-    const activeSlide = this.rootElement.querySelector(`[data-slide="${this.currentTab}"]`);
-    const cardsContainer = activeSlide.querySelector(this.selectors.cards);
+    const activeCarousel = this.rootElement.querySelector(`[data-carousel="${this.currentTab}"]`);
+    const cardsContainer = activeCarousel.querySelector(this.selectors.cards);
 
     if (!cardsContainer) return;
 
@@ -172,7 +167,7 @@ class Slider {
     const currentIndex = this.getCurrentIndex();
 
     if (!currentData || currentData.length === 0) {
-      console.warn(`${ERROR_MESSAGES.noDataForSlide} ${this.currentTab}`);
+      console.warn(`${ERROR_MESSAGES.noDataForCarousel} ${this.currentTab}`);
       return;
     }
 
@@ -226,13 +221,13 @@ class Slider {
       targetTabElement.classList.add(this.stateClasses.tabActive);
     }
 
-    this.rootElement.querySelectorAll(this.selectors.slide).forEach(slide => {
-      slide.classList.remove(this.stateClasses.slideActive);
+    this.rootElement.querySelectorAll(this.selectors.carousel).forEach(carousel => {
+      carousel.classList.remove(this.stateClasses.carouselActive);
     });
 
-    const targetSlide = this.rootElement.querySelector(`[data-slide="${targetTab}"]`);
-    if (targetSlide) {
-      targetSlide.classList.add(this.stateClasses.slideActive);
+    const targetCarousel = this.rootElement.querySelector(`[data-carousel="${targetTab}"]`);
+    if (targetCarousel) {
+      targetCarousel.classList.add(this.stateClasses.carouselActive);
     }
 
     this.currentTab = targetTab;
@@ -243,7 +238,7 @@ class Slider {
     const tab = event.target.closest(this.selectors.tab);
     if (!tab) return;
 
-    const targetTab = tab.dataset.tab;
+    const targetTab = tab.getAttribute('data-tab');
     this.switchTab(targetTab);
   };
 
@@ -272,84 +267,86 @@ class Slider {
     }
   };
 
-  createSlider() {
-    const slider = document.createElement('div');
-    slider.classList.add('slider__tabs');
+  createForecast() {
+    const forecast = document.createElement('div');
+    forecast.classList.add('forecast__tabs');
 
     const paragraph = document.createElement('p');
-    paragraph.classList.add('slider__tabs-title');
+    paragraph.classList.add('forecast__tabs-title');
     paragraph.textContent = "Прогноз:"
 
-    const sliderTabButton24h = document.createElement('button');
-    sliderTabButton24h.classList.add('slider__tab');
-    sliderTabButton24h.classList.add('slider__tab--active');
-    sliderTabButton24h.setAttribute('data-js-slider-tab', '');
-    sliderTabButton24h.setAttribute('data-tab', 'hourly');
-    sliderTabButton24h.setAttribute('type', 'button');
-    sliderTabButton24h.textContent = 'на 24 часа'
+    const TabButton24h = document.createElement('button');
+    TabButton24h.classList.add('forecast__tab');
+    TabButton24h.classList.add('forecast__tab--active');
+    TabButton24h.setAttribute('data-js-forecast-tab', '');
+    TabButton24h.setAttribute('data-tab', 'hourly');
+    TabButton24h.setAttribute('type', 'button');
+    TabButton24h.textContent = 'на 24 часа'
 
-    const sliderTabButton5d = document.createElement('button');
-    sliderTabButton5d.classList.add('slider__tab');
-    sliderTabButton5d.setAttribute('data-js-slider-tab', '');
-    sliderTabButton5d.setAttribute('data-tab', 'daily');
-    sliderTabButton5d.setAttribute('type', 'button');
-    sliderTabButton5d.textContent = 'на 5 дней'
+    const TabButton5d = document.createElement('button');
+    TabButton5d.classList.add('forecast__tab');
+    TabButton5d.setAttribute('data-js-forecast-tab', '');
+    TabButton5d.setAttribute('data-tab', 'daily');
+    TabButton5d.setAttribute('type', 'button');
+    TabButton5d.textContent = 'на 5 дней'
 
-    slider.append(paragraph, sliderTabButton24h, sliderTabButton5d)
+    forecast.append(paragraph, TabButton24h, TabButton5d)
 
-    const sliderSlides = document.createElement('div')
-    sliderSlides.classList.add('slider__slides');
+    const forecastCarousels = document.createElement('div')
+    forecastCarousels.classList.add('forecast__carousels');
 
-    const sliderSlideHourly = document.createElement('div');
-    sliderSlideHourly.classList.add('slider__slide');
-    sliderSlideHourly.classList.add('slider__slide--active');
-    sliderSlideHourly.setAttribute('data-js-slider-slide', '');
-    sliderSlideHourly.setAttribute('data-slide', 'hourly');
+    const carouselHourly = document.createElement('div');
+    carouselHourly.classList.add('forecast__carousel');
+    carouselHourly.classList.add('forecast__carousel--active');
+    carouselHourly.setAttribute('data-js-forecast-carousel', '');
+    carouselHourly.setAttribute('data-carousel', 'hourly');
+    carouselHourly.setAttribute('aria-live', 'polite');
 
-    const sliderCardsHourly = document.createElement('ul');
-    sliderCardsHourly.classList.add('slider__cards');
-    sliderCardsHourly.setAttribute('data-js-slider-cards', '');
+    const carouselCardsHourly = document.createElement('ul');
+    carouselCardsHourly.classList.add('forecast__cards');
+    carouselCardsHourly.setAttribute('data-js-forecast-cards', '');
 
-    sliderSlideHourly.appendChild(sliderCardsHourly);
+    carouselHourly.appendChild(carouselCardsHourly);
 
-    const sliderSlideDaily = document.createElement('div');
-    sliderSlideDaily.classList.add('slider__slide');
-    sliderSlideDaily.setAttribute('data-js-slider-slide', '');
-    sliderSlideDaily.setAttribute('data-slide', 'daily');
+    const carouselDaily = document.createElement('div');
+    carouselDaily.classList.add('forecast__carousel');
+    carouselDaily.setAttribute('data-js-forecast-carousel', '');
+    carouselDaily.setAttribute('data-carousel', 'daily');
+    carouselDaily.setAttribute('aria-live', 'polite');
 
-    const sliderCardsDaily = document.createElement('ul');
-    sliderCardsDaily.classList.add('slider__cards');
-    sliderCardsDaily.setAttribute('data-js-slider-cards', '');
+    const carouselCardsDaily = document.createElement('ul');
+    carouselCardsDaily.classList.add('forecast__cards');
+    carouselCardsDaily.setAttribute('data-js-forecast-cards', '');
 
-    sliderSlideDaily.appendChild(sliderCardsDaily);
+    carouselDaily.appendChild(carouselCardsDaily);
 
-    sliderSlides.append(sliderSlideHourly, sliderSlideDaily);
+    forecastCarousels.append(carouselHourly, carouselDaily);
 
-    const sliderArrowButtonPrev = document.createElement('button');
-    sliderArrowButtonPrev.classList.add('slider__arrow');
-    sliderArrowButtonPrev.classList.add('slider__arrow--left');
-    sliderArrowButtonPrev.setAttribute('data-js-slider-arrow', '');
-    sliderArrowButtonPrev.setAttribute('data-direction', 'prev');
-    sliderArrowButtonPrev.setAttribute('aria-label', 'Предыдущие карточки');
-    sliderArrowButtonPrev.setAttribute('title', 'Предыдущие карточки');
-    sliderArrowButtonPrev.setAttribute('type', 'button');
+    const ArrowButtonPrev = document.createElement('button');
+    ArrowButtonPrev.classList.add('forecast__arrow');
+    ArrowButtonPrev.classList.add('forecast__arrow--left');
+    ArrowButtonPrev.setAttribute('data-js-forecast-arrow', '');
+    ArrowButtonPrev.setAttribute('data-direction', 'prev');
+    ArrowButtonPrev.setAttribute('aria-label', 'Предыдущие карточки');
+    ArrowButtonPrev.setAttribute('title', 'Предыдущие карточки');
+    ArrowButtonPrev.setAttribute('type', 'button');
 
-    const sliderArrowLeft = createSVGIcon('arrow-left', 24);
-    sliderArrowButtonPrev.appendChild(sliderArrowLeft);
+    const arrowLeftImage = createSVGIcon('arrow-left', 24);
+    ArrowButtonPrev.appendChild(arrowLeftImage);
 
-    const sliderArrowButtonNext = document.createElement('button');
-    sliderArrowButtonNext.classList.add('slider__arrow');
-    sliderArrowButtonNext.classList.add('slider__arrow--right');
-    sliderArrowButtonNext.setAttribute('data-js-slider-arrow', '');
-    sliderArrowButtonNext.setAttribute('data-direction', 'next');
-    sliderArrowButtonNext.setAttribute('aria-label', 'Следующие карточки');
-    sliderArrowButtonNext.setAttribute('title', 'Следующие карточки');
-    sliderArrowButtonNext.setAttribute('type', 'button');
+    const ArrowButtonNext = document.createElement('button');
+    ArrowButtonNext.classList.add('forecast__arrow');
+    ArrowButtonNext.classList.add('forecast__arrow--right');
+    ArrowButtonNext.setAttribute('data-js-forecast-arrow', '');
+    ArrowButtonNext.setAttribute('data-direction', 'next');
+    ArrowButtonNext.setAttribute('aria-label', 'Следующие карточки');
+    ArrowButtonNext.setAttribute('title', 'Следующие карточки');
+    ArrowButtonNext.setAttribute('type', 'button');
 
-    const sliderArrowRight = createSVGIcon('arrow-right', 24);
-    sliderArrowButtonNext.appendChild(sliderArrowRight);
+    const arrowRightImage = createSVGIcon('arrow-right', 24);
+    ArrowButtonNext.appendChild(arrowRightImage);
 
-    return this.rootElement.append(slider, sliderSlides, sliderArrowButtonPrev, sliderArrowButtonNext);
+    return this.rootElement.append(forecast, forecastCarousels, ArrowButtonPrev, ArrowButtonNext);
   }
 
   async init() {
@@ -360,11 +357,11 @@ class Slider {
       return;
     }
 
-    this.createSlider()
+    this.createForecast()
     this.rootElement.addEventListener('click', this.handleTabClick);
     this.rootElement.addEventListener('click', this.handleArrowClick);
     this.updateCards();
   }
 }
 
-export default Slider;
+export default WeatherForecast;

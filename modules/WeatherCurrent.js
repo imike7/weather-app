@@ -1,7 +1,7 @@
 import { capitalizeFirstLetter, createSVGIcon } from "./utils/utils.js";
 import { WEATHER_DATA_PATH, ERROR_MESSAGES } from "./utils/constants.js";
 
-class WeatherRender {
+class WeatherCurrent {
   selectors = {
     root: '[data-js-weather-render]',
     mainCard: '[data-js-weather-main]',
@@ -75,7 +75,7 @@ class WeatherRender {
   });
 
   static async create() {
-    const instance = new WeatherRender();
+    const instance = new WeatherCurrent();
     await instance.init();
     return instance;
   }
@@ -436,4 +436,4 @@ class WeatherRender {
   }
 }
 
-export default WeatherRender
+export default WeatherCurrent

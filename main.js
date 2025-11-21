@@ -1,13 +1,13 @@
 import Search from "./modules/Search.js";
-import WeatherRender from "./modules/WeatherRender.js";
-import Slider from "./modules/Slider.js";
+import WeatherCurrent from "./modules/WeatherCurrent.js";
+import WeatherForecast from "./modules/WeatherForecast.js";
 
 new Search();
 
-WeatherRender.create().catch(error => {
-  console.error('Ошибка инициализации WeatherRender:', error)
+WeatherCurrent.create().catch(error => {
+  console.error('Ошибка инициализации WeatherCurrent:', error)
 });
 
-Slider.create().catch(error => {
-  console.error('Ошибка инициализации Slider:', error)
+WeatherForecast.create().catch(error => {
+  console.error('Ошибка инициализации WeatherForecast:', error)
 });
