@@ -4,7 +4,7 @@ import { WEATHER_DATA_PATH, ERROR_MESSAGES } from "./utils/constants.js";
 class WeatherForecast {
   selectors = {
     root: '[data-js-forecast]',
-    tab: '[data-js-forecast-tab]',
+    tabButton: '[data-js-forecast-tab-button]',
     carousel: '[data-js-forecast-carousel]',
     cards: '[data-js-forecast-cards]',
     arrow: '[data-js-forecast-arrow]'
@@ -50,223 +50,6 @@ class WeatherForecast {
       return data
   }
 
-  formatTime(isoString) {
-    if (!isoString) return ERROR_MESSAGES.timeDefault;
-
-    try {
-      const date = new Date(isoString);
-      return new Intl.DateTimeFormat('ru-RU', {
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      }).format(date);
-    } catch (error) {
-      console.error(ERROR_MESSAGES.timeFormatError, error);
-      return ERROR_MESSAGES.timeDefault;
-    }
-  }
-
-  formatDate(isoString) {
-    try {
-      const date = new Date(isoString);
-      const formatedDate =  new Intl.DateTimeFormat('ru-RU', {
-        weekday: 'short',
-        day: '2-digit',
-        month: 'short'
-      }).format(date);
-      return capitalizeFirstLetter(formatedDate);
-    } catch (error) {
-      console.error(ERROR_MESSAGES.dateFormatError, error);
-      return ERROR_MESSAGES.temperatureDefault;
-    }
-  }
-
-  getCurrentData() {
-    return this.currentTab === 'hourly' ? this.hourlyData : this.dailyData;
-  }
-
-  getCurrentIndex() {
-    return this.currentTab === 'hourly' ? this.hourlyIndex : this.dailyIndex;
-  }
-
-  setCurrentIndex(value) {
-    if (this.currentTab === 'hourly') {
-      this.hourlyIndex = value;
-    } else {
-      this.dailyIndex = value;
-    }
-  }
-
-  createHourlyCard(hourData) {
-    const card = document.createElement('li');
-    card.className = 'forecast__card';
-    card.setAttribute('data-js-forecast-card', '');
-
-    const inner = document.createElement('div');
-    inner.className = 'forecast__card-inner';
-
-    const time = document.createElement('time');
-    time.className = 'forecast__time';
-    time.setAttribute('datetime', hourData.time);
-    time.textContent = this.formatTime(hourData.time);
-
-    const svgIcon = createSVGIcon(hourData.icon, 32, 'forecast__icon')
-
-    const temp = document.createElement('div');
-    temp.className = 'forecast__temp';
-    temp.textContent = `${hourData.temp}°`;
-
-    inner.append(time, svgIcon, temp);
-    card.appendChild(inner);
-    return card;
-  }
-
-  createDailyCard(dayData) {
-    const card = document.createElement('li');
-    card.className = 'forecast__card';
-    card.setAttribute('data-js-forecast-card', '');
-    const tempRange = this.formatDailyTempRange(dayData);
-
-    const inner = document.createElement('div');
-    inner.className = 'forecast__card-inner';
-    const time = document.createElement('time');
-    time.className = 'forecast__date';
-    time.setAttribute('datetime', dayData.date);
-    time.textContent = this.formatDate(dayData.date)
-
-    const svgIcon = createSVGIcon(dayData.icon, 32, 'forecast__icon')
-
-    const temp = document.createElement('div');
-    temp.className = 'forecast__temp';
-    temp.textContent = tempRange;
-
-    inner.append(time, svgIcon, temp);
-    card.appendChild(inner);
-    return card;
-  }
-
-  formatDailyTempRange(dayData) {
-    if (dayData.tempMin !== undefined && dayData.tempMax !== undefined) {
-      return `от ${dayData.tempMin}° до ${dayData.tempMax}°`;
-    }
-
-    return ERROR_MESSAGES.temperatureDefault;
-  }
-
-  updateCards() {
-    const activeCarousel = this.rootElement.querySelector(`[data-carousel="${this.currentTab}"]`);
-    const cardsContainer = activeCarousel.querySelector(this.selectors.cards);
-
-    if (!cardsContainer) return;
-
-    while (cardsContainer.firstChild) {
-      cardsContainer.removeChild(cardsContainer.firstChild);
-    }
-
-    const currentData = this.getCurrentData();
-    const currentIndex = this.getCurrentIndex();
-
-    if (!currentData || currentData.length === 0) {
-      console.warn(`${ERROR_MESSAGES.noDataForCarousel} ${this.currentTab}`);
-      return;
-    }
-
-    const fragment = document.createDocumentFragment();
-    const endIndex = Math.min(currentIndex + this.visibleCards, currentData.length);
-
-    for (let i = currentIndex; i < endIndex; i++) {
-      const cardData = currentData[i];
-      const card = this.currentTab === 'hourly'
-        ? this.createHourlyCard(cardData, i)
-        : this.createDailyCard(cardData, i);
-      fragment.appendChild(card);
-    }
-
-    cardsContainer.appendChild(fragment);
-    this.updateArrows();
-  }
-
-  updateArrows() {
-    const arrows = this.rootElement.querySelectorAll(this.selectors.arrow);
-    const currentData = this.getCurrentData();
-    const currentIndex = this.getCurrentIndex();
-
-    if (!currentData || currentData.length === 0) return;
-
-    arrows.forEach(arrow => {
-      const direction = arrow.dataset.direction;
-      let isDisabled = false;
-
-      if (direction === 'prev') {
-        isDisabled = currentIndex === 0;
-      } else if (direction === 'next') {
-        const maxIndex = Math.max(0, currentData.length - this.visibleCards);
-        isDisabled = currentIndex >= maxIndex;
-      }
-
-      arrow.classList.toggle(this.stateClasses.arrowDisabled, isDisabled);
-      arrow.disabled = isDisabled;
-    });
-  }
-
-  switchTab(targetTab) {
-    if (targetTab === this.currentTab) return;
-
-    this.rootElement.querySelectorAll(this.selectors.tab).forEach(t => {
-      t.classList.remove(this.stateClasses.tabActive);
-    });
-
-    const targetTabElement = this.rootElement.querySelector(`[data-tab="${targetTab}"]`);
-    if (targetTabElement) {
-      targetTabElement.classList.add(this.stateClasses.tabActive);
-    }
-
-    this.rootElement.querySelectorAll(this.selectors.carousel).forEach(carousel => {
-      carousel.classList.remove(this.stateClasses.carouselActive);
-    });
-
-    const targetCarousel = this.rootElement.querySelector(`[data-carousel="${targetTab}"]`);
-    if (targetCarousel) {
-      targetCarousel.classList.add(this.stateClasses.carouselActive);
-    }
-
-    this.currentTab = targetTab;
-    this.updateCards();
-  }
-
-  handleTabClick = (event) => {
-    const tab = event.target.closest(this.selectors.tab);
-    if (!tab) return;
-
-    const targetTab = tab.getAttribute('data-tab');
-    this.switchTab(targetTab);
-  };
-
-  handleArrowClick = (event) => {
-    const arrow = event.target.closest(this.selectors.arrow);
-    if (!arrow || arrow.disabled) return;
-
-    const direction = arrow.dataset.direction;
-    const currentData = this.getCurrentData();
-    const currentIndex = this.getCurrentIndex();
-
-    if (!currentData) return;
-
-    let newIndex = currentIndex;
-
-    if (direction === 'prev') {
-      newIndex = Math.max(0, currentIndex - 1);
-    } else if (direction === 'next') {
-      const maxIndex = Math.max(0, currentData.length - this.visibleCards);
-      newIndex = Math.min(maxIndex, currentIndex + 1);
-    }
-
-    if (newIndex !== currentIndex) {
-      this.setCurrentIndex(newIndex);
-      this.updateCards();
-    }
-  };
-
   createForecast() {
     const forecast = document.createElement('div');
     forecast.classList.add('forecast__tabs');
@@ -278,14 +61,14 @@ class WeatherForecast {
     const TabButton24h = document.createElement('button');
     TabButton24h.classList.add('forecast__tab');
     TabButton24h.classList.add('forecast__tab--active');
-    TabButton24h.setAttribute('data-js-forecast-tab', '');
+    TabButton24h.setAttribute('data-js-forecast-tab-button', '');
     TabButton24h.setAttribute('data-tab', 'hourly');
     TabButton24h.setAttribute('type', 'button');
     TabButton24h.textContent = 'на 24 часа'
 
     const TabButton5d = document.createElement('button');
     TabButton5d.classList.add('forecast__tab');
-    TabButton5d.setAttribute('data-js-forecast-tab', '');
+    TabButton5d.setAttribute('data-js-forecast-tab-button', '');
     TabButton5d.setAttribute('data-tab', 'daily');
     TabButton5d.setAttribute('type', 'button');
     TabButton5d.textContent = 'на 5 дней'
@@ -349,6 +132,223 @@ class WeatherForecast {
     return this.rootElement.append(forecast, forecastCarousels, ArrowButtonPrev, ArrowButtonNext);
   }
 
+  createHourlyCard(hourData) {
+    const card = document.createElement('li');
+    card.className = 'forecast__card';
+    card.setAttribute('data-js-forecast-card', '');
+
+    const inner = document.createElement('div');
+    inner.className = 'forecast__card-inner';
+
+    const time = document.createElement('time');
+    time.className = 'forecast__time';
+    time.setAttribute('datetime', hourData.time);
+    time.textContent = this.formatTime(hourData.time);
+
+    const svgIcon = createSVGIcon(hourData.icon, 32, 'forecast__icon')
+
+    const temp = document.createElement('div');
+    temp.className = 'forecast__temp';
+    temp.textContent = `${hourData.temp}°`;
+
+    inner.append(time, svgIcon, temp);
+    card.appendChild(inner);
+    return card;
+  }
+
+  createDailyCard(dayData) {
+    const card = document.createElement('li');
+    card.className = 'forecast__card';
+    card.setAttribute('data-js-forecast-card', '');
+    const tempRange = this.formatDailyTempRange(dayData);
+
+    const inner = document.createElement('div');
+    inner.className = 'forecast__card-inner';
+    const time = document.createElement('time');
+    time.className = 'forecast__date';
+    time.setAttribute('datetime', dayData.date);
+    time.textContent = this.formatDate(dayData.date)
+
+    const svgIcon = createSVGIcon(dayData.icon, 32, 'forecast__icon')
+
+    const temp = document.createElement('div');
+    temp.className = 'forecast__temp';
+    temp.textContent = tempRange;
+
+    inner.append(time, svgIcon, temp);
+    card.appendChild(inner);
+    return card;
+  }
+
+  switchTab(targetTab) {
+    if (targetTab === this.currentTab) return;
+
+    this.rootElement.querySelectorAll(this.selectors.tabButton).forEach(t => {
+      t.classList.remove(this.stateClasses.tabActive);
+    });
+
+    const targetTabElement = this.rootElement.querySelector(`[data-tab="${targetTab}"]`);
+    if (targetTabElement) {
+      targetTabElement.classList.add(this.stateClasses.tabActive);
+    }
+
+    this.rootElement.querySelectorAll(this.selectors.carousel).forEach(carousel => {
+      carousel.classList.remove(this.stateClasses.carouselActive);
+    });
+
+    const targetCarousel = this.rootElement.querySelector(`[data-carousel="${targetTab}"]`);
+    if (targetCarousel) {
+      targetCarousel.classList.add(this.stateClasses.carouselActive);
+    }
+
+    this.currentTab = targetTab;
+    this.updateCards();
+  }
+
+  updateCards() {
+    const activeCarousel = this.rootElement.querySelector(`[data-carousel="${this.currentTab}"]`);
+    const cardsContainer = activeCarousel.querySelector(this.selectors.cards);
+
+    if (!cardsContainer) return;
+
+    while (cardsContainer.firstChild) {
+      cardsContainer.removeChild(cardsContainer.firstChild);
+    }
+
+    const currentData = this.getCurrentData();
+    const currentIndex = this.getCurrentIndex();
+
+    if (!currentData || currentData.length === 0) {
+      console.warn(`${ERROR_MESSAGES.noDataForCarousel} ${this.currentTab}`);
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    const endIndex = Math.min(currentIndex + this.visibleCards, currentData.length);
+
+    for (let i = currentIndex; i < endIndex; i++) {
+      const cardData = currentData[i];
+      const card = this.currentTab === 'hourly'
+        ? this.createHourlyCard(cardData, i)
+        : this.createDailyCard(cardData, i);
+      fragment.appendChild(card);
+    }
+
+    cardsContainer.appendChild(fragment);
+    this.updateArrows();
+  }
+
+  updateArrows() {
+    const arrows = this.rootElement.querySelectorAll(this.selectors.arrow);
+    const currentData = this.getCurrentData();
+    const currentIndex = this.getCurrentIndex();
+
+    if (!currentData || currentData.length === 0) return;
+
+    arrows.forEach(arrow => {
+      const direction = arrow.dataset.direction;
+      let isDisabled = false;
+
+      if (direction === 'prev') {
+        isDisabled = currentIndex === 0;
+      } else if (direction === 'next') {
+        const maxIndex = Math.max(0, currentData.length - this.visibleCards);
+        isDisabled = currentIndex >= maxIndex;
+      }
+
+      arrow.classList.toggle(this.stateClasses.arrowDisabled, isDisabled);
+      arrow.disabled = isDisabled;
+    });
+  }
+
+  getCurrentData() {
+    return this.currentTab === 'hourly' ? this.hourlyData : this.dailyData;
+  }
+
+  getCurrentIndex() {
+    return this.currentTab === 'hourly' ? this.hourlyIndex : this.dailyIndex;
+  }
+
+  setCurrentIndex(value) {
+    if (this.currentTab === 'hourly') {
+      this.hourlyIndex = value;
+    } else {
+      this.dailyIndex = value;
+    }
+  }
+
+  formatTime(isoString) {
+    if (!isoString) return ERROR_MESSAGES.timeDefault;
+
+    try {
+      const date = new Date(isoString);
+      return new Intl.DateTimeFormat('ru-RU', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).format(date);
+    } catch (error) {
+      console.error(ERROR_MESSAGES.timeFormatError, error);
+      return ERROR_MESSAGES.timeDefault;
+    }
+  }
+
+  formatDate(isoString) {
+    try {
+      const date = new Date(isoString);
+      const formatedDate =  new Intl.DateTimeFormat('ru-RU', {
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short'
+      }).format(date);
+      return capitalizeFirstLetter(formatedDate);
+    } catch (error) {
+      console.error(ERROR_MESSAGES.dateFormatError, error);
+      return ERROR_MESSAGES.temperatureDefault;
+    }
+  }
+
+  formatDailyTempRange(dayData) {
+    if (dayData.tempMin !== undefined && dayData.tempMax !== undefined) {
+      return `от ${dayData.tempMin}° до ${dayData.tempMax}°`;
+    }
+
+    return ERROR_MESSAGES.temperatureDefault;
+  }
+
+  onTabClick = (event) => {
+    const tab = event.target.closest(this.selectors.tabButton);
+    if (!tab) return;
+
+    const targetTab = tab.getAttribute('data-tab');
+    this.switchTab(targetTab);
+  };
+
+  onArrowClick = (event) => {
+    const arrow = event.target.closest(this.selectors.arrow);
+    if (!arrow || arrow.disabled) return;
+
+    const direction = arrow.dataset.direction;
+    const currentData = this.getCurrentData();
+    const currentIndex = this.getCurrentIndex();
+
+    if (!currentData) return;
+
+    let newIndex = currentIndex;
+
+    if (direction === 'prev') {
+      newIndex = Math.max(0, currentIndex - 1);
+    } else if (direction === 'next') {
+      const maxIndex = Math.max(0, currentData.length - this.visibleCards);
+      newIndex = Math.min(maxIndex, currentIndex + 1);
+    }
+
+    if (newIndex !== currentIndex) {
+      this.setCurrentIndex(newIndex);
+      this.updateCards();
+    }
+  };
+
   async init() {
     await this.loadWeatherData();
 
@@ -358,8 +358,8 @@ class WeatherForecast {
     }
 
     this.createForecast()
-    this.rootElement.addEventListener('click', this.handleTabClick);
-    this.rootElement.addEventListener('click', this.handleArrowClick);
+    this.rootElement.addEventListener('click', this.onTabClick);
+    this.rootElement.addEventListener('click', this.onArrowClick);
     this.updateCards();
   }
 }
