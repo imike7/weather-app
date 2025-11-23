@@ -38,11 +38,13 @@
   color: var(--Netural-filled-100);
   text-decoration: underline;
   text-underline-offset: 0.4375rem;
+  pointer-events: none;
 }
 
 .forecast__carousels {
   position: relative;
   max-width: 55rem;
+  overflow: hidden;
 }
 
 .forecast__carousel {
@@ -54,32 +56,23 @@
 }
 
 .forecast__cards {
-  overflow: hidden;
   display: flex;
   gap: calc(var(--base-size) * 2.125); /* 17px */
   list-style: none;
   padding: 0;
+  margin: 0;
+
   overflow-x: auto;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
   cursor: grab;
+
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE and Edge */
-  mask-image: linear-gradient(
-    to right,
-    black 0%,
-    black 98%,
-    transparent 100%
-  );
 }
 
-/* Chrome, Safari и Opera */
 .forecast__cards::-webkit-scrollbar {
   display: none;
-}
-
-.forecast__cards:active {
-  cursor: grabbing;
 }
 
 .forecast__card {
@@ -89,9 +82,10 @@
   padding: var(--space-m);
   flex: 0 0 auto;
   min-width: 9.375rem; /* 150px */
-  scroll-snap-align: start;
   background: var(--Netural-tone-100);
   animation: cardSlide 0.3s ease-out;
+
+  scroll-snap-align: start;
 }
 
 .forecast__card-inner {
