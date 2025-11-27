@@ -1,4 +1,4 @@
-import { capitalizeFirstLetter, createSVGIcon } from "./utils/utils.js";
+import { capitalizeFirstLetter, createSVGIcon, createElement } from "./utils/utils.js";
 import { WEATHER_DATA_PATH, ERROR_MESSAGES } from "./utils/constants.js";
 
 class WeatherCurrent {
@@ -93,12 +93,186 @@ class WeatherCurrent {
     }
   }
 
-  async loadWeatherData() {
+  async fetchWeatherData() {
     const response = await fetch(WEATHER_DATA_PATH)
     if (!response.ok) {
       throw new Error(ERROR_MESSAGES.dataLoadError)
     }
     return response.json()
+  }
+
+  renderMainCard(userInfo, fragment) {
+    fragment.appendChild(this.createMainCard(userInfo))
+  }
+
+  renderDetailedCards(detailedInfo) {
+    const fragment = document.createDocumentFragment();
+
+    detailedInfo
+      .filter(item => item && typeof item === 'object')
+      .forEach(dataItem => {
+        const card = this.createDetailedCard(dataItem);
+        if (card) fragment.appendChild(card);
+      });
+
+    while (this.cardsContainerElement.firstChild) {
+      this.cardsContainerElement.removeChild(this.cardsContainerElement.firstChild);
+    }
+
+    this.cardsContainerElement.appendChild(fragment);
+  }
+
+  createMainCard(userInfo) {
+    const innerContainer = createElement('div', 'main-card__inner')
+    const header = createElement('div', 'main-card__header')
+    const city = createElement('h2', 'main-card__city', userInfo.city);
+    const datePara = createElement('p', 'main-card__date');
+
+    const dateTime = createElement(
+      'time',
+      'main-card__date',
+      this.formatDate(userInfo.date),
+      {'datetime': userInfo.date}
+    );
+    datePara.appendChild(dateTime);
+
+    const timePara = createElement('p', 'main-card__time');
+    const timeElement = createElement(
+      'time',
+      null,
+      this.formatTime(userInfo.date),
+      {'datetime': userInfo.date}
+    );
+    timePara.appendChild(timeElement);
+
+    header.append(city, datePara, timePara);
+
+    const tempPara = createElement(
+      'p',
+      'main-card__temperature',
+      `${userInfo.temp}${userInfo.unit}`
+    );
+
+    const otherInfo = createElement('div', 'main-card__other-info')
+    const otherInfoMain = createElement('div', 'main-card__other-info-main')
+    const svgIcon = createSVGIcon(userInfo.icon, '24', 'main-card__icon')
+    const conditionSpan = createElement('span', null, userInfo.text)
+
+    otherInfoMain.append(svgIcon, conditionSpan);
+
+    const feelsLike = createElement(
+      'p',
+      'main-card__feels-like',
+      `${this.textTemplates.feelsLike} ${userInfo.feelsLike}${userInfo.unit}`
+    );
+
+    otherInfo.append(otherInfoMain, feelsLike);
+    innerContainer.append(header, tempPara, otherInfo);
+
+    return innerContainer;
+  }
+
+  createDetailedCard(dataItem) {
+    const card = createElement('li', 'cards__item');
+    const cardInner = createElement('div', 'cards__inner');
+    const cardValues = createElement('div', "cards__values");
+
+    const header = createElement(
+      'h3',
+      'cards__header',
+      this.detailLabels[dataItem.type] || dataItem.type
+    );
+
+    let iconElement;
+    if (dataItem.type === this.dataTypes.wind) {
+      const windDegrees = dataItem.direction || 0;
+      iconElement = this.createWindIcon(windDegrees);
+    } else {
+      iconElement = createSVGIcon(dataItem.type);
+    }
+
+    const output = createElement(
+      'output',
+      'cards__value',
+      null,
+      {
+        'role': 'status',
+        'name': 'visualization-value'
+      }
+    );
+
+    let valueText;
+    if (dataItem.type === this.dataTypes.sunrise || dataItem.type === this.dataTypes.sunset) {
+      valueText = this.formatTime(dataItem.value);
+    } else {
+      valueText = dataItem.value;
+    }
+
+    output.textContent = valueText + (dataItem.unit ? ' ' + dataItem.unit : "");
+
+    cardValues.append(header, iconElement, output);
+
+    const footerDiv = createElement('div', 'cards__footer');
+
+    if (dataItem.visualization) {
+      const visualizationInput = createElement(
+        'input',
+        `cards__visualization cards__visualization--${dataItem.visualization.style}`,
+        null,
+        {
+          'type': 'range',
+          'min': dataItem.visualization.min.toString(),
+          'max': dataItem.visualization.max.toString(),
+          'value': dataItem.visualization.value.toString(),
+          'disabled': 'true'
+        }
+      )
+
+      visualizationInput.style.setProperty('--center-circle', dataItem.visualization.value.toString());
+      footerDiv.appendChild(visualizationInput);
+    }
+
+    const descriptionSpan = createElement('span', 'cards__description');
+
+    switch(dataItem.type) {
+      case this.dataTypes.pressure:
+        descriptionSpan.textContent = this.getPressureText(dataItem.value);
+        break;
+
+      case this.dataTypes.visibility:
+        descriptionSpan.textContent = this.getVisibilityText(dataItem.value);
+        break;
+
+      case this.dataTypes.wind:
+        const windDegrees = dataItem.direction || 0;
+        descriptionSpan.textContent = this.getWindDescription(windDegrees);
+        break;
+
+      case this.dataTypes.sunrise:
+      case this.dataTypes.sunset:
+        descriptionSpan.textContent = this.getTimeDescription(dataItem);
+        break;
+
+      default:
+        if (Array.isArray(dataItem.description)) {
+          dataItem.description.forEach(item => {
+            const itemSpan = document.createElement('span');
+            itemSpan.textContent = item;
+            descriptionSpan.appendChild(itemSpan);
+            if (item !== dataItem.description[dataItem.description.length - 1]) {
+              descriptionSpan.appendChild(document.createTextNode(' '));
+            }
+          });
+        } else {
+          descriptionSpan.textContent = dataItem.description;
+        }
+    }
+
+    footerDiv.appendChild(descriptionSpan);
+    cardInner.append(cardValues, footerDiv);
+    card.appendChild(cardInner);
+
+    return card;
   }
 
   formatDate(isoString) {
@@ -122,76 +296,6 @@ class WeatherCurrent {
     }
   }
 
-  createMainCard(userInfo) {
-    const divElement = document.createElement('div');
-    divElement.className = 'main-card__inner';
-
-    const header = document.createElement('div');
-    header.className = 'main-card__header';
-
-    const city = document.createElement('h2');
-    city.className = 'main-card__city';
-    city.textContent = userInfo.city;
-
-    const datePara = document.createElement('p');
-    datePara.className = 'main-card__date';
-    const dateTime = document.createElement('time');
-    dateTime.setAttribute('datetime', userInfo.date);
-    dateTime.textContent = this.formatDate(userInfo.date);
-    datePara.appendChild(dateTime);
-
-    const timePara = document.createElement('p');
-    timePara.className = 'main-card__time';
-    const timeElement = document.createElement('time');
-    timeElement.setAttribute('datetime', userInfo.date);
-    timeElement.textContent = this.formatTime(userInfo.date);
-    timePara.appendChild(timeElement);
-
-    header.appendChild(city);
-    header.appendChild(datePara);
-    header.appendChild(timePara);
-
-    const tempPara = document.createElement('p');
-    tempPara.className = 'main-card__temperature';
-    tempPara.textContent = `${userInfo.temp}${userInfo.unit}`;
-
-    const otherInfo = document.createElement('div');
-    otherInfo.className = 'main-card__other-info';
-
-    const otherInfoMain = document.createElement('div');
-    otherInfoMain.className = 'main-card__other-info-main';
-
-    const svgIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svgIcon.setAttribute('class',  'main-card__icon');
-    svgIcon.setAttribute('viewBox', '0 0 24 24');
-    svgIcon.setAttribute('width', '24');
-    svgIcon.setAttribute('height', '24');
-    svgIcon.setAttribute('aria-hidden', 'true');
-
-    const useElement = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    useElement.setAttribute('href', userInfo.icon);
-    svgIcon.appendChild(useElement);
-
-    const conditionSpan = document.createElement('span');
-    conditionSpan.textContent = userInfo.text;
-
-    otherInfoMain.appendChild(svgIcon);
-    otherInfoMain.appendChild(conditionSpan);
-
-    const feelsLike = document.createElement('p');
-    feelsLike.className = 'main-card__feels-like';
-    feelsLike.textContent = `${this.textTemplates.feelsLike} ${userInfo.feelsLike}${userInfo.unit}`;
-
-    otherInfo.appendChild(otherInfoMain);
-    otherInfo.appendChild(feelsLike);
-
-    divElement.appendChild(header);
-    divElement.appendChild(tempPara);
-    divElement.appendChild(otherInfo);
-
-    return divElement;
-  }
-
   calculateTimeDifference(endTime) {
     if (!this.weatherData) return ERROR_MESSAGES.timeDefault
 
@@ -212,17 +316,17 @@ class WeatherCurrent {
     const eventTime = new Date(dataItem.value);
 
     if (dataItem.type === this.dataTypes.sunrise) {
-      return this.getSunriseDescription(currentTime, eventTime);
+      return this.formatSunriseStatus(currentTime, eventTime);
     }
 
     if (dataItem.type === this.dataTypes.sunset) {
-      return this.getSunsetDescription(currentTime, eventTime);
+      return this.formatSunsetStatus(currentTime, eventTime);
     }
 
     return dataItem.description;
   }
 
-  getSunriseDescription(currentTime, sunriseTime) {
+  formatSunriseStatus(currentTime, sunriseTime) {
     const isBeforeSunrise = currentTime < sunriseTime;
     const timePhrase = isBeforeSunrise ? this.textTemplates.timeLeft : this.textTemplates.timePassed;
     const timeDifference = this.calculateTimeDifference(sunriseTime);
@@ -230,7 +334,7 @@ class WeatherCurrent {
     return `${timePhrase} ${timeDifference}`;
   }
 
-  getSunsetDescription(currentTime, sunsetTime) {
+  formatSunsetStatus(currentTime, sunsetTime) {
     const sunriseTime = this.getSunriseTime();
     const isNightTime = currentTime < sunriseTime;
 
@@ -299,137 +403,15 @@ class WeatherCurrent {
     return svg;
   }
 
-  createDetailedCard(dataItem) {
-    const card = document.createElement('li');
-    card.className = "cards__item";
-
-    const cardInner = document.createElement('div');
-    cardInner.className = "cards__inner";
-
-    const valuesDiv = document.createElement('div');
-    valuesDiv.className = "cards__values";
-
-    const header = document.createElement('h3');
-    header.className = "cards__header";
-    header.textContent = this.detailLabels[dataItem.type] || dataItem.type;
-
-    let iconElement;
-    if (dataItem.type === this.dataTypes.wind) {
-      const windDegrees = dataItem.direction || 0;
-      iconElement = this.createWindIcon(windDegrees);
-    } else {
-      iconElement = createSVGIcon(dataItem.type);
-    }
-
-    const output = document.createElement('output');
-    output.className = "cards__value";
-    output.setAttribute('role', 'status');
-    output.setAttribute('name', 'visualization-value');
-
-    let valueText;
-    if (dataItem.type === this.dataTypes.sunrise || dataItem.type === this.dataTypes.sunset) {
-      valueText = this.formatTime(dataItem.value);
-    } else {
-      valueText = dataItem.value;
-    }
-
-    output.textContent = valueText + (dataItem.unit ? ' ' + dataItem.unit : "");
-
-    valuesDiv.appendChild(header);
-    valuesDiv.appendChild(iconElement);
-    valuesDiv.appendChild(output);
-
-    const footerDiv = document.createElement('div');
-    footerDiv.className = "cards__footer";
-
-    if (dataItem.visualization) {
-      const visualizationInput = document.createElement('input');
-      visualizationInput.className = `cards__visualization cards__visualization--${dataItem.visualization.style}`;
-      visualizationInput.type = "range";
-      visualizationInput.min = dataItem.visualization.min.toString();
-      visualizationInput.max = dataItem.visualization.max.toString();
-      visualizationInput.value = dataItem.visualization.value.toString();
-      visualizationInput.disabled = true;
-      visualizationInput.style.setProperty('--center-circle', dataItem.visualization.value.toString());
-      footerDiv.appendChild(visualizationInput);
-    }
-
-    const descriptionSpan = document.createElement('span');
-    descriptionSpan.className = "cards__description";
-
-    switch(dataItem.type) {
-      case this.dataTypes.pressure:
-        descriptionSpan.textContent = this.getPressureText(dataItem.value);
-        break;
-
-      case this.dataTypes.visibility:
-        descriptionSpan.textContent = this.getVisibilityText(dataItem.value);
-        break;
-
-      case this.dataTypes.wind:
-        const windDegrees = dataItem.direction || 0;
-        descriptionSpan.textContent = this.getWindDescription(windDegrees);
-        break;
-
-      case this.dataTypes.sunrise:
-      case this.dataTypes.sunset:
-        descriptionSpan.textContent = this.getTimeDescription(dataItem);
-        break;
-
-      default:
-        if (Array.isArray(dataItem.description)) {
-          dataItem.description.forEach(item => {
-            const itemSpan = document.createElement('span');
-            itemSpan.textContent = item;
-            descriptionSpan.appendChild(itemSpan);
-            if (item !== dataItem.description[dataItem.description.length - 1]) {
-              descriptionSpan.appendChild(document.createTextNode(' '));
-            }
-          });
-        } else {
-          descriptionSpan.textContent = dataItem.description;
-        }
-    }
-
-    footerDiv.appendChild(descriptionSpan);
-
-    cardInner.appendChild(valuesDiv);
-    cardInner.appendChild(footerDiv);
-    card.appendChild(cardInner);
-
-    return card;
-  }
-
-  renderUser(userInfo, fragment) {
-    fragment.appendChild(this.createMainCard(userInfo))
-  }
-
-  renderCards(detailedInfo) {
-    const fragment = document.createDocumentFragment();
-
-    detailedInfo
-      .filter(item => item && typeof item === 'object')
-      .forEach(dataItem => {
-        const card = this.createDetailedCard(dataItem);
-        if (card) fragment.appendChild(card);
-      });
-
-    while (this.cardsContainerElement.firstChild) {
-      this.cardsContainerElement.removeChild(this.cardsContainerElement.firstChild);
-    }
-
-    this.cardsContainerElement.appendChild(fragment);
-  }
-
   async init() {
     try {
-      this.weatherData = await this.loadWeatherData()
+      this.weatherData = await this.fetchWeatherData()
       const mainFragment = document.createDocumentFragment()
 
-      this.renderUser(this.weatherData, mainFragment)
+      this.renderMainCard(this.weatherData, mainFragment)
       this.mainCardElement.appendChild(mainFragment)
 
-      this.renderCards(this.weatherData.details)
+      this.renderDetailedCards(this.weatherData.details)
     } catch (error) {
       console.error(ERROR_MESSAGES.dataLoadError, error)
     }

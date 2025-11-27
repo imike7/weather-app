@@ -21,3 +21,15 @@ export function createSVGIcon(iconName, iconSize = 32, className = '', attribute
 
   return svg;
 }
+
+export function createElement(tag, className, content = null, attributes = {}) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (content) element.textContent = content;
+
+  Object.entries(attributes).forEach(([key, value]) => {
+    element.setAttribute(key, value)
+  })
+
+  return element;
+}

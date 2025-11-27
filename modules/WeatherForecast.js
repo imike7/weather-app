@@ -1,4 +1,4 @@
-import { capitalizeFirstLetter, createSVGIcon } from "./utils/utils.js";
+import { capitalizeFirstLetter, createSVGIcon, createElement } from "./utils/utils.js";
 import { WEATHER_DATA_PATH, ERROR_MESSAGES } from "./utils/constants.js";
 
 class WeatherForecast {
@@ -51,80 +51,82 @@ class WeatherForecast {
   }
 
   createForecast() {
-    const forecast = document.createElement('div');
-    forecast.classList.add('forecast__tabs');
+    const forecast = createElement('div', 'forecast__tabs');
+    const paragraph = createElement('p', 'forecast__tabs-title', "Прогноз:");
+    const TabButton24h = createElement(
+      'button',
+      `forecast__tab forecast__tab--active`,
+      'на 24 часа',
+      {
+        'data-js-forecast-tab-button': '',
+        'data-tab': 'hourly',
+        'type': 'button',
+      }
+    );
+    const TabButton5d = createElement(
+      'button',
+      'forecast__tab',
+      'на 5 дней',
+      {
+        'data-js-forecast-tab-button': '',
+        'data-tab': 'daily',
+        'type': 'button',
+      }
+    );
 
-    const paragraph = document.createElement('p');
-    paragraph.classList.add('forecast__tabs-title');
-    paragraph.textContent = "Прогноз:"
+    forecast.append(paragraph, TabButton24h, TabButton5d);
 
-    const TabButton24h = document.createElement('button');
-    TabButton24h.classList.add('forecast__tab');
-    TabButton24h.classList.add('forecast__tab--active');
-    TabButton24h.setAttribute('data-js-forecast-tab-button', '');
-    TabButton24h.setAttribute('data-tab', 'hourly');
-    TabButton24h.setAttribute('type', 'button');
-    TabButton24h.textContent = 'на 24 часа'
+    const forecastCarousels = createElement('div', 'forecast__carousels');
 
-    const TabButton5d = document.createElement('button');
-    TabButton5d.classList.add('forecast__tab');
-    TabButton5d.setAttribute('data-js-forecast-tab-button', '');
-    TabButton5d.setAttribute('data-tab', 'daily');
-    TabButton5d.setAttribute('type', 'button');
-    TabButton5d.textContent = 'на 5 дней'
+    const carouselHourly = createElement(
+      'div',
+      `forecast__carousel forecast__carousel--active`,
+      null,
+      {
+        'data-js-forecast-carousel': '',
+        'data-carousel': 'hourly',
+        'aria-live': 'polite'
+      }
+    );
 
-    forecast.append(paragraph, TabButton24h, TabButton5d)
-
-    const forecastCarousels = document.createElement('div')
-    forecastCarousels.classList.add('forecast__carousels');
-
-    const carouselHourly = document.createElement('div');
-    carouselHourly.classList.add('forecast__carousel');
-    carouselHourly.classList.add('forecast__carousel--active');
-    carouselHourly.setAttribute('data-js-forecast-carousel', '');
-    carouselHourly.setAttribute('data-carousel', 'hourly');
-    carouselHourly.setAttribute('aria-live', 'polite');
-
-    const carouselCardsHourly = document.createElement('ul');
-    carouselCardsHourly.classList.add('forecast__cards');
-    carouselCardsHourly.setAttribute('data-js-forecast-cards', '');
+    const carouselCardsHourly = createElement('ul', 'forecast__cards', null, {
+      'data-js-forecast-cards': ''
+    });
 
     carouselHourly.appendChild(carouselCardsHourly);
 
-    const carouselDaily = document.createElement('div');
-    carouselDaily.classList.add('forecast__carousel');
-    carouselDaily.setAttribute('data-js-forecast-carousel', '');
-    carouselDaily.setAttribute('data-carousel', 'daily');
-    carouselDaily.setAttribute('aria-live', 'polite');
+    const carouselDaily = createElement('div', 'forecast__carousel', null, {
+      'data-js-forecast-carousel': '',
+      'data-carousel': 'daily',
+      'aria-live': 'polite'
+    });
 
-    const carouselCardsDaily = document.createElement('ul');
-    carouselCardsDaily.classList.add('forecast__cards');
-    carouselCardsDaily.setAttribute('data-js-forecast-cards', '');
+    const carouselCardsDaily = createElement('ul', 'forecast__cards', null, {
+      'data-js-forecast-cards': ''
+    });
 
     carouselDaily.appendChild(carouselCardsDaily);
 
     forecastCarousels.append(carouselHourly, carouselDaily);
 
-    const ArrowButtonPrev = document.createElement('button');
-    ArrowButtonPrev.classList.add('forecast__arrow');
-    ArrowButtonPrev.classList.add('forecast__arrow--left');
-    ArrowButtonPrev.setAttribute('data-js-forecast-arrow', '');
-    ArrowButtonPrev.setAttribute('data-direction', 'prev');
-    ArrowButtonPrev.setAttribute('aria-label', 'Предыдущие карточки');
-    ArrowButtonPrev.setAttribute('title', 'Предыдущие карточки');
-    ArrowButtonPrev.setAttribute('type', 'button');
+    const ArrowButtonPrev = createElement('button', 'forecast__arrow forecast__arrow--left', null, {
+      'data-js-forecast-arrow': '',
+      'data-direction': 'prev',
+      'aria-label': 'Предыдущие карточки',
+      'title': 'Предыдущие карточки',
+      'type': 'button'
+    });
 
     const arrowLeftImage = createSVGIcon('arrow-left', 24);
     ArrowButtonPrev.appendChild(arrowLeftImage);
 
-    const ArrowButtonNext = document.createElement('button');
-    ArrowButtonNext.classList.add('forecast__arrow');
-    ArrowButtonNext.classList.add('forecast__arrow--right');
-    ArrowButtonNext.setAttribute('data-js-forecast-arrow', '');
-    ArrowButtonNext.setAttribute('data-direction', 'next');
-    ArrowButtonNext.setAttribute('aria-label', 'Следующие карточки');
-    ArrowButtonNext.setAttribute('title', 'Следующие карточки');
-    ArrowButtonNext.setAttribute('type', 'button');
+    const ArrowButtonNext = createElement('button', 'forecast__arrow forecast__arrow--right', null, {
+      'data-js-forecast-arrow': '',
+      'data-direction': 'next',
+      'aria-label': 'Следующие карточки',
+      'title': 'Следующие карточки',
+      'type': 'button'
+    });
 
     const arrowRightImage = createSVGIcon('arrow-right', 24);
     ArrowButtonNext.appendChild(arrowRightImage);
@@ -133,23 +135,19 @@ class WeatherForecast {
   }
 
   createHourlyCard(hourData) {
-    const card = document.createElement('li');
-    card.className = 'forecast__card';
-    card.setAttribute('data-js-forecast-card', '');
+    const card = createElement('li', 'forecast__card', null, {
+      'data-js-forecast-card': ''
+    });
 
-    const inner = document.createElement('div');
-    inner.className = 'forecast__card-inner';
+    const inner = createElement('div', 'forecast__card-inner');
 
-    const time = document.createElement('time');
-    time.className = 'forecast__time';
-    time.setAttribute('datetime', hourData.time);
-    time.textContent = this.formatTime(hourData.time);
+    const time = createElement('time', 'forecast__time', this.formatTime(hourData.time), {
+      'datetime': hourData.time
+    });
 
-    const svgIcon = createSVGIcon(hourData.icon, 32, 'forecast__icon')
+    const svgIcon = createSVGIcon(hourData.icon, 32, 'forecast__icon');
 
-    const temp = document.createElement('div');
-    temp.className = 'forecast__temp';
-    temp.textContent = `${hourData.temp}°`;
+    const temp = createElement('div', 'forecast__temp', `${hourData.temp}°`);
 
     inner.append(time, svgIcon, temp);
     card.appendChild(inner);
@@ -157,23 +155,21 @@ class WeatherForecast {
   }
 
   createDailyCard(dayData) {
-    const card = document.createElement('li');
-    card.className = 'forecast__card';
-    card.setAttribute('data-js-forecast-card', '');
     const tempRange = this.formatDailyTempRange(dayData);
 
-    const inner = document.createElement('div');
-    inner.className = 'forecast__card-inner';
-    const time = document.createElement('time');
-    time.className = 'forecast__date';
-    time.setAttribute('datetime', dayData.date);
-    time.textContent = this.formatDate(dayData.date)
+    const card = createElement('li', 'forecast__card', null, {
+      'data-js-forecast-card': ''
+    });
 
-    const svgIcon = createSVGIcon(dayData.icon, 32, 'forecast__icon')
+    const inner = createElement('div', 'forecast__card-inner');
 
-    const temp = document.createElement('div');
-    temp.className = 'forecast__temp';
-    temp.textContent = tempRange;
+    const time = createElement('time', 'forecast__date', this.formatDate(dayData.date), {
+      'datetime': dayData.date
+    });
+
+    const svgIcon = createSVGIcon(dayData.icon, 32, 'forecast__icon');
+
+    const temp = createElement('div', 'forecast__temp', tempRange);
 
     inner.append(time, svgIcon, temp);
     card.appendChild(inner);

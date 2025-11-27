@@ -3,7 +3,7 @@
   "date" : "2024-01-06T11:29:00",
   "unit" : "°",
   "temp": -7,
-  "icon": "images/general.svg#broken-clouds",
+  "icon": "broken-clouds",
   "text": "Облачно",
   "feelsLike": -11,
   "hourly": [
@@ -118,7 +118,7 @@
       "value": 28,
       "unit": "км",
       "visualization": {
-        "type": "light",
+        "style": "light",
         "min": 0,
         "max": 100,
         "value": 23
