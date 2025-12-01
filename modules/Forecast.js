@@ -1,9 +1,11 @@
 import { capitalizeFirstLetter, createSVGIcon, createElement } from "./utils/utils.js";
 import { WEATHER_DATA_PATH, ERROR_MESSAGES } from "./utils/constants.js";
 
-class WeatherForecast {
+const rootSelector = '[data-js-forecast]';
+
+class Forecast {
   selectors = {
-    root: '[data-js-forecast]',
+    root: rootSelector,
     tabButton: '[data-js-forecast-tab-button]',
     carousel: '[data-js-forecast-carousel]',
     cards: '[data-js-forecast-cards]',
@@ -18,7 +20,6 @@ class WeatherForecast {
 
   constructor() {
     this.rootElement = document.querySelector(this.selectors.root);
-
     if (!this.rootElement) {
       throw new Error(`${ERROR_MESSAGES.missingElementError}: ${this.selectors.root}`);
     }
@@ -26,18 +27,17 @@ class WeatherForecast {
     this.currentTab = 'hourly';
     this.hourlyIndex = 0;
     this.dailyIndex = 0;
-
     this.hourlyData = null;
     this.dailyData = null;
   }
 
   static async create() {
-    const instance = new WeatherForecast();
+    const instance = new Forecast();
     await instance.init();
     return instance;
   }
 
-  async loadWeatherData() {
+  async fetchWeatherData() {
     const response = await fetch(WEATHER_DATA_PATH);
     if (!response.ok) {
       throw new Error(ERROR_MESSAGES.dataLoadError);
@@ -53,7 +53,8 @@ class WeatherForecast {
   createForecast() {
     const forecast = createElement('div', 'forecast__tabs');
     const paragraph = createElement('p', 'forecast__tabs-title', "Прогноз:");
-    const TabButton24h = createElement(
+
+    const tabButton24h = createElement(
       'button',
       `forecast__tab forecast__tab--active`,
       'на 24 часа',
@@ -63,7 +64,8 @@ class WeatherForecast {
         'type': 'button',
       }
     );
-    const TabButton5d = createElement(
+
+    const tabButton5d = createElement(
       'button',
       'forecast__tab',
       'на 5 дней',
@@ -74,7 +76,9 @@ class WeatherForecast {
       }
     );
 
-    forecast.append(paragraph, TabButton24h, TabButton5d);
+    const tabsFragment = document.createDocumentFragment()
+    tabsFragment.append(paragraph, tabButton24h, tabButton5d)
+    forecast.appendChild(tabsFragment);
 
     const forecastCarousels = createElement('div', 'forecast__carousels');
 
@@ -207,7 +211,6 @@ class WeatherForecast {
 
     if (!cardsContainer) return;
 
-    // Всегда пересоздаем карточки при смене таба или обновлении данных
     while (cardsContainer.firstChild) {
       cardsContainer.removeChild(cardsContainer.firstChild);
     }
@@ -219,6 +222,7 @@ class WeatherForecast {
     }
 
     const fragment = document.createDocumentFragment();
+
     currentData.forEach((cardData, i) => {
       const card = this.currentTab === 'hourly'
         ? this.createHourlyCard(cardData, i)
@@ -228,7 +232,6 @@ class WeatherForecast {
 
     cardsContainer.appendChild(fragment);
 
-    // Обновляем позицию после создания карточек
     this.updateCarouselPosition();
     this.updateArrows();
   }
@@ -267,9 +270,8 @@ class WeatherForecast {
       if (direction === 'prev') {
         isDisabled = cardsContainer.scrollLeft <= 0;
       } else if (direction === 'next') {
-        // Проверяем, достигли ли мы конца скролла
         const maxScrollLeft = cardsContainer.scrollWidth - cardsContainer.clientWidth;
-        isDisabled = cardsContainer.scrollLeft >= maxScrollLeft - 1; // -1 для учета погрешности
+        isDisabled = cardsContainer.scrollLeft >= maxScrollLeft - 1;
       }
 
       arrow.classList.toggle(this.stateClasses.arrowDisabled, isDisabled);
@@ -370,7 +372,7 @@ class WeatherForecast {
   };
 
   async init() {
-    await this.loadWeatherData();
+    await this.fetchWeatherData();
 
     if (!this.hourlyData || !this.dailyData) {
       console.error(ERROR_MESSAGES.dataLoadError);
@@ -395,4 +397,4 @@ class WeatherForecast {
   }
 }
 
-export default WeatherForecast;
+export default Forecast;

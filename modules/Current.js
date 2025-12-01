@@ -1,9 +1,11 @@
 import { capitalizeFirstLetter, createSVGIcon, createElement } from "./utils/utils.js";
 import { WEATHER_DATA_PATH, ERROR_MESSAGES } from "./utils/constants.js";
 
-class WeatherCurrent {
+const rootSelector = '[data-js-weather-current]'
+
+class Current {
   selectors = {
-    root: '[data-js-weather-render]',
+    root: rootSelector,
     mainCard: '[data-js-weather-main]',
     cards: '[data-js-cards]'
   };
@@ -75,7 +77,7 @@ class WeatherCurrent {
   });
 
   static async create() {
-    const instance = new WeatherCurrent();
+    const instance = new Current();
     await instance.init();
     return instance;
   }
@@ -85,11 +87,18 @@ class WeatherCurrent {
     if (!this.rootElement) {
       throw new Error (`${ERROR_MESSAGES.missingElementError} : ${this.selectors.root}`)
     }
+
     this.mainCardElement = this.rootElement.querySelector(this.selectors.mainCard)
     this.cardsContainerElement = this.rootElement.querySelector(this.selectors.cards)
+
     this.weatherData = null;
-    if (!this.rootElement || !this.mainCardElement || !this.cardsContainerElement) {
-      throw new Error (ERROR_MESSAGES.missingElementError)
+
+    const missingElements = []
+    if (!this.mainCardElement) missingElements.push(this.selectors.mainCard)
+    if (!this.cardsContainerElement) missingElements.push(this.selectors.cards)
+
+    if (missingElements.length > 0) {
+      throw new Error(`${ERROR_MESSAGES.missingElementError}: ${missingElements.join(', ')}`)
     }
   }
 
@@ -115,9 +124,7 @@ class WeatherCurrent {
         if (card) fragment.appendChild(card);
       });
 
-    while (this.cardsContainerElement.firstChild) {
-      this.cardsContainerElement.removeChild(this.cardsContainerElement.firstChild);
-    }
+    this.cardsContainerElement.replaceChildren();
 
     this.cardsContainerElement.appendChild(fragment);
   }
@@ -275,6 +282,14 @@ class WeatherCurrent {
     return card;
   }
 
+  createWindIcon(degrees) {
+    const adjustedDegrees = degrees + 45;
+    const svg = createSVGIcon('wind', '32', 'cards__icon--wind');
+    svg.style.transform = `rotate(${adjustedDegrees}deg)`;
+    svg.style.transformOrigin = '1rem 1rem';
+    return svg;
+  }
+
   formatDate(isoString) {
     try {
       const date = new Date(isoString);
@@ -395,14 +410,6 @@ class WeatherCurrent {
     return direction?.value || ERROR_MESSAGES.windDefault;
   }
 
-  createWindIcon(degrees) {
-    const adjustedDegrees = degrees + 45;
-    const svg = createSVGIcon('wind', '32', 'cards__icon--wind');
-    svg.style.transform = `rotate(${adjustedDegrees}deg)`;
-    svg.style.transformOrigin = '1rem 1rem';
-    return svg;
-  }
-
   async init() {
     try {
       this.weatherData = await this.fetchWeatherData()
@@ -418,4 +425,4 @@ class WeatherCurrent {
   }
 }
 
-export default WeatherCurrent
+export default Current
