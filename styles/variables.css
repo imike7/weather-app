@@ -2,6 +2,7 @@
   --base-size: 0.5rem;
 
   --space-xxs: calc(var(--base-size) / 2);
+
   --space-xs: var(--base-size);
   --space-s: calc(var(--base-size) * 1.5);
   --space-m: calc(var(--base-size) * 2);
@@ -34,10 +35,40 @@
 
   --border-radius: var(--base-size);
 
-  --container-width: calc(var(--base-size) * 132);
-  --container-width-outer: calc(var(--base-size) * 140);
+  --container-width: calc(var(--base-size) * 140);
   --container-padding-x: var(--space-l);
 
   --transition: all 0.2s ease;
 }
 
+@media (width <= 1024px)  {
+  :root {
+    --container-width: calc(var(--base-size) * 120);
+  }
+}
+
+@media (width <= 887px)  {
+  :root {
+    --container-width: calc(var(--base-size) * 104.75);
+    --container-padding-x: calc(var(--base-size) * 3);
+  }
+}
+
+@media (width <= 768px)  {
+  :root {
+    --container-width: calc(var(--base-size) * 90);
+  }
+}
+
+@media (width <= 640px) {
+  :root {
+    --container-width: calc(var(--base-size) * 76);
+    --container-padding-x: calc(var(--base-size) * 2);
+  }
+}
+
+@media (width <= 375px) {
+  :root {
+    --container-width: calc(var(--base-size) * 42.875);
+  }
+}

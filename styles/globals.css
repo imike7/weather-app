@@ -1,5 +1,5 @@
 body {
-  min-width: 1280px;
+  /*min-width: 1280px;*/
   padding-block: var(--space-l);
   font-family: var(--font-family-base), sans-serif;
   font-variant-numeric: lining-nums proportional-nums;
@@ -35,19 +35,23 @@ input[type="search"]:focus {
   outline: none;
 }
 
+
 .section {
   padding: var(--space-l);
-}
 
+  @media (width <= 887px) {
+    padding: calc(var(--base-size) * 3);
+  }
+
+  @media (width <= 641px) {
+    padding: var(--space-m);
+  }
+}
 button:focus-visible,
 a:focus-visible {
   outline: 0.125rem dashed var(--Netural-filled-100);
   outline-offset: 0.125rem;
   border-radius: var(--space-xs);
-}
-
-small {
-  font-size: inherit;
 }
 
 

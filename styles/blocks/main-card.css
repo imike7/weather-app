@@ -1,5 +1,9 @@
+.main-card {
+  max-width: 33.375rem;
+  width: 100%;
+}
+
 .main-card__inner {
-  min-width: 33.375rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -8,24 +12,51 @@
   row-gap: var(--space-xxl);
   line-height: 1.2;
   user-select: none;
+  text-wrap: wrap;
+  text-align: center;
+
+  @media (width <= 1024px) {
+    row-gap: var(--space-xl);
+  }
+
+  @media (width <= 887px) {
+    padding: 0 var(--base-size);
+    row-gap: calc(var(--base-size) * 3);
+  }
+
+  @media (width <= 640px) {
+    row-gap: 1rem;
+  }
 }
 
 .main-card__inner > * {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: var(--space-xs);
+  row-gap: var(--space-xs);
+
+  @media (width <= 642px) {
+    row-gap: var(--space-xxs);
+    font-size: 0.875rem;
+  }
+
+  @media (width <= 375px) {
+    row-gap: 0.25rem;
+  }
 }
 
 .main-card__header {
   flex-direction: column;
-  row-gap: var(--space-xs);
   align-self: stretch;
 }
 
 .main-card__city {
   font-weight: 700;
   line-height: calc(32 / 24);
+
+  @media (width <= 642px) {
+    font-size: calc(var(--base-size) * 2);
+  }
 }
 
 .main-card__temperature {
@@ -33,6 +64,11 @@
   font-size: calc(var(--space-xs) * 14);
   font-weight: 700;
   line-height: 1;
+
+  @media (width <= 641px) {
+    font-size: calc(var(--base-size) * 7);
+    );
+  }
 }
 
 .main-card__other-info {
@@ -54,4 +90,9 @@
 .main-card__icon {
   width: var(--icon-size);
   height: var(--icon-size);
+
+  @media (width <= 641px) {
+    width: var(--space-m);
+    height: var(--space-m);
+  }
 }

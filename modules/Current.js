@@ -195,7 +195,7 @@ class Current {
       const windDegrees = dataItem.direction || 0;
       iconElement = this.createWindIcon(windDegrees);
     } else {
-      iconElement = createSVGIcon(dataItem.type);
+      iconElement = createSVGIcon(dataItem.type, '32', 'cards__icon');
     }
 
     const output = createElement(

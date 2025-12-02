@@ -111,8 +111,6 @@ class Forecast {
 
     carouselDaily.appendChild(carouselCardsDaily);
 
-    forecastCarousels.append(carouselHourly, carouselDaily);
-
     const ArrowButtonPrev = createElement('button', 'forecast__arrow forecast__arrow--left', null, {
       'data-js-forecast-arrow': '',
       'data-direction': 'prev',
@@ -121,7 +119,7 @@ class Forecast {
       'type': 'button'
     });
 
-    const arrowLeftImage = createSVGIcon('arrow-left', 24);
+    const arrowLeftImage = createSVGIcon('arrow-left', 24, 'forecast__arrow-image');
     ArrowButtonPrev.appendChild(arrowLeftImage);
 
     const ArrowButtonNext = createElement('button', 'forecast__arrow forecast__arrow--right', null, {
@@ -132,10 +130,12 @@ class Forecast {
       'type': 'button'
     });
 
-    const arrowRightImage = createSVGIcon('arrow-right', 24);
+    const arrowRightImage = createSVGIcon('arrow-right', 24, 'forecast__arrow-image');
     ArrowButtonNext.appendChild(arrowRightImage);
 
-    return this.rootElement.append(forecast, forecastCarousels, ArrowButtonPrev, ArrowButtonNext);
+    forecastCarousels.append(ArrowButtonPrev, carouselHourly, carouselDaily, ArrowButtonNext);
+
+    return this.rootElement.append(forecast, forecastCarousels);
   }
 
   createHourlyCard(hourData) {

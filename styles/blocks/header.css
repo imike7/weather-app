@@ -3,10 +3,26 @@
   justify-content: space-between;
   align-items: center;
   padding: var(--space-l);
-  gap: var(--space-m);
+  column-gap: calc(var(--base-size) * 16.895);
+
+  @media (width <= 887px) {
+    padding: calc(var(--base-size) * 3);
+  }
+
+  @media (width <= 641px) {
+    padding: var(--space-m);
+  }
+
+  @media (width <= 420px) {
+    column-gap: var(--space-m);
+  }
 }
 
-.logo {
-  width: 12rem;
-  height: 3rem;
+.header__logo {
+  flex-shrink: 0;
+
+  @media (width <= 640px) {
+    width: var(--space-l);
+    height: var(--space-l);
+  }
 }

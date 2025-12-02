@@ -1,4 +1,18 @@
 .weather-today {
   display: flex;
   column-gap: var(--space-m);
+
+  @media (width <= 887px) {
+    flex-direction: column;
+    align-items: center;
+    row-gap: calc(var(--base-size) * 6);
+  }
+
+  @media (width <= 641px) {
+    row-gap: calc(var(--base-size) * 4);
+  }
+
+  @media (width <= 376px) {
+    row-gap: calc(var(--base-size) * 4);
+  }
 }

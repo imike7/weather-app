@@ -17,86 +17,101 @@
   <title>WeatherApp</title>
 </head>
 <body>
-  <div class="content-wrapper container" data-js-weather-app>
-    <header class="header">
-      <img
-        class="header__logo"
-        src="images/logo.svg"
-        width="192"
-        height="48"
-        alt="Weather app"
-      >
-      <form
-        class="header__search search"
-        action="/search" method="get"
-        role="search"
-        novalidate
-        data-js-search-form
-      >
-        <label for="site-search" class="visually-hidden">Поиск по городу</label>
-        <input
-          class="search__input"
-          type="search"
-          id="site-search"
-          name="q"
-          placeholder="Поиск по городу"
-          aria-label="Поиск по городу"
-          autocomplete="off"
-          spellcheck="false"
-          minlength="2"
-          required
-          data-js-search-input
+  <div class="container" data-js-weather-app>
+    <div class="content-wrapper">
+      <header class="header">
+        <picture class="header__logo">
+          <source
+            srcset="images/logo-tablet.svg"
+            media="(max-width: 375px)"
+            width="32"
+            height="32"
+          >
+          <source
+            srcset="images/logo-tablet.svg"
+            media="(max-width: 887px)"
+            width="54"
+            height="48"
+          >
+          <img
+            src="images/logo.svg"
+            width="192"
+            height="48"
+            alt="Weather app"
+          >
+        </picture>
+        <form
+          class="header__search search"
+          action="/search" method="get"
+          role="search"
+          novalidate
+          data-js-search-form
         >
-        <button
-          class="search__button"
-          type="submit"
-          aria-label="Найти"
-          data-js-search-button
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z" stroke="#545454" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M20.9999 21L16.6499 16.65" stroke="#545454" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-        <button
-          type="reset"
-          class="search__clear-button"
-          aria-label="Очистить поиск"
-          data-js-search-clear-button
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M4.65041 5.95141C4.2912 5.59221 4.29119 5.00983 4.65039 4.65062C5.00958 4.29141 5.59197 4.2914 5.95118 4.65059L19.3496 18.0485C19.7088 18.4077 19.7088 18.9901 19.3496 19.3493C18.9904 19.7085 18.408 19.7086 18.0488 19.3494L4.65041 5.95141Z" fill="#545454" stroke="#545454" stroke-width="0.5"/>
-            <path d="M4.65084 19.3496C4.29163 18.9904 4.29161 18.408 4.65081 18.0488L18.0488 4.6504C18.408 4.29119 18.9903 4.29118 19.3496 4.65038C19.7088 5.00957 19.7088 5.59196 19.3496 5.95117L5.95163 19.3496C5.59243 19.7088 5.01005 19.7088 4.65084 19.3496Z" fill="#545454" stroke="#545454" stroke-width="0.5"/>
-          </svg>
-        </button>
-      </form>
-    </header>
-    <main>
-      <h1 class="visually-hidden">Weather App</h1>
-      <section class="section weather-today" data-js-weather-current>
-        <div class="weather-today__main-card main-card" data-js-weather-main></div>
-        <ul class="weather-today__cards cards" data-js-cards></ul>
-      </section>
-      <section class="section forecast">
-        <h2 class="visually-hidden">Прогноз погоды</h2>
-        <div class="forecast__inner" data-js-forecast></div>
-      </section>
+          <label for="site-search" class="visually-hidden">Поиск по городу</label>
+          <input
+            class="search__input"
+            type="search"
+            id="site-search"
+            name="q"
+            placeholder="Поиск по городу"
+            aria-label="Поиск по городу"
+            autocomplete="off"
+            spellcheck="false"
+            minlength="2"
+            required
+            data-js-search-input
+          >
+          <button
+            class="search__button"
+            type="submit"
+            aria-label="Найти"
+            data-js-search-button
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z" stroke="#545454" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20.9999 21L16.6499 16.65" stroke="#545454" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button
+            type="reset"
+            class="search__clear-button"
+            aria-label="Очистить поиск"
+            data-js-search-clear-button
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4.65041 5.95141C4.2912 5.59221 4.29119 5.00983 4.65039 4.65062C5.00958 4.29141 5.59197 4.2914 5.95118 4.65059L19.3496 18.0485C19.7088 18.4077 19.7088 18.9901 19.3496 19.3493C18.9904 19.7085 18.408 19.7086 18.0488 19.3494L4.65041 5.95141Z" fill="#545454" stroke="#545454" stroke-width="0.5"/>
+              <path d="M4.65084 19.3496C4.29163 18.9904 4.29161 18.408 4.65081 18.0488L18.0488 4.6504C18.408 4.29119 18.9903 4.29118 19.3496 4.65038C19.7088 5.00957 19.7088 5.59196 19.3496 5.95117L5.95163 19.3496C5.59243 19.7088 5.01005 19.7088 4.65084 19.3496Z" fill="#545454" stroke="#545454" stroke-width="0.5"/>
+            </svg>
+          </button>
+        </form>
+      </header>
+      <main>
+        <h1 class="visually-hidden">Weather App</h1>
+        <section class="section weather-today" data-js-weather-current>
+          <div class="weather-today__main-card main-card" data-js-weather-main></div>
+          <ul class="weather-today__cards cards" data-js-cards></ul>
+        </section>
+        <section class="section forecast">
+          <h2 class="visually-hidden">Прогноз погоды</h2>
+          <div class="forecast__inner" data-js-forecast></div>
+        </section>
+      </main>
       <footer class="footer">
         <div class="section footer">
-          <small>
-            Проект выполнен в рамках стажировки&nbsp;
+          <small class="footer__copyright">
+            Проект выполнен в рамках стажировки
+            <a
+              class="footer__link"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://preax.ru/"
+            >
+              PREAX
+            </a>
           </small>
-          <a
-            class="footer__link"
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://preax.ru/"
-          >
-            PREAX
-          </a>
         </div>
       </footer>
-    </main>
+    </div>
   </div>
 </body>
 </html>
