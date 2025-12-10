@@ -52,6 +52,11 @@
   transition: all 0.3s ease;
   color: var(--Netural-filled-400);
 
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.4375rem;
+  }
+
   @media (width <= 642px) {
     font-size: var(--space-s);
   }
@@ -161,6 +166,7 @@
   @media (width <= 640px) {
     padding: var(--space-s);
     font-size: var(--space-s);
+    line-height: calc(16 / 12);
   }
 }
 
@@ -227,17 +233,13 @@
   }
 }
 
-.forecast__arrow:hover {
+.forecast__arrow:hover:not([disabled]) {
   background: var(--Netural-filled-100);
 }
 
 .forecast__arrow--disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-.forecast__arrow--disabled:hover {
-  background: var(--Netural-filled-200);
 }
 
 .forecast__arrow-image {

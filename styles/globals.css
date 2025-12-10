@@ -1,5 +1,4 @@
 body {
-  /*min-width: 1280px;*/
   padding-block: var(--space-l);
   font-family: var(--font-family-base), sans-serif;
   font-variant-numeric: lining-nums proportional-nums;
@@ -12,6 +11,14 @@ body {
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
+
+  @media (width <= 887px) {
+    padding-block: calc(var(--base-size) * 3);
+  }
+
+  @media (width <= 641px) {
+    padding-block: var(--space-m);
+  }
 }
 
 h2 {
@@ -36,7 +43,8 @@ input[type="search"]:focus {
 }
 
 
-.section {
+.section,
+.footer {
   padding: var(--space-l);
 
   @media (width <= 887px) {

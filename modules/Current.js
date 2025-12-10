@@ -73,7 +73,7 @@ class Current {
   timeFormatter = new Intl.DateTimeFormat('ru-RU', {
     hour: 'numeric',
     minute: '2-digit',
-    hour12: false,
+    hour12: false
   });
 
   static async create() {
@@ -305,7 +305,8 @@ class Current {
 
     try {
       const date = new Date(isoString)
-      return this.timeFormatter.format(date);
+      // replace - это фикс для firefox
+      return this.timeFormatter.format(date).replace(/^0/, '');
     } catch (error) {
       console.error(ERROR_MESSAGES.timeFormatError, error)
     }
