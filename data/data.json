@@ -104,7 +104,7 @@
       "description": ["0%", "100%"]
     },
     {
-      "type": "pressure",
+      "type": "barometr",
       "value": 761,
       "visualization": {
         "style": "dark",

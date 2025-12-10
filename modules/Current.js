@@ -1,4 +1,7 @@
-import { capitalizeFirstLetter, createSVGIcon, createElement } from "./utils/utils.js";
+import {
+  capitalizeFirstLetter, createElement,
+  createDetailedCardsIcon, createForecastIcon
+} from "./utils/utils.js";
 import { WEATHER_DATA_PATH, ERROR_MESSAGES } from "./utils/constants.js";
 
 const rootSelector = '[data-js-weather-current]'
@@ -162,7 +165,7 @@ class Current {
 
     const otherInfo = createElement('div', 'main-card__other-info')
     const otherInfoMain = createElement('div', 'main-card__other-info-main')
-    const svgIcon = createSVGIcon(userInfo.icon, '24', 'main-card__icon')
+    const svgIcon = createForecastIcon(userInfo.icon, '24', 'main-card__icon')
     const conditionSpan = createElement('span', null, userInfo.text)
 
     otherInfoMain.append(svgIcon, conditionSpan);
@@ -195,7 +198,7 @@ class Current {
       const windDegrees = dataItem.direction || 0;
       iconElement = this.createWindIcon(windDegrees);
     } else {
-      iconElement = createSVGIcon(dataItem.type, '32', 'cards__icon');
+      iconElement = createDetailedCardsIcon(dataItem.type, '32', 'cards__icon');
     }
 
     const output = createElement(
@@ -284,7 +287,7 @@ class Current {
 
   createWindIcon(degrees) {
     const adjustedDegrees = degrees + 45;
-    const svg = createSVGIcon('wind', '32', 'cards__icon--wind');
+    const svg = createDetailedCardsIcon('north-west', '32', 'cards__icon--wind');
     svg.style.transform = `rotate(${adjustedDegrees}deg)`;
     svg.style.transformOrigin = '1rem 1rem';
     return svg;

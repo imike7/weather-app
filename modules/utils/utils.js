@@ -16,10 +16,9 @@ export function createSVGIcon(iconName, iconSize = 32, className = '', attribute
   });
 
   const useElement = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-  useElement.setAttribute('xlink:href', `./images/general.svg#${iconName}`);
   svg.appendChild(useElement);
   // Fallback для Firefox и старых браузеров
-  useElement.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', `./images/sprite.svg#${iconName}`);
+  useElement.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', `./public/sprite.svg#${iconName}`);
 
   return svg;
 }
@@ -36,13 +35,28 @@ export function createElement(tag, className, content = null, attributes = {}) {
   return element;
 }
 
-export function createIcon(iconName, iconSize = 32, className = '', attributes = {}) {
+export function createDetailedCardsIcon(iconName, iconSize = 32, className = '', attributes = {}) {
   const img = document.createElement('img');
   img.setAttribute('class', `${className}`.trim());
   img.setAttribute('width', `${iconSize}`);
   img.setAttribute('height', `${iconSize}`);
   img.setAttribute('alt', '');
-  img.setAttribute('src', iconName.includes('/') ? iconName : `./images/day-icons/${iconName}`);
+  img.setAttribute('src', iconName.includes('/') ? iconName : `./public/images/icons/detailed-cards-icons/${iconName}.png`);
+
+  Object.entries(attributes).forEach(([key, value]) => {
+    img.setAttribute(key, value);
+  });
+
+  return img;
+}
+
+export function createForecastIcon(iconName, iconSize = 32, className = '', attributes = {}) {
+  const img = document.createElement('img');
+  img.setAttribute('class', `${className}`.trim());
+  img.setAttribute('width', `${iconSize}`);
+  img.setAttribute('height', `${iconSize}`);
+  img.setAttribute('alt', '');
+  img.setAttribute('src', iconName.includes('/') ? iconName : `./public/images/icons/forecast-day-icons/${iconName}.png`);
 
   Object.entries(attributes).forEach(([key, value]) => {
     img.setAttribute(key, value);

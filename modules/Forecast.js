@@ -1,4 +1,6 @@
-import { capitalizeFirstLetter, createSVGIcon, createElement } from "./utils/utils.js";
+import {
+  capitalizeFirstLetter, createForecastIcon, createElement, createSVGIcon
+} from "./utils/utils.js";
 import { WEATHER_DATA_PATH, ERROR_MESSAGES } from "./utils/constants.js";
 
 const rootSelector = '[data-js-forecast]';
@@ -149,7 +151,7 @@ class Forecast {
       'datetime': hourData.time
     });
 
-    const svgIcon = createSVGIcon(hourData.icon, 32, 'forecast__icon');
+    const svgIcon = createForecastIcon(hourData.icon, 32, 'forecast__icon');
 
     const temp = createElement('div', 'forecast__temp', `${hourData.temp}°`);
 
@@ -171,7 +173,7 @@ class Forecast {
       'datetime': dayData.date
     });
 
-    const svgIcon = createSVGIcon(dayData.icon, 32, 'forecast__icon');
+    const svgIcon = createForecastIcon(dayData.icon, 32, 'forecast__icon');
 
     const temp = createElement('div', 'forecast__temp', tempRange);
 
