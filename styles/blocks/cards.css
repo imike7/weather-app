@@ -93,7 +93,7 @@
   display: grid;
   row-gap: var(--space-xs);
 
-  &:not(:has(input)) {
+  &:not(:has(.cards__visualization-container)) {
     padding-bottom: var(--space-m);
 
     @media (width <= 641px) {

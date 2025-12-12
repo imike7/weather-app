@@ -1,95 +1,44 @@
-.cards__visualization {
+.cards__visualization-container {
   --track-height: var(--space-xs);
   --circle-size: var(--space-xs);
-  --mask-size: calc(var(--circle-size) + var(--space-xxs));
-  --mask-transparent: radial-gradient(
-    circle at calc(var(--circle-size) / 2 + (100% - var(--circle-size)) * var(--center-circle) / 100) center,
-    black calc(var(--track-height) / 2),
-    transparent calc(var(--track-height) / 2),
-    transparent calc(var(--mask-size) / 2),
-    black calc(var(--mask-size) / 2)
-  );
-  appearance: none;
+  position: relative;
   width: 100%;
   height: var(--circle-size);
-  background: transparent;
-  margin: 0;
-
-  &:focus {
-    outline: none;
-  }
-
-  &::-webkit-slider-runnable-track {
-    height: var(--track-height);
-    width: 100%;
-    border-radius: var(--track-height);
-    mask: var(--mask-transparent);
-    background: var(--Netural-tone-200);
-  }
-
-  &::-moz-range-track {
-    height: var(--track-height);
-    width: 100%;
-    border-radius: var(--track-height);
-    mask: var(--mask-transparent);
-    background: var(--Netural-tone-200);
-  }
-
-  &::-ms-track {
-    background: transparent;
-    border-color: transparent;
-    color: transparent;
-    width: 100%;
-    height: var(--space-xs);
-    border-radius: var(--border-radius);
-  }
-
-  &::-webkit-slider-thumb {
-    appearance: none;
-    width: var(--circle-size);
-    height: var(--circle-size);
-    border-radius: 50%;
-    background-color: var(--Netural-filled-100);
-    border: none;
-  }
-
-  &::-moz-range-thumb {
-    appearance: none;
-    width: var(--circle-size);
-    height: var(--circle-size);
-    background-color: var(--Netural-filled-100);
-    border-radius: 50%;
-    border: none;
-  }
-
-  &::-ms-thumb {
-    appearance: none;
-    width: var(--circle-size);
-    height: var(--circle-size);
-    background-color: var(--Netural-filled-100);
-    border-radius: 50%;
-    border: none;
-  }
 }
 
-.cards__visualization--dark {
-  --background-pressure-bar: radial-gradient(
+.cards__visualization-track {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: var(--track-height);
+  border-radius: var(--track-height);
+  background: var(--Netural-tone-200);
+  mask-image: radial-gradient(
+    ellipse 12px 12px at var(--thumb-position) center,
+    #0000 6px,
+    #000 0
+  );
+}
+
+.cards__visualization-track--dark {
+  background: radial-gradient(
     50% 9453.13% at 50% 50%,
     rgba(84, 84, 84, 0.4) 0%,
     rgba(138, 138, 138, 0.4) 45.12%,
     var(--Netural-filled-200) 100%,
     rgba(218, 218, 218, 0.4) 100%
   );
-
-  &::-webkit-slider-runnable-track {
-    background: var(--background-pressure-bar);
-  }
-  &::-moz-range-track {
-    background: var(--background-pressure-bar);
-  }
-  &::-ms-track {
-    background: var(--background-pressure-bar);
-  }
 }
 
-
+.cards__visualization-thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--circle-size);
+  height: var(--circle-size);
+  border-radius: 50%;
+  background-color: var(--Netural-filled-100);
+  z-index: 2;
+  pointer-events: none;
+}

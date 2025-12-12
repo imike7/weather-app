@@ -24,7 +24,7 @@ class Current {
 
   detailLabels = {
     humidity: 'Влажность',
-    pressure: 'Давление',
+    barometr: 'Давление',
     visibility: 'Видимость',
     sunrise: 'Рассвет',
     sunset: 'Закат',
@@ -225,22 +225,36 @@ class Current {
     const footerDiv = createElement('div', 'cards__footer');
 
     if (dataItem.visualization) {
-      const visualizationInput = createElement(
-        'input',
-        `cards__visualization cards__visualization--${dataItem.visualization.style}`,
+      const visualizationContainer = createElement(
+        'div',
+        `cards__visualization-container`,
         null,
         {
-          'type': 'range',
-          'min': dataItem.visualization.min.toString(),
-          'max': dataItem.visualization.max.toString(),
-          'value': dataItem.visualization.value.toString(),
-          'disabled': 'true',
-          'aria-hidden': 'true'
+          'role': 'progressbar',
+          'aria-valuemin': dataItem.visualization.min,
+          'aria-valuemax': dataItem.visualization.max,
+          'aria-valuenow': dataItem.visualization.value,
+          'aria-valuetext': `Диапазон от ${dataItem.visualization.min} до ${dataItem.visualization.max}. Текущее значение ${dataItem.visualization.value}`,
+          'data-min': dataItem.visualization.min.toString(),
+          'data-max': dataItem.visualization.max.toString(),
+          'data-value': dataItem.visualization.value.toString()
         }
       )
 
-      visualizationInput.style.setProperty('--center-circle', dataItem.visualization.value.toString());
-      footerDiv.appendChild(visualizationInput);
+      const visualizationTrack = createElement('div', `cards__visualization-track cards__visualization-track--${dataItem.visualization.style}`)
+      const visualizationThumb = createElement('div', 'cards__visualization-thumb')
+
+      const trackPositionInPercents = `${dataItem.visualization.value.toString() * 100 / dataItem.visualization.max.toString()}%`
+
+      // позиция бегунков
+      visualizationThumb.style.left = trackPositionInPercents
+      // позиция прозрачной маски под бегунками
+      visualizationTrack.style.setProperty('--thumb-position', `${trackPositionInPercents}`);
+
+      visualizationContainer.appendChild(visualizationTrack)
+      visualizationContainer.appendChild(visualizationThumb)
+
+      footerDiv.appendChild(visualizationContainer);
     }
 
     const descriptionSpan = createElement('span', 'cards__description');
