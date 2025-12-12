@@ -15,7 +15,7 @@ class Current {
 
   dataTypes = {
     humidity: 'humidity',
-    pressure: 'pressure',
+    pressure: 'barometr',
     visibility: 'visibility',
     sunrise: 'sunrise',
     sunset: 'sunset',
@@ -234,7 +234,8 @@ class Current {
           'min': dataItem.visualization.min.toString(),
           'max': dataItem.visualization.max.toString(),
           'value': dataItem.visualization.value.toString(),
-          'disabled': 'true'
+          'disabled': 'true',
+          'aria-hidden': 'true'
         }
       )
 

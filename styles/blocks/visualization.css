@@ -22,18 +22,17 @@
   &::-webkit-slider-runnable-track {
     height: var(--track-height);
     width: 100%;
-    background-color: var(--Netural-filled-200);
     border-radius: var(--track-height);
     mask: var(--mask-transparent);
+    background: var(--Netural-tone-200);
   }
 
-  /* Стиль для трека в Firefox */
   &::-moz-range-track {
     height: var(--track-height);
     width: 100%;
-    background-color: var(--Netural-filled-200);
     border-radius: var(--track-height);
     mask: var(--mask-transparent);
+    background: var(--Netural-tone-200);
   }
 
   &::-ms-track {
@@ -45,7 +44,6 @@
     border-radius: var(--border-radius);
   }
 
-  /* Стиль для ползунка в WebKit */
   &::-webkit-slider-thumb {
     appearance: none;
     width: var(--circle-size);
@@ -55,7 +53,6 @@
     border: none;
   }
 
-  /* Стиль для ползунка в Firefox */
   &::-moz-range-thumb {
     appearance: none;
     width: var(--circle-size);
@@ -72,20 +69,6 @@
     background-color: var(--Netural-filled-100);
     border-radius: 50%;
     border: none;
-  }
-}
-
-.cards__visualization--light {
-  --box-shadow: 0.0625rem 0 0.1825rem 0.0625rem rgba(17, 17, 26, 0.08);
-  &::-webkit-slider-runnable-track {
-  --background-progress-bar: var(--Netural-tone-200);
-    background: var(--background-progress-bar);
-  }
-  &::-moz-range-track {
-    background: var(--background-progress-bar);
-  }
-  &::-ms-track {
-    background: var(--background-progress-bar);
   }
 }
 
@@ -97,15 +80,7 @@
     var(--Netural-filled-200) 100%,
     rgba(218, 218, 218, 0.4) 100%
   );
-  &::-webkit-slider-thumb {
-    background-color: var(--Netural-filled-100);
-  }
-  &::-moz-range-thumb {
-    background-color: var(--Netural-filled-100);
-  }
-  &::-ms-thumb {
-    background-color: var(--Netural-filled-100);
-  }
+
   &::-webkit-slider-runnable-track {
     background: var(--background-pressure-bar);
   }
