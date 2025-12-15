@@ -135,6 +135,7 @@
   overflow-x: auto;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
+  scroll-snap-align: start;
   user-select: none;
 
   scrollbar-width: none; /* Firefox */
