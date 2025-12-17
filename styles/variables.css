@@ -1,74 +1,103 @@
 :root {
-  --base-size: 0.5rem;
+  --space-2: 0.125rem;
+  --space-6: 0.375rem;
+  --space-8: 0.5rem;
+  --space-10: 0.625rem;
+  --space-12: 0.75rem;
+  --space-14: 0.875rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
 
-  --space-xxs: calc(var(--base-size) / 2);
+  --font-10: 0.625rem;
+  --font-12: 0.75rem;
+  --font-14: 0.875rem;
+  --font-16: 1rem;
+  --font-20: 1.25rem;
+  --font-22: 1.375rem;
+  --font-24: 1.5rem;
+  --font-32: 2rem;
+  --font-56: 3.5rem;
 
-  --space-xs: var(--base-size);
-  --space-s: calc(var(--base-size) * 1.5);
-  --space-m: calc(var(--base-size) * 2);
-  --space-l: calc(var(--base-size) * 4);
-  --space-xl: calc(var(--base-size) * 6);
-  --space-xxl: calc(var(--base-size) * 8);
+  --size-2: 0.125rem;
+  --size-6: 0.375rem;
+  --size-8: 0.5rem;
+  --size-16: 1rem;
+  --size-24: 1.5rem;
+  --size-32: 2rem;
+  --size-40: 2.5rem;
+  --size-48: 3rem;
+  --size-56: 3.5rem;
+  --size-64: 4rem;
+  --size-98: 6.125rem;
+  --size-158: 9.875rem;
+  --size-163: 10.1875rem;
+  --size-409: 25.5625rem;
+  --size-483: 30.1875rem;
+  --size-506: 31.625rem;
+  --size-601: 37.5625rem;
+  --size-720: 45rem;
 
-  --icon-size: calc(var(--base-size) * 3);
-  --icon-size-32: calc(var(--base-size) * 4);
+  --netural-filled-100: #f5f4f4;
+  --netural-filled-200: #dadada;
+  --netural-filled-400: #a6a6a6;
+  --netural-filled-600: #707070;
+  --netural-filled-700: #545454;
+  --netural-filled-800: #393939;
+  --netural-filled-900: #202020;
 
-  --Netural-filled-100: #f5f4f4;
-  --Netural-filled-200: #dadada;
-  --Netural-filled-400: #a6a6a6;
-  --Netural-filled-600: #707070;
-  --Netural-filled-700: #545454;
-  --Netural-filled-800: #393939;
-  --Netural-filled-900: #202020;
-  --Netural-tone-100: #f5f4f466;
-  --Netural-tone-200: #dadada66;
-  --Progress:
+  --netural-tone-100: #f5f4f466;
+  --netural-tone-200: #dadada66;
+
+  --progress:
     radial-gradient(
       50% 9453.13% at 50% 50%,
       rgba(84, 84, 84, 0.40) 0%,
       rgba(138, 138, 138, 0.40) 45.12%,
-      var(--Netural-filled-200) 100%,
+      var(--netural-filled-200) 100%,
       rgba(218, 218, 218, 0.40) 100%
     );
 
   --font-family-base:'Raleway';
 
-  --border-radius: var(--base-size);
+  --border-radius: var(--size-8);
 
-  --container-width: calc(var(--base-size) * 140);
-  --container-padding-x: var(--space-l);
+  --container-width: 70rem; /*1120px*/
+  --container-padding-x: var(--space-32);
 
   --transition: all 0.2s ease;
 }
 
 @media (width <= 1024px)  {
   :root {
-    --container-width: calc(var(--base-size) * 120);
+    --container-width: 60rem; /*960px*/
   }
 }
 
 @media (width <= 887px)  {
   :root {
-    --container-width: calc(var(--base-size) * 104.75);
-    --container-padding-x: calc(var(--base-size) * 3);
+    --container-width: 52.375rem; /* 838px */
+    --container-padding-x: var(--space-24);
   }
 }
 
 @media (width <= 768px)  {
   :root {
-    --container-width: calc(var(--base-size) * 90);
+    --container-width: 45rem; /* 720px */
   }
 }
 
 @media (width <= 640px) {
   :root {
-    --container-width: calc(var(--base-size) * 76);
-    --container-padding-x: calc(var(--base-size) * 2);
+    --container-width: 38rem; /* 608px */
+    --container-padding-x: var(--space-16);
   }
 }
 
 @media (width <= 375px) {
   :root {
-    --container-width: calc(var(--base-size) * 42.875);
+    --container-width: 21.4375rem; /* 343px */
   }
 }

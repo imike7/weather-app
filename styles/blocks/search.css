@@ -1,34 +1,37 @@
 .search {
   position: relative;
-  /*width: 31.625rem;*/
-  width: calc(var(--base-size) * 63.25);
-  height: var(--space-xl);
+  width: var(--size-506);
+  height: var(--size-48);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: var(--space-s) var(--space-m);
-  gap: var(--space-m);
+  padding: var(--space-12) var(--space-16);
+  gap: var(--space-16);
   border-radius: var(--border-radius);
-  background: var(--Netural-tone-100);
+  background: var(--netural-tone-100);
   transition: var(--transition);
 
   &:hover {
-    background: var(--Netural-filled-200);
+    background: var(--netural-filled-200);
   }
 
   @media (width <= 887px) {
-    width: 100%;
+    width: var(--size-601);
+  }
+
+  @media (width <= 769px) {
+    width: var(--size-483);
   }
 
   @media (width <= 640px) {
-    height: var(--space-l);
-    padding: var(--space-m) var(--space-s);
+    width: var(--size-409);
+    height: var(--size-32);
+    padding: var(--space-16) var(--space-12);
   }
 
   @media (width <= 376px) {
     width: 100%;
   }
-
 }
 
 .search__input {
@@ -36,10 +39,10 @@
   padding: 0;
   background-color: transparent;
   border: none;
-  color: var(--Netural-filled-900);
+  color: var(--netural-filled-900);
 
   &::placeholder {
-    color: var(--Netural-filled-600);
+    color: var(--netural-filled-600);
   }
 
   &::-webkit-search-cancel-button {
@@ -48,7 +51,7 @@
   }
 
   @media (width <= 640px) {
-    font-size: 0.875rem;
+    font-size: var(--font-14);
   }
 }
 
@@ -65,13 +68,13 @@
 .search__clear-button {
   visibility: hidden;
   position: absolute;
-  right: var(--space-m);
+  right: var(--space-16);
   top: 50%;
   transform: translateY(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--Netural-filled-900);
+  color: var(--netural-filled-900);
   background-color: transparent;
   border: none;
   flex-shrink: 0;
@@ -83,23 +86,23 @@
 }
 
 .search:hover .search__clear-button {
-  color: var(--Netural-filled-700);
+  color: var(--netural-filled-700);
 }
 
 .search__button {
-  width: calc(var(--base-size) * 3);
-  height: calc(var(--base-size) * 3);
+  width: var(--size-24);
+  height: var(--size-24);
   display: flex;
   justify-content: center;
   align-items: center;
-  color: var(--Netural-filled-700);
+  color: var(--netural-filled-700);
   background-color: transparent;
   border: none;
   flex-shrink: 0;
 
   @media (width <= 640px) {
-    width: var(--space-m);
-    height: var(--space-m);
+    width: var(--size-16);
+    height: var(--size-16);
   }
 }
 

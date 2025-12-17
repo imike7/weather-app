@@ -9,7 +9,7 @@
   font-size: 1rem;
 
   @media (width <= 640px) {
-    font-size: var(--space-s);
+    font-size: var(--font-12);
     line-height: calc(16 / 12);
   }
 }

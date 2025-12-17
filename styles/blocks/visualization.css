@@ -1,6 +1,6 @@
 .cards__visualization-container {
-  --track-height: var(--space-xs);
-  --circle-size: var(--space-xs);
+  --track-height: var(--space-8);
+  --circle-size: var(--space-8);
   position: relative;
   width: 100%;
   height: var(--circle-size);
@@ -13,9 +13,9 @@
   width: 100%;
   height: var(--track-height);
   border-radius: var(--track-height);
-  background: var(--Netural-tone-200);
+  background: var(--netural-tone-200);
   mask-image: radial-gradient(
-    ellipse 12px 12px at var(--thumb-position) center,
+    ellipse 12px 12px at var(--thumb-position) center, /*переменная из js*/
     #0000 6px,
     #000 0
   );
@@ -26,7 +26,7 @@
     50% 9453.13% at 50% 50%,
     rgba(84, 84, 84, 0.4) 0%,
     rgba(138, 138, 138, 0.4) 45.12%,
-    var(--Netural-filled-200) 100%,
+    var(--netural-filled-200) 100%,
     rgba(218, 218, 218, 0.4) 100%
   );
 }
@@ -38,7 +38,7 @@
   width: var(--circle-size);
   height: var(--circle-size);
   border-radius: 50%;
-  background-color: var(--Netural-filled-100);
+  background-color: var(--netural-filled-100);
   z-index: 2;
   pointer-events: none;
 }
