@@ -12,11 +12,11 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
 
-  @media (width <= 887px) {
+  @media (width <= 886.98px) {
     padding-block: var(--space-24);
   }
 
-  @media (width <= 641px) {
+  @media (width <= 640.98px) {
     padding-block: var(--space-16);
   }
 }
@@ -46,11 +46,11 @@ input[type="search"]:focus {
 .footer {
   padding: var(--space-32);
 
-  @media (width <= 887px) {
+  @media (width <= 886.98px) {
     padding: var(--space-24);
   }
 
-  @media (width <= 641px) {
+  @media (width <= 640.98px) {
     padding: var(--space-16);
   }
 }

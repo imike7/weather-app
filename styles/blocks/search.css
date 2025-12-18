@@ -15,21 +15,21 @@
     background: var(--netural-filled-200);
   }
 
-  @media (width <= 887px) {
+  @media (width <= 886.98px) {
     width: var(--size-601);
   }
 
-  @media (width <= 769px) {
+  @media (width <= 768.98px) {
     width: var(--size-483);
   }
 
-  @media (width <= 640px) {
+  @media (width <= 640.98px) {
     width: var(--size-409);
     height: var(--size-32);
     padding: var(--space-16) var(--space-12);
   }
 
-  @media (width <= 376px) {
+  @media (width <= 375.98px) {
     width: 100%;
   }
 }
@@ -50,7 +50,7 @@
     appearance: none;
   }
 
-  @media (width <= 640px) {
+  @media (width <= 640.98px) {
     font-size: var(--font-14);
   }
 }
@@ -100,7 +100,7 @@
   border: none;
   flex-shrink: 0;
 
-  @media (width <= 640px) {
+  @media (width <= 640.98px) {
     width: var(--size-16);
     height: var(--size-16);
   }

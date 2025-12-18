@@ -5,11 +5,11 @@
   padding: var(--space-32);
   column-gap: var(--size-16);
 
-  @media (width <= 887px) {
+  @media (width <= 886.98px) {
     padding: var(--space-24);
   }
 
-  @media (width <= 641px) {
+  @media (width <= 640.98px) {
     padding: var(--space-16);
   }
 
@@ -21,7 +21,7 @@
 .header__logo {
   flex-shrink: 0;
 
-  @media (width <= 640px) {
+  @media (width <= 640.98px) {
     width: var(--size-32);
     height: var(--size-32);
   }

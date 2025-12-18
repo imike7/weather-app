@@ -5,11 +5,11 @@
   user-select: none;
   margin: 0 auto;
 
-  @media (width <= 887px) {
+  @media (width <= 886.98px) {
     gap: var(--space-12);
   }
 
-  @media (width <= 640px) {
+  @media (width <= 640.98px) {
     gap: var(--space-8);
   }
 }
@@ -20,11 +20,11 @@
   border-radius: var(--space-8);
   list-style: none;
 
-  @media (width <= 887px) {
+  @media (width <= 886.98px) {
     width: var(--size-163);
   }
 
-  @media (width <= 640px) {
+  @media (width <= 640.98px) {
     width: calc(var(--size-64) * 2);
     font-size: var(--font-12);
   }
@@ -41,7 +41,7 @@
   text-align: center;
   text-wrap: nowrap;
 
-  @media (width <= 640px) {
+  @media (width <= 640.98px) {
     padding: var(--space-12);
     row-gap: var(--space-12);
     text-wrap: wrap;
@@ -56,7 +56,7 @@
   row-gap: var(--space-16);
   color: var(--netural-filled-900);
 
-  @media (width <= 640px) {
+  @media (width <= 640.98px) {
     row-gap: var(--space-12);
   }
 }
@@ -64,7 +64,7 @@
 .cards__header {
   line-height: 1.25;
 
-  @media (width <= 640px) {
+  @media (width <= 640.98px) {
     font-size: var(--font-12);
     line-height: calc(16 / 12);
   }
@@ -74,7 +74,7 @@
 .cards__icon--wind {
   opacity: 0.7;
 
-  @media (width <= 640px) {
+  @media (width <= 640.98px) {
     width: var(--size-24);
     height: var(--size-24);
   }
@@ -84,7 +84,7 @@
   font-size: var(--font-32);
   line-height: 1;
 
-  @media (width <= 640px) {
+  @media (width <= 640.98px) {
     font-size: var(--font-22);
   }
 }
@@ -96,16 +96,16 @@
   &:not(:has(.cards__visualization-container)) {
     padding-bottom: var(--space-16);
 
-    @media (width <= 641px) {
+    @media (width <= 640.98px) {
       padding-bottom: var(--space-10);
     }
 
-    @media (width <= 376px) {
+    @media (width <= 375.98px) {
       padding-bottom: 0;
     }
   }
 
-  @media (width <= 641px) {
+  @media (width <= 640.98px) {
     row-gap: var(--space-6);
   }
 }
@@ -123,7 +123,7 @@
     justify-content: space-between;
   }
 
-  @media (width <= 641px) {
+  @media (width <= 640.98px) {
     font-size: var(--font-10);
     line-height: 1.2;
   }

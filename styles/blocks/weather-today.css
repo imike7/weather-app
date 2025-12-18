@@ -2,17 +2,17 @@
   display: flex;
   column-gap: var(--space-16);
 
-  @media (width <= 887px) {
+  @media (width <= 886.98px) {
     flex-direction: column;
     align-items: center;
     row-gap: var(--space-48);
   }
 
-  @media (width <= 641px) {
+  @media (width <= 640.98px) {
     row-gap: var(--space-32);
   }
 
-  @media (width <= 376px) {
+  @media (width <= 375.98px) {
     row-gap: var(--space-32);
   }
 }
