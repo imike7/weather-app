@@ -244,7 +244,15 @@ class Current {
       const visualizationTrack = createElement('div', `cards__visualization-track cards__visualization-track--${dataItem.visualization.style}`)
       const visualizationThumb = createElement('div', 'cards__visualization-thumb')
 
-      const trackPositionInPercents = `${dataItem.visualization.value.toString() * 100 / dataItem.visualization.max.toString()}%`
+      let trackPositionInPercents = ''
+
+      if (dataItem.visualization.value > dataItem.visualization.max) {
+        trackPositionInPercents = '100%'
+      } else if (dataItem.visualization.value < dataItem.visualization.min) {
+        trackPositionInPercents = '0%'
+      } else {
+        trackPositionInPercents = `${(dataItem.visualization.value * 100 / dataItem.visualization.max).toString()}%`
+      }
 
       // позиция бегунков
       visualizationThumb.style.left = trackPositionInPercents
