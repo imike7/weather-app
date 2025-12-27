@@ -63,10 +63,21 @@
 }
 
 .forecast__tab--active {
+  position: relative;
   color: var(--netural-filled-100);
-  text-decoration: underline;
-  text-underline-offset: 0.4375rem;
   pointer-events: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    transform: translateX(-2.5%);
+    width: 105%;
+    height: 2px;
+    border-radius: var(--border-radius);
+    background-color: var(--netural-filled-100);
+  }
 }
 
 .forecast__carousels {
@@ -185,9 +196,11 @@
   @media (width <= 640.98px) {
     flex-direction: row;
     gap: var(--space-12);
+    line-height: calc(16 / 12);
   }
 
   @media (width <= 375.98px) {
+    width: 1.9375rem; /*31px*/
     flex-direction: column;
   }
 }

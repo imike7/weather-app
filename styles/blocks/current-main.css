@@ -35,10 +35,14 @@
   align-items: center;
   row-gap: var(--space-8);
 
-  @media (width <= 642px) {
+  @media (width <= 886.98px) {
     row-gap: var(--space-6);
+  }
+
+  @media (width <= 642px) {
+    row-gap: var(--space-4);
     font-size: var(--font-14);
-    line-height: calc(24/ 20);
+    line-height: calc(16/ 14);
   }
 
   @media (width <= 375.98px) {
@@ -69,7 +73,6 @@
 
   @media (width <= 640.98px) {
     font-size: var(--font-56);
-    );
   }
 }
 
@@ -82,11 +85,6 @@
   justify-content: center;
   align-items: center;
   column-gap: var(--space-8);
-
-  & img {
-    width: var(--size-24);
-    height: var(--size-24);
-  }
 }
 
 .main-card__icon {

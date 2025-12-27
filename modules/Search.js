@@ -1,10 +1,22 @@
 class Search {
+  static Keys = {
+    ENTER: 'Enter',
+  }
+
+  static Timing = {
+    DEBOUNCE_DELAY: 300,
+  }
+
   selectors = {
     input: '[data-js-search-input]',
   }
 
   constructor() {
     this.inputElement = document.querySelector(this.selectors.input)
+    if (!this.inputElement) {
+      console.error('No input element found');
+      return
+    }
     this.bindEvents()
   }
 
@@ -14,22 +26,22 @@ class Search {
 
   debounce = (func, delay) => {
     let timeoutId;
-    return function(...args) {
+    return (...args) => {
       clearTimeout(timeoutId);
       timeoutId = setTimeout(() => {
-        func.apply(this, args);
+        func.apply(this,args);
       }, delay);
     };
   };
 
-  debouncedLog = this.debounce(this.logInputValue, 300)
+  debouncedLog = this.debounce(this.logInputValue, Search.Timing.DEBOUNCE_DELAY)
 
   handleInput = () => {
     this.debouncedLog()
   }
 
   handleKeyDown = (event) => {
-    if (event.key === 'Enter') {
+    if (event.key === Search.Keys.ENTER) {
       event.preventDefault()
     }
   }

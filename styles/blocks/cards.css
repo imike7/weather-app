@@ -42,7 +42,7 @@
   text-wrap: nowrap;
 
   @media (width <= 640.98px) {
-    padding: var(--space-12);
+    padding: var(--space-12) var(--space-12) var(--space-14);
     row-gap: var(--space-12);
     text-wrap: wrap;
   }
@@ -97,7 +97,7 @@
     padding-bottom: var(--space-16);
 
     @media (width <= 640.98px) {
-      padding-bottom: var(--space-10);
+      padding-bottom: var(--space-12);
     }
 
     @media (width <= 375.98px) {

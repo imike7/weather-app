@@ -19,10 +19,8 @@
 }
 
 .header__logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   flex-shrink: 0;
-
-  @media (width <= 640.98px) {
-    width: var(--size-32);
-    height: var(--size-32);
-  }
 }

@@ -1,11 +1,56 @@
 import {
-  capitalizeFirstLetter, createForecastIcon, createElement, createSVGIcon
+  capitalizeFirstLetter,
+  createForecastIcon,
+  createElement,
+  createSVGIcon
 } from "./utils/utils.js";
+
 import { WEATHER_DATA_PATH, ERROR_MESSAGES } from "./utils/constants.js";
 
 const rootSelector = '[data-js-forecast]';
 
 class Forecast {
+  static DEFAULT_TAB = 'hourly'
+
+  static formatTime(isoString) {
+    if (!isoString) return ERROR_MESSAGES.timeDefault;
+
+    try {
+      const date = new Date(isoString);
+      return new Intl.DateTimeFormat('ru-RU', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).format(date);
+    } catch (error) {
+      console.error(ERROR_MESSAGES.timeFormatError, error);
+      return ERROR_MESSAGES.timeDefault;
+    }
+  }
+
+  static formatDate(isoString) {
+    try {
+      const date = new Date(isoString);
+      const formatedDate =  new Intl.DateTimeFormat('ru-RU', {
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short'
+      }).format(date);
+      return capitalizeFirstLetter(formatedDate);
+    } catch (error) {
+      console.error(ERROR_MESSAGES.dateFormatError, error);
+      return ERROR_MESSAGES.temperatureDefault;
+    }
+  }
+
+  static formatDailyTempRange(dayData) {
+    if (dayData.tempMin !== undefined && dayData.tempMax !== undefined) {
+      return `от ${dayData.tempMin}° до ${dayData.tempMax}°`;
+    }
+
+    return ERROR_MESSAGES.temperatureDefault;
+  }
+
   selectors = {
     root: rootSelector,
     tabButton: '[data-js-forecast-tab-button]',
@@ -26,7 +71,7 @@ class Forecast {
       throw new Error(`${ERROR_MESSAGES.missingElementError}: ${this.selectors.root}`);
     }
 
-    this.currentTab = 'hourly';
+    this.currentTab = Forecast.DEFAULT_TAB;
     this.hourlyIndex = 0;
     this.dailyIndex = 0;
     this.hourlyData = null;
@@ -141,27 +186,31 @@ class Forecast {
   }
 
   createHourlyCard(hourData) {
+    const { time, icon, temp } = hourData
+
     const card = createElement('li', 'forecast__card', null, {
       'data-js-forecast-card': ''
     });
 
     const inner = createElement('div', 'forecast__card-inner');
 
-    const time = createElement('time', 'forecast__time', this.formatTime(hourData.time), {
-      'datetime': hourData.time
+    const timeElement = createElement('time', 'forecast__time', Forecast.formatTime(time), {
+      'datetime': time
     });
 
-    const svgIcon = createForecastIcon(hourData.icon, 32, 'forecast__icon');
+    const svgIcon = createForecastIcon(icon, 32, 'forecast__icon');
 
-    const temp = createElement('div', 'forecast__temp', `${hourData.temp}°`);
+    const tempElement = createElement('div', 'forecast__temp', `${temp}°`);
 
-    inner.append(time, svgIcon, temp);
+    inner.append(timeElement, svgIcon, tempElement);
     card.appendChild(inner);
     return card;
   }
 
   createDailyCard(dayData) {
-    const tempRange = this.formatDailyTempRange(dayData);
+    const { date, icon } = dayData
+
+    const tempRange = Forecast.formatDailyTempRange(dayData);
 
     const card = createElement('li', 'forecast__card', null, {
       'data-js-forecast-card': ''
@@ -169,11 +218,11 @@ class Forecast {
 
     const inner = createElement('div', 'forecast__card-inner');
 
-    const time = createElement('time', 'forecast__date', this.formatDate(dayData.date), {
-      'datetime': dayData.date
+    const time = createElement('time', 'forecast__date', Forecast.formatDate(date), {
+      'datetime': date
     });
 
-    const svgIcon = createForecastIcon(dayData.icon, 32, 'forecast__icon');
+    const svgIcon = createForecastIcon(icon, 32, 'forecast__icon');
 
     const temp = createElement('div', 'forecast__temp', tempRange);
 
@@ -183,24 +232,26 @@ class Forecast {
   }
 
   switchTab(targetTab) {
+    const { tabActive, carouselActive } = this.stateClasses;
+
     if (targetTab === this.currentTab) return;
 
     this.tabButtonElements.forEach(t => {
-      t.classList.remove(this.stateClasses.tabActive);
+      t.classList.remove(tabActive);
     });
 
     const targetTabElement = this.rootElement.querySelector(`[data-tab="${targetTab}"]`);
     if (targetTabElement) {
-      targetTabElement.classList.add(this.stateClasses.tabActive);
+      targetTabElement.classList.add(tabActive);
     }
 
     this.carouselElements.forEach(carousel => {
-      carousel.classList.remove(this.stateClasses.carouselActive);
+      carousel.classList.remove(carouselActive);
     });
 
     const targetCarousel = this.rootElement.querySelector(`[data-carousel="${targetTab}"]`);
     if (targetCarousel) {
-      targetCarousel.classList.add(this.stateClasses.carouselActive);
+      targetCarousel.classList.add(carouselActive);
     }
 
     this.currentTab = targetTab;
@@ -226,7 +277,7 @@ class Forecast {
     const fragment = document.createDocumentFragment();
 
     currentData.forEach((cardData, i) => {
-      const card = this.currentTab === 'hourly'
+      const card = this.currentTab === Forecast.DEFAULT_TAB
         ? this.createHourlyCard(cardData, i)
         : this.createDailyCard(cardData, i);
       fragment.appendChild(card);
@@ -282,62 +333,23 @@ class Forecast {
   }
 
   getCurrentData() {
-    return this.currentTab === 'hourly' ? this.hourlyData : this.dailyData;
+    return this.currentTab === Forecast.DEFAULT_TAB ? this.hourlyData : this.dailyData;
   }
 
   getCurrentIndex() {
-    return this.currentTab === 'hourly' ? this.hourlyIndex : this.dailyIndex;
+    return this.currentTab === Forecast.DEFAULT_TAB ? this.hourlyIndex : this.dailyIndex;
   }
 
-  formatTime(isoString) {
-    if (!isoString) return ERROR_MESSAGES.timeDefault;
-
-    try {
-      const date = new Date(isoString);
-      return new Intl.DateTimeFormat('ru-RU', {
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      }).format(date);
-    } catch (error) {
-      console.error(ERROR_MESSAGES.timeFormatError, error);
-      return ERROR_MESSAGES.timeDefault;
-    }
-  }
-
-  formatDate(isoString) {
-    try {
-      const date = new Date(isoString);
-      const formatedDate =  new Intl.DateTimeFormat('ru-RU', {
-        weekday: 'short',
-        day: '2-digit',
-        month: 'short'
-      }).format(date);
-      return capitalizeFirstLetter(formatedDate);
-    } catch (error) {
-      console.error(ERROR_MESSAGES.dateFormatError, error);
-      return ERROR_MESSAGES.temperatureDefault;
-    }
-  }
-
-  formatDailyTempRange(dayData) {
-    if (dayData.tempMin !== undefined && dayData.tempMax !== undefined) {
-      return `от ${dayData.tempMin}° до ${dayData.tempMax}°`;
-    }
-
-    return ERROR_MESSAGES.temperatureDefault;
-  }
-
-  onTabClick = (event) => {
-    const tab = event.target.closest(this.selectors.tabButton);
+  onTabClick = ({ target }) => {
+    const tab = target.closest(this.selectors.tabButton);
     if (!tab) return;
 
     const targetTab = tab.getAttribute('data-tab');
     this.switchTab(targetTab);
   };
 
-  onArrowClick = (event) => {
-    const arrow = event.target.closest(this.selectors.arrow);
+  onArrowClick = ({ target }) => {
+    const arrow = target.closest(this.selectors.arrow);
     if (!arrow || arrow.disabled) return;
 
     const direction = arrow.getAttribute('data-direction');
@@ -366,8 +378,8 @@ class Forecast {
     }
   };
 
-  onCardsScroll = (event) => {
-    const cardsContainer = event.target.closest(this.selectors.cards);
+  onCardsScroll = ({ target }) => {
+    const cardsContainer = target.closest(this.selectors.cards);
     if (!cardsContainer) return;
 
     this.updateArrows();

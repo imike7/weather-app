@@ -4,6 +4,11 @@
   position: relative;
   width: 100%;
   height: var(--circle-size);
+
+  @media (width <= 640.98px)  {
+    --track-height: var(--size-6);
+    --circle-size: var(--size-6);
+  }
 }
 
 .cards__visualization-track {

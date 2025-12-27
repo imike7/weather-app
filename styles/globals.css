@@ -42,8 +42,7 @@ input[type="search"]:focus {
   outline: none;
 }
 
-.section,
-.footer {
+.section {
   padding: var(--space-32);
 
   @media (width <= 886.98px) {

@@ -2,18 +2,19 @@
   text-align: center;
   line-height: 1.25;
   font-size: 1rem;
-}
+  padding: var(--space-32);
 
-.footer__link,
-.footer__copyright {
-  font-size: 1rem;
+  & a {
+    text-decoration: underline;
+  }
+
+  @media (width <= 886.98px) {
+    padding: var(--space-24);
+  }
 
   @media (width <= 640.98px) {
+    padding: var(--space-16);
     font-size: var(--font-12);
     line-height: calc(16 / 12);
   }
-}
-
-.footer__link {
-  text-decoration: underline;
 }

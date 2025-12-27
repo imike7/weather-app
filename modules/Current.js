@@ -1,12 +1,85 @@
 import {
-  capitalizeFirstLetter, createElement,
-  createDetailedCardsIcon, createForecastIcon
+  capitalizeFirstLetter,
+  createElement,
+  createDetailedCardsIcon,
+  createForecastIcon
 } from "./utils/utils.js";
+
 import { WEATHER_DATA_PATH, ERROR_MESSAGES } from "./utils/constants.js";
 
 const rootSelector = '[data-js-weather-current]'
 
 class Current {
+  static pressureStates = {
+    highPressureDescription: 'Повышенное',
+    lowPressureDescription: 'Пониженное',
+    normalPressureDescription: 'Нормальное'
+  }
+
+  static visibilityStates = {
+    goodVisibilityDescription: 'Хорошая',
+    normalVisibilityDescription: 'Нормальная',
+    poorVisibilityDescription: 'Плохая'
+  }
+
+  static textTemplates = {
+    feelsLike: 'Ощущается как',
+    timePassedTextTemplate: 'Прошло',
+    timeLeftTextTemplate: 'Осталось',
+  }
+
+  static thresholds = {
+    pressureHighBreakpoint: 760,
+    pressureLowBreakpoint: 750,
+    visibilityGoodBreakpoint: 30,
+    visibilityNormalBreakpoint: 10
+  }
+
+  static windDirections = {
+    north: 'Северный',
+    northEast: 'Северо-восточный',
+    east: 'Восточный',
+    southEast: 'Юго-восточный',
+    south: 'Южный',
+    southWest: 'Юго-западный',
+    west: 'Западный',
+    northWest: 'Северо-западный'
+  }
+
+  static dateFormatter = new Intl.DateTimeFormat('ru-RU', {
+    weekday: 'long',
+    day: '2-digit',
+    month: 'long'
+  });
+
+  static timeFormatter = new Intl.DateTimeFormat('ru-RU', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: false
+  });
+
+  static formatDate(isoString) {
+    try {
+      const date = new Date(isoString);
+      const formatedDate =  Current.dateFormatter.format(date);
+      return capitalizeFirstLetter(formatedDate);
+    } catch (error) {
+      console.error(ERROR_MESSAGES.dateFormatError, error);
+    }
+  }
+
+  static formatTime(isoString) {
+    if (!isoString) return ERROR_MESSAGES.timeDefault
+
+    try {
+      const date = new Date(isoString)
+      // replace - это фикс для firefox
+      return Current.timeFormatter.format(date).replace(/^0/, '');
+    } catch (error) {
+      console.error(ERROR_MESSAGES.timeFormatError, error)
+    }
+  }
+
   selectors = {
     root: rootSelector,
     mainCard: '[data-js-weather-main]',
@@ -30,54 +103,6 @@ class Current {
     sunset: 'Закат',
     wind: 'Сила ветра'
   }
-
-  pressureStates = {
-    high: 'Повышенное',
-    low: 'Пониженное',
-    normal: 'Нормальное'
-  }
-
-  visibilityStates = {
-    good: 'Хорошая',
-    normal: 'Нормальная',
-    poor: 'Плохая'
-  }
-
-  textTemplates = {
-    feelsLike: 'Ощущается как',
-    timePassed: 'Прошло',
-    timeLeft: 'Осталось',
-  }
-
-  thresholds = {
-    pressureHigh: 760,
-    pressureLow: 750,
-    visibilityGood: 30,
-    visibilityNormal: 10
-  }
-
-  windDirections = {
-    north: 'Северный',
-    northEast: 'Северо-восточный',
-    east: 'Восточный',
-    southEast: 'Юго-восточный',
-    south: 'Южный',
-    southWest: 'Юго-западный',
-    west: 'Западный',
-    northWest: 'Северо-западный'
-  }
-
-  dateFormatter = new Intl.DateTimeFormat('ru-RU', {
-    weekday: 'long',
-    day: '2-digit',
-    month: 'long'
-  });
-
-  timeFormatter = new Intl.DateTimeFormat('ru-RU', {
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: false
-  });
 
   static async create() {
     const instance = new Current();
@@ -133,16 +158,18 @@ class Current {
   }
 
   createMainCard(userInfo) {
+    const { city, date, temp, unit, icon, text, feelsLike } = userInfo;
+
     const innerContainer = createElement('div', 'main-card__inner')
     const header = createElement('div', 'main-card__header')
-    const city = createElement('h2', 'main-card__city', userInfo.city);
+    const mainCity = createElement('h2', 'main-card__city', city);
     const datePara = createElement('p', 'main-card__date');
 
     const dateTime = createElement(
       'time',
       'main-card__date',
-      this.formatDate(userInfo.date),
-      {'datetime': userInfo.date}
+      Current.formatDate(date),
+      {'datetime': date}
     );
     datePara.appendChild(dateTime);
 
@@ -150,39 +177,41 @@ class Current {
     const timeElement = createElement(
       'time',
       null,
-      this.formatTime(userInfo.date),
-      {'datetime': userInfo.date}
+      Current.formatTime(date),
+      {'datetime': date}
     );
     timePara.appendChild(timeElement);
 
-    header.append(city, datePara, timePara);
+    header.append(mainCity, datePara, timePara);
 
     const tempPara = createElement(
       'p',
       'main-card__temperature',
-      `${userInfo.temp}${userInfo.unit}`
+      `${temp}${unit}`
     );
 
     const otherInfo = createElement('div', 'main-card__other-info')
     const otherInfoMain = createElement('div', 'main-card__other-info-main')
-    const svgIcon = createForecastIcon(userInfo.icon, '24', 'main-card__icon')
-    const conditionSpan = createElement('span', null, userInfo.text)
+    const svgIcon = createForecastIcon(icon, '24', 'main-card__icon')
+    const conditionSpan = createElement('span', null, text)
 
     otherInfoMain.append(svgIcon, conditionSpan);
 
-    const feelsLike = createElement(
+    const feelsLikeParagraph = createElement(
       'p',
       'main-card__feels-like',
-      `${this.textTemplates.feelsLike} ${userInfo.feelsLike}${userInfo.unit}`
+      `${Current.textTemplates.feelsLike} ${feelsLike}${unit}`
     );
 
-    otherInfo.append(otherInfoMain, feelsLike);
+    otherInfo.append(otherInfoMain, feelsLikeParagraph);
     innerContainer.append(header, tempPara, otherInfo);
 
     return innerContainer;
   }
 
   createDetailedCard(dataItem) {
+    const { type, direction, value, unit, visualization, description } = dataItem
+
     const card = createElement('li', 'cards__item');
     const cardInner = createElement('div', 'cards__inner');
     const cardValues = createElement('div', "cards__values");
@@ -190,15 +219,15 @@ class Current {
     const header = createElement(
       'h3',
       'cards__header',
-      this.detailLabels[dataItem.type] || dataItem.type
+      this.detailLabels[type] || type
     );
 
     let iconElement;
-    if (dataItem.type === this.dataTypes.wind) {
-      const windDegrees = dataItem.direction || 0;
+    if (type === this.dataTypes.wind) {
+      const windDegrees = direction || 0;
       iconElement = this.createWindIcon(windDegrees);
     } else {
-      iconElement = createDetailedCardsIcon(dataItem.type, '32', 'cards__icon');
+      iconElement = createDetailedCardsIcon(type, '32', 'cards__icon');
     }
 
     const output = createElement(
@@ -212,46 +241,49 @@ class Current {
     );
 
     let valueText;
-    if (dataItem.type === this.dataTypes.sunrise || dataItem.type === this.dataTypes.sunset) {
-      valueText = this.formatTime(dataItem.value);
+    if (type === this.dataTypes.sunrise || type === this.dataTypes.sunset) {
+      valueText = Current.formatTime(value);
     } else {
-      valueText = dataItem.value;
+      valueText = value;
     }
 
-    output.textContent = valueText + (dataItem.unit ? ' ' + dataItem.unit : "");
+    output.textContent = valueText + (unit ? ' ' + unit : "");
 
     cardValues.append(header, iconElement, output);
 
     const footerDiv = createElement('div', 'cards__footer');
 
-    if (dataItem.visualization) {
+    if (visualization) {
+      const { min, max, value, style } = visualization;
+
       const visualizationContainer = createElement(
         'div',
         `cards__visualization-container`,
         null,
         {
           'role': 'progressbar',
-          'aria-valuemin': dataItem.visualization.min,
-          'aria-valuemax': dataItem.visualization.max,
-          'aria-valuenow': dataItem.visualization.value,
-          'aria-valuetext': `Диапазон от ${dataItem.visualization.min} до ${dataItem.visualization.max}. Текущее значение ${dataItem.visualization.value}`,
-          'data-min': dataItem.visualization.min.toString(),
-          'data-max': dataItem.visualization.max.toString(),
-          'data-value': dataItem.visualization.value.toString()
+          'aria-valuemin': min,
+          'aria-valuemax': max,
+          'aria-valuenow': value,
+          'aria-valuetext': `Диапазон от ${min} до ${max}. Текущее значение ${value}`,
+          'data-min': min.toString(),
+          'data-max': max.toString(),
+          'data-value': value.toString()
         }
       )
 
-      const visualizationTrack = createElement('div', `cards__visualization-track cards__visualization-track--${dataItem.visualization.style}`)
+      const visualizationTrack = createElement('div', `cards__visualization-track cards__visualization-track--${style}`)
       const visualizationThumb = createElement('div', 'cards__visualization-thumb')
 
-      let trackPositionInPercents = ''
+      let trackPositionInPercents
 
-      if (dataItem.visualization.value > dataItem.visualization.max) {
+      if (value > dataItem.max) {
         trackPositionInPercents = '100%'
-      } else if (dataItem.visualization.value < dataItem.visualization.min) {
+      } else if (value < min) {
         trackPositionInPercents = '0%'
       } else {
-        trackPositionInPercents = `${(dataItem.visualization.value * 100 / dataItem.visualization.max).toString()}%`
+        // trackPositionInPercents = `${(value * 100 / max).toString()}%`
+        trackPositionInPercents = `${((value - min) * 100 / (max - min)).toString()}%`
       }
 
       // позиция бегунков
@@ -259,25 +291,24 @@ class Current {
       // позиция прозрачной маски под бегунками
       visualizationTrack.style.setProperty('--thumb-position', `${trackPositionInPercents}`);
 
-      visualizationContainer.appendChild(visualizationTrack)
-      visualizationContainer.appendChild(visualizationThumb)
+      visualizationContainer.append(visualizationTrack, visualizationThumb)
 
       footerDiv.appendChild(visualizationContainer);
     }
 
     const descriptionSpan = createElement('span', 'cards__description');
 
-    switch(dataItem.type) {
+    switch(type) {
       case this.dataTypes.pressure:
-        descriptionSpan.textContent = this.getPressureText(dataItem.value);
+        descriptionSpan.textContent = this.getPressureText(value);
         break;
 
       case this.dataTypes.visibility:
-        descriptionSpan.textContent = this.getVisibilityText(dataItem.value);
+        descriptionSpan.textContent = this.getVisibilityText(value);
         break;
 
       case this.dataTypes.wind:
-        const windDegrees = dataItem.direction || 0;
+        const windDegrees = direction || 0;
         descriptionSpan.textContent = this.getWindDescription(windDegrees);
         break;
 
@@ -287,17 +318,17 @@ class Current {
         break;
 
       default:
-        if (Array.isArray(dataItem.description)) {
-          dataItem.description.forEach(item => {
+        if (Array.isArray(description)) {
+          description.forEach(item => {
             const itemSpan = document.createElement('span');
             itemSpan.textContent = item;
             descriptionSpan.appendChild(itemSpan);
-            if (item !== dataItem.description[dataItem.description.length - 1]) {
+            if (item !== description[description.length - 1]) {
               descriptionSpan.appendChild(document.createTextNode(' '));
             }
           });
         } else {
-          descriptionSpan.textContent = dataItem.description;
+          descriptionSpan.textContent = description;
         }
     }
 
@@ -316,28 +347,6 @@ class Current {
     return svg;
   }
 
-  formatDate(isoString) {
-    try {
-      const date = new Date(isoString);
-      const formatedDate =  this.dateFormatter.format(date);
-      return capitalizeFirstLetter(formatedDate);
-    } catch (error) {
-      console.error(ERROR_MESSAGES.dateFormatError, error);
-    }
-  }
-
-  formatTime(isoString) {
-    if (!isoString) return ERROR_MESSAGES.timeDefault
-
-    try {
-      const date = new Date(isoString)
-      // replace - это фикс для firefox
-      return this.timeFormatter.format(date).replace(/^0/, '');
-    } catch (error) {
-      console.error(ERROR_MESSAGES.timeFormatError, error)
-    }
-  }
-
   calculateTimeDifference(endTime) {
     if (!this.weatherData) return ERROR_MESSAGES.timeDefault
 
@@ -352,25 +361,63 @@ class Current {
   }
 
   getTimeDescription(dataItem) {
-    if (!this.weatherData) return dataItem.description;
+    const { description, type, value } = dataItem;
+    const { sunrise, sunset } = this.dataTypes
+
+    if (!this.weatherData) return description;
 
     const currentTime = new Date(this.weatherData.date);
-    const eventTime = new Date(dataItem.value);
+    const eventTime = new Date(value);
 
-    if (dataItem.type === this.dataTypes.sunrise) {
+    if (type === sunrise) {
       return this.formatSunriseStatus(currentTime, eventTime);
     }
 
-    if (dataItem.type === this.dataTypes.sunset) {
+    if (type === sunset) {
       return this.formatSunsetStatus(currentTime, eventTime);
     }
 
-    return dataItem.description;
+    return description;
+  }
+
+  getWindDescription(degrees) {
+    const {
+      north,
+      northEast,
+      east,
+      southEast,
+      south,
+      southWest,
+      west,
+      northWest
+    } = Current.windDirections
+
+    const directions = [
+      { range: [337.5, 22.5], value: north },
+      { range: [22.5, 67.5], value: northEast },
+      { range: [67.5, 112.5], value: east },
+      { range: [112.5, 157.5], value: southEast },
+      { range: [157.5, 202.5], value: south },
+      { range: [202.5, 247.5], value: southWest },
+      { range: [247.5, 292.5], value: west },
+      { range: [292.5, 337.5], value: northWest }
+    ];
+
+    const direction = directions.find(({ range: [min, max] }) => {
+      if (min > max) {
+        return degrees >= min || degrees < max;
+      }
+      return degrees >= min && degrees < max;
+    });
+
+    return direction?.value || ERROR_MESSAGES.windDefault;
   }
 
   formatSunriseStatus(currentTime, sunriseTime) {
+    const { timeLeftTextTemplate, timePassedTextTemplate } = Current.textTemplates
+
     const isBeforeSunrise = currentTime < sunriseTime;
-    const timePhrase = isBeforeSunrise ? this.textTemplates.timeLeft : this.textTemplates.timePassed;
+    const timePhrase = isBeforeSunrise ? timeLeftTextTemplate : timePassedTextTemplate;
     const timeDifference = this.calculateTimeDifference(sunriseTime);
 
     return `${timePhrase} ${timeDifference}`;
@@ -382,11 +429,11 @@ class Current {
 
     if (isNightTime) {
       const timePassed = this.calculateTimeDifference(sunsetTime);
-      return `${this.textTemplates.timePassed} ${timePassed}`;
+      return `${Current.textTemplates.timePassedTextTemplate} ${timePassed}`;
     }
 
     const isBeforeSunset = currentTime < sunsetTime;
-    const timePhrase = isBeforeSunset ? this.textTemplates.timeLeft : this.textTemplates.timePassed;
+    const timePhrase = isBeforeSunset ? Current.textTemplates.timeLeftTextTemplate : Current.textTemplates.timePassedTextTemplate;
     const timeDifference = this.calculateTimeDifference(sunsetTime);
 
     return `${timePhrase} ${timeDifference}`;
@@ -404,37 +451,37 @@ class Current {
   }
 
   getPressureText(pressure) {
-    if (pressure > this.thresholds.pressureHigh) return this.pressureStates.high
-    if (pressure < this.thresholds.pressureLow) return this.pressureStates.low
-    return this.pressureStates.normal
+    const {
+      pressureHighBreakpoint,
+      pressureLowBreakpoint
+    } = Current.thresholds
+
+    const {
+      highPressureDescription,
+      lowPressureDescription,
+      normalPressureDescription
+    } = Current.pressureStates
+
+    if (pressure > pressureHighBreakpoint) return highPressureDescription
+    if (pressure < pressureLowBreakpoint) return lowPressureDescription
+    return normalPressureDescription
   }
 
   getVisibilityText(visibility) {
-    if (visibility >= this.thresholds.visibilityGood) return this.visibilityStates.good
-    if (visibility >= this.thresholds.visibilityNormal) return this.visibilityStates.normal
-    return this.visibilityStates.poor
-  }
+  const {
+    visibilityGoodBreakpoint,
+    visibilityNormalBreakpoint
+  } = Current.thresholds
 
-  getWindDescription(degrees) {
-    const directions = [
-      { range: [337.5, 22.5], value: this.windDirections.north },
-      { range: [22.5, 67.5], value: this.windDirections.northEast },
-      { range: [67.5, 112.5], value: this.windDirections.east },
-      { range: [112.5, 157.5], value: this.windDirections.southEast },
-      { range: [157.5, 202.5], value: this.windDirections.south },
-      { range: [202.5, 247.5], value: this.windDirections.southWest },
-      { range: [247.5, 292.5], value: this.windDirections.west },
-      { range: [292.5, 337.5], value: this.windDirections.northWest }
-    ];
+  const {
+    goodVisibilityDescription,
+    normalVisibilityDescription,
+    poorVisibilityDescription
+  } = Current.visibilityStates
 
-    const direction = directions.find(({ range: [min, max] }) => {
-      if (min > max) {
-        return degrees >= min || degrees < max;
-      }
-      return degrees >= min && degrees < max;
-    });
-
-    return direction?.value || ERROR_MESSAGES.windDefault;
+    if (visibility >= visibilityGoodBreakpoint) return goodVisibilityDescription
+    if (visibility >= visibilityNormalBreakpoint) return normalVisibilityDescription
+    return poorVisibilityDescription
   }
 
   async init() {

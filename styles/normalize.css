@@ -207,3 +207,8 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
+small {
+  font-size: inherit;
+  font-weight: inherit;
+}
