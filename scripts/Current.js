@@ -5,7 +5,9 @@ import {
   createForecastIcon
 } from "./utils/utils.js";
 
-import { WEATHER_DATA_PATH, ERROR_MESSAGES } from "./utils/constants.js";
+import { ERROR_MESSAGES } from "./constants.js";
+
+import { currentWeather } from "../data/data.js"
 
 const rootSelector = '[data-js-weather-current]'
 
@@ -70,7 +72,6 @@ class Current {
 
   static formatTime(isoString) {
     if (!isoString) return ERROR_MESSAGES.timeDefault
-
     try {
       const date = new Date(isoString)
       // replace - это фикс для firefox
@@ -128,14 +129,6 @@ class Current {
     if (missingElements.length > 0) {
       throw new Error(`${ERROR_MESSAGES.missingElementError}: ${missingElements.join(', ')}`)
     }
-  }
-
-  async fetchWeatherData() {
-    const response = await fetch(WEATHER_DATA_PATH)
-    if (!response.ok) {
-      throw new Error(ERROR_MESSAGES.dataLoadError)
-    }
-    return response.json()
   }
 
   renderMainCard(userInfo, fragment) {
@@ -347,9 +340,9 @@ class Current {
   }
 
   calculateTimeDifference(endTime) {
-    if (!this.weatherData) return ERROR_MESSAGES.timeDefault
+    if (!currentWeather.date) return ERROR_MESSAGES.timeDefault
 
-    const start = new Date(this.weatherData.date)
+    const start = new Date(currentWeather.date)
     const end = new Date(endTime)
     const diffMs = Math.abs(end - start)
 
@@ -363,9 +356,8 @@ class Current {
     const { description, type, value } = dataItem;
     const { sunrise, sunset } = this.dataTypes
 
-    if (!this.weatherData) return description;
-
-    const currentTime = new Date(this.weatherData.date);
+    if (!currentWeather.date) return ERROR_MESSAGES.timeDefault
+    const currentTime = new Date(currentWeather.date);
     const eventTime = new Date(value);
 
     if (type === sunrise) {
@@ -439,7 +431,7 @@ class Current {
   }
 
   getSunriseTime() {
-    const sunriseData = this.weatherData.details.find(item =>
+    const sunriseData = currentWeather.details.find(item =>
       item.type === this.dataTypes.sunrise
     );
     if (!sunriseData) {
@@ -485,13 +477,12 @@ class Current {
 
   async init() {
     try {
-      this.weatherData = await this.fetchWeatherData()
       const mainFragment = document.createDocumentFragment()
 
-      this.renderMainCard(this.weatherData, mainFragment)
+      this.renderMainCard(currentWeather, mainFragment)
       this.mainCardElement.appendChild(mainFragment)
 
-      this.renderDetailedCards(this.weatherData.details)
+      this.renderDetailedCards(currentWeather.details)
     } catch (error) {
       console.error(ERROR_MESSAGES.dataLoadError, error)
     }

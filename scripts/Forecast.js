@@ -5,7 +5,9 @@ import {
   createSVGIcon
 } from "./utils/utils.js";
 
-import { WEATHER_DATA_PATH, ERROR_MESSAGES } from "./utils/constants.js";
+import { ERROR_MESSAGES } from "./constants.js";
+
+import { hourlyForecast, dailyForecast} from "../data/data.js";
 
 const rootSelector = '[data-js-forecast]';
 
@@ -77,6 +79,9 @@ class Forecast {
     this.dailyIndex = 0;
     this.hourlyData = null;
     this.dailyData = null;
+
+    this.hourlyData = hourlyForecast || [];
+    this.dailyData = dailyForecast || [];
   }
 
   static async create() {
@@ -85,18 +90,18 @@ class Forecast {
     return instance;
   }
 
-  async fetchWeatherData() {
+  /*async fetchWeatherData() {
     const response = await fetch(WEATHER_DATA_PATH);
     if (!response.ok) {
       throw new Error(ERROR_MESSAGES.dataLoadError);
     }
     const { hourly, daily } = await response.json();
 
-    this.hourlyData = hourly || [];
-    this.dailyData = daily || [];
+    this.hourlyData = hourlyForecast || [];
+    this.dailyData = dailyForecast || [];
 
     return { hourly, daily }
-  }
+  }*/
 
   createForecast() {
     const forecast = createElement('div', 'forecast__tabs');
@@ -387,8 +392,6 @@ class Forecast {
   };
 
   async init() {
-    await this.fetchWeatherData();
-
     if (!this.hourlyData || !this.dailyData) {
       console.error(ERROR_MESSAGES.dataLoadError);
       return;

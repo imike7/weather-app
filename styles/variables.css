@@ -68,7 +68,7 @@
   --container-width: 70rem; /*1120px*/
   --container-padding-x: var(--space-32);
 
-  --transition: all 0.2s ease;
+  --transition: 0.2s ease;
 }
 
 @media (width <= 1024.98px)  {

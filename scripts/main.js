@@ -1,6 +1,6 @@
-import Search from "./modules/Search.js";
-import Current from "./modules/Current.js";
-import Forecast from "./modules/Forecast.js";
+import Search from "./Search.js";
+import Current from "./Current.js";
+import Forecast from "./Forecast.js";
 
 new Search();
 

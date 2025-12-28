@@ -49,7 +49,6 @@
   background: transparent;
   border-radius: var(--border-radius);
   cursor: pointer;
-  transition: all 0.3s ease;
   color: var(--netural-filled-400);
 
   &:hover {
@@ -237,7 +236,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: var(--transition);
   z-index: 5;
   flex-shrink: 0;
 
