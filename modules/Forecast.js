@@ -44,8 +44,9 @@ class Forecast {
   }
 
   static formatDailyTempRange(dayData) {
-    if (dayData.tempMin !== undefined && dayData.tempMax !== undefined) {
-      return `от ${dayData.tempMin}° до ${dayData.tempMax}°`;
+    const { tempMin, tempMax } = dayData
+    if (tempMin !== undefined && tempMax !== undefined) {
+      return `от ${tempMin}° до ${tempMax}°`;
     }
 
     return ERROR_MESSAGES.temperatureDefault;
@@ -89,12 +90,12 @@ class Forecast {
     if (!response.ok) {
       throw new Error(ERROR_MESSAGES.dataLoadError);
     }
-    const data = await response.json();
+    const { hourly, daily } = await response.json();
 
-    this.hourlyData = data.hourly || [];
-    this.dailyData = data.daily || [];
+    this.hourlyData = hourly || [];
+    this.dailyData = daily || [];
 
-    return data
+    return { hourly, daily }
   }
 
   createForecast() {

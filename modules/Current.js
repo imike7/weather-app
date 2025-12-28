@@ -160,20 +160,20 @@ class Current {
   createMainCard(userInfo) {
     const { city, date, temp, unit, icon, text, feelsLike } = userInfo;
 
-    const innerContainer = createElement('div', 'main-card__inner')
-    const header = createElement('div', 'main-card__header')
-    const mainCity = createElement('h2', 'main-card__city', city);
-    const datePara = createElement('p', 'main-card__date');
+    const innerContainer = createElement('div', 'current-main__inner')
+    const header = createElement('div', 'current-main__header')
+    const mainCity = createElement('h2', 'current-main__city', city);
+    const datePara = createElement('p', 'current-main__date');
 
     const dateTime = createElement(
       'time',
-      'main-card__date',
+      'current-main__date',
       Current.formatDate(date),
       {'datetime': date}
     );
     datePara.appendChild(dateTime);
 
-    const timePara = createElement('p', 'main-card__time');
+    const timePara = createElement('p', 'current-main__time');
     const timeElement = createElement(
       'time',
       null,
@@ -186,20 +186,20 @@ class Current {
 
     const tempPara = createElement(
       'p',
-      'main-card__temperature',
+      'current-main__temperature',
       `${temp}${unit}`
     );
 
-    const otherInfo = createElement('div', 'main-card__other-info')
-    const otherInfoMain = createElement('div', 'main-card__other-info-main')
-    const svgIcon = createForecastIcon(icon, '24', 'main-card__icon')
+    const otherInfo = createElement('div', 'current-main__other-info')
+    const otherInfoMain = createElement('div', 'current-main__other-info-main')
+    const svgIcon = createForecastIcon(icon, '24', 'current-main__icon')
     const conditionSpan = createElement('span', null, text)
 
     otherInfoMain.append(svgIcon, conditionSpan);
 
     const feelsLikeParagraph = createElement(
       'p',
-      'main-card__feels-like',
+      'current-main__feels-like',
       `${Current.textTemplates.feelsLike} ${feelsLike}${unit}`
     );
 
@@ -282,7 +282,6 @@ class Current {
       } else if (value < min) {
         trackPositionInPercents = '0%'
       } else {
-        // trackPositionInPercents = `${(value * 100 / max).toString()}%`
         trackPositionInPercents = `${((value - min) * 100 / (max - min)).toString()}%`
       }
 

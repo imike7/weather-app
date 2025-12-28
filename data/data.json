@@ -108,8 +108,8 @@
       "value": 761,
       "visualization": {
         "style": "dark",
-        "min": 0,
-        "max": 1000,
+        "min": 730,
+        "max": 780,
         "value": 761
       }
     },

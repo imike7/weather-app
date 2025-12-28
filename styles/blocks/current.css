@@ -1,4 +1,4 @@
-.weather-today {
+.current {
   display: flex;
   column-gap: var(--space-16);
 

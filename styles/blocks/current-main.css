@@ -1,9 +1,9 @@
-.main-card {
+.current-main {
   max-width: 33.375rem;
   width: 100%;
 }
 
-.main-card__inner {
+.current-main__inner {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -29,7 +29,7 @@
   }
 }
 
-.main-card__inner > * {
+.current-main__inner > * {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -50,12 +50,12 @@
   }
 }
 
-.main-card__header {
+.current-main__header {
   flex-direction: column;
   align-self: stretch;
 }
 
-.main-card__city {
+.current-main__city {
   font-weight: 700;
   line-height: calc(32 / 24);
 
@@ -65,7 +65,7 @@
   }
 }
 
-.main-card__temperature {
+.current-main__temperature {
   text-align: center;
   font-size: calc(var(--space-8) * 14);
   font-weight: 700;
@@ -76,18 +76,18 @@
   }
 }
 
-.main-card__other-info {
+.current-main__other-info {
   flex-direction: column;
 }
 
-.main-card__other-info-main{
+.current-main__other-info-main{
   display: flex;
   justify-content: center;
   align-items: center;
   column-gap: var(--space-8);
 }
 
-.main-card__icon {
+.current-main__icon {
   width: var(--size-24);
   height: var(--size-24);
 

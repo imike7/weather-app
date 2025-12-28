@@ -3,7 +3,6 @@
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-16);
   user-select: none;
-  margin: 0 auto;
 
   @media (width <= 886.98px) {
     gap: var(--space-12);
